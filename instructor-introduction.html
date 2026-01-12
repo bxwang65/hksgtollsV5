@@ -1,0 +1,487 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>王铂淅 - 高级金融经济师</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Montserrat', sans-serif;
+            background: #0a0e1a;
+            color: #ffffff;
+            overflow: hidden;
+        }
+
+        .presentation-container {
+            width: 100vw;
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background: linear-gradient(135deg, #0a0e1a 0%, #151b2d 50%, #0f1420 100%);
+            position: relative;
+            overflow: hidden;
+        }
+
+        /* Animated background particles */
+        .bg-particles {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            overflow: hidden;
+            opacity: 0.03;
+        }
+
+        .particle {
+            position: absolute;
+            width: 2px;
+            height: 2px;
+            background: #d4af37;
+            border-radius: 50%;
+            animation: float 20s infinite ease-in-out;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0) translateX(0); opacity: 0; }
+            50% { transform: translateY(-100px) translateX(50px); opacity: 1; }
+        }
+
+        /* Main 16:9 slide */
+        .slide {
+            width: 90vw;
+            max-width: 1920px;
+            aspect-ratio: 16/9;
+            background: linear-gradient(145deg, rgba(20, 28, 45, 0.95) 0%, rgba(13, 18, 30, 0.98) 100%);
+            border-radius: 20px;
+            box-shadow:
+                0 50px 100px rgba(0, 0, 0, 0.7),
+                0 0 0 1px rgba(212, 175, 55, 0.1),
+                inset 0 1px 0 rgba(255, 255, 255, 0.05);
+            position: relative;
+            display: flex;
+            overflow: hidden;
+            animation: slideIn 1.2s cubic-bezier(0.23, 1, 0.32, 1);
+        }
+
+        @keyframes slideIn {
+            from {
+                opacity: 0;
+                transform: translateY(30px) scale(0.95);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0) scale(1);
+            }
+        }
+
+        /* Decorative corner elements */
+        .corner-decoration {
+            position: absolute;
+            width: 150px;
+            height: 150px;
+            opacity: 0.15;
+        }
+
+        .corner-decoration.top-left {
+            top: 30px;
+            left: 30px;
+            border-top: 3px solid #d4af37;
+            border-left: 3px solid #d4af37;
+        }
+
+        .corner-decoration.bottom-right {
+            bottom: 30px;
+            right: 30px;
+            border-bottom: 3px solid #d4af37;
+            border-right: 3px solid #d4af37;
+        }
+
+        /* Gold accent line */
+        .accent-line {
+            position: absolute;
+            top: 50%;
+            left: 45%;
+            width: 1px;
+            height: 70%;
+            background: linear-gradient(to bottom, transparent, #d4af37, transparent);
+            opacity: 0.3;
+        }
+
+        /* Left section - Photo */
+        .photo-section {
+            flex: 1;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 60px;
+            position: relative;
+        }
+
+        .photo-frame {
+            position: relative;
+            width: 380px;
+            height: 480px;
+            animation: photoReveal 1s 0.3s cubic-bezier(0.23, 1, 0.32, 1) both;
+        }
+
+        @keyframes photoReveal {
+            from {
+                opacity: 0;
+                transform: scale(0.9) rotateY(-15deg);
+            }
+            to {
+                opacity: 1;
+                transform: scale(1) rotateY(0);
+            }
+        }
+
+        .photo-frame::before {
+            content: '';
+            position: absolute;
+            top: -20px;
+            left: -20px;
+            right: 20px;
+            bottom: 20px;
+            border: 2px solid #d4af37;
+            opacity: 0.3;
+            z-index: 0;
+        }
+
+        .photo-frame::after {
+            content: '';
+            position: absolute;
+            top: -10px;
+            left: -10px;
+            right: 10px;
+            bottom: 10px;
+            background: linear-gradient(135deg, rgba(212, 175, 55, 0.1), transparent);
+            z-index: 1;
+        }
+
+        .photo-container {
+            position: relative;
+            width: 100%;
+            height: 100%;
+            overflow: hidden;
+            border-radius: 8px;
+            box-shadow:
+                0 30px 60px rgba(0, 0, 0, 0.5),
+                0 0 0 1px rgba(212, 175, 55, 0.2);
+            z-index: 2;
+        }
+
+        .photo-container img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            object-position: center top;
+        }
+
+        .photo-overlay {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            height: 40%;
+            background: linear-gradient(to top, rgba(10, 14, 26, 0.8), transparent);
+            z-index: 3;
+        }
+
+        /* Geometric decorations */
+        .geo-decoration {
+            position: absolute;
+            opacity: 0.08;
+        }
+
+        .geo-decoration.circle {
+            width: 300px;
+            height: 300px;
+            border: 2px solid #d4af37;
+            border-radius: 50%;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            animation: rotate 30s linear infinite;
+        }
+
+        @keyframes rotate {
+            from { transform: translate(-50%, -50%) rotate(0deg); }
+            to { transform: translate(-50%, -50%) rotate(360deg); }
+        }
+
+        /* Right section - Info */
+        .info-section {
+            flex: 1.3;
+            padding: 60px 80px 60px 60px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            position: relative;
+        }
+
+        /* Gold badge */
+        .badge {
+            display: inline-block;
+            padding: 8px 20px;
+            background: linear-gradient(135deg, rgba(212, 175, 55, 0.15), rgba(212, 175, 55, 0.05));
+            border: 1px solid rgba(212, 175, 55, 0.3);
+            border-radius: 30px;
+            font-size: 11px;
+            font-weight: 600;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            color: #d4af37;
+            margin-bottom: 30px;
+            animation: fadeSlideUp 1s 0.5s cubic-bezier(0.23, 1, 0.32, 1) both;
+        }
+
+        @keyframes fadeSlideUp {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Name */
+        .name {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 42px;
+            font-weight: 600;
+            line-height: 1.2;
+            margin-bottom: 10px;
+            background: linear-gradient(135deg, #ffffff 0%, #d4af37 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            letter-spacing: 0px;
+            animation: fadeSlideUp 1s 0.6s cubic-bezier(0.23, 1, 0.32, 1) both;
+        }
+
+        /* Titles list */
+        .titles {
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+            margin-bottom: 35px;
+            animation: fadeSlideUp 1s 0.7s cubic-bezier(0.23, 1, 0.32, 1) both;
+        }
+
+        .title {
+            display: flex;
+            align-items: flex-start;
+            gap: 16px;
+            font-size: 15px;
+            font-weight: 400;
+            letter-spacing: 0.3px;
+            line-height: 1.8;
+        }
+
+        .title-icon {
+            width: 8px;
+            height: 8px;
+            background: linear-gradient(135deg, #d4af37, #b8960c);
+            transform: rotate(45deg);
+            flex-shrink: 0;
+        }
+
+        .title-text {
+            color: rgba(255, 255, 255, 0.85);
+            line-height: 1.6;
+        }
+
+        .title-text strong {
+            color: #ffffff;
+            font-weight: 500;
+        }
+
+        /* Achievement highlight */
+        .achievement {
+            padding: 25px 30px;
+            background: linear-gradient(135deg, rgba(212, 175, 55, 0.08), rgba(212, 175, 55, 0.02));
+            border-left: 4px solid #d4af37;
+            border-radius: 0 8px 8px 0;
+            position: relative;
+            animation: fadeSlideUp 1s 0.9s cubic-bezier(0.23, 1, 0.32, 1) both;
+        }
+
+        .achievement::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: linear-gradient(90deg, rgba(212, 175, 55, 0.1), transparent);
+            border-radius: 0 8px 8px 0;
+        }
+
+        .achievement-label {
+            font-size: 11px;
+            font-weight: 600;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            color: rgba(212, 175, 55, 0.8);
+            margin-bottom: 8px;
+            position: relative;
+        }
+
+        .achievement-value {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 42px;
+            font-weight: 600;
+            color: #d4af37;
+            line-height: 1;
+            position: relative;
+        }
+
+        .achievement-unit {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 16px;
+            font-weight: 400;
+            color: rgba(255, 255, 255, 0.7);
+            margin-left: 8px;
+        }
+
+        /* Bottom watermark */
+        .watermark {
+            position: absolute;
+            bottom: 35px;
+            right: 80px;
+            font-size: 10px;
+            font-weight: 300;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            color: rgba(255, 255, 255, 0.2);
+            animation: fadeSlideUp 1s 1s cubic-bezier(0.23, 1, 0.32, 1) both;
+        }
+
+        /* Responsive */
+        @media (max-width: 1400px) {
+            .name { font-size: 38px; }
+            .photo-frame { width: 320px; height: 400px; }
+        }
+
+        @media (max-width: 1100px) {
+            .slide {
+                flex-direction: column;
+                height: auto;
+                min-height: 100vh;
+            }
+
+            .photo-section {
+                padding: 40px;
+            }
+
+            .photo-frame {
+                width: 280px;
+                height: 360px;
+            }
+
+            .info-section {
+                padding: 40px 50px 60px;
+            }
+
+            .accent-line {
+                display: none;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="presentation-container">
+        <!-- Background particles -->
+        <div class="bg-particles" id="particles"></div>
+
+        <!-- Main slide -->
+        <div class="slide">
+            <!-- Corner decorations -->
+            <div class="corner-decoration top-left"></div>
+            <div class="corner-decoration bottom-right"></div>
+
+            <!-- Photo section -->
+            <div class="photo-section">
+                <div class="photo-frame">
+                    <div class="geo-decoration circle"></div>
+                    <div class="photo-container">
+                        <img src="https://maas-log-prod.cn-wlcb.ufileos.com/anthropic/c9f87e22-356c-4cf5-aa49-451f7ed96675/c5ebfb89acddf953e5c46a0a16f805da.jpg?UCloudPublicKey=TOKEN_e15ba47a-d098-4fbd-9afc-a0dcf0e4e621&Expires=1767507590&Signature=5PHVvlSRVHNud53/m4XTaJf4Dgw=" alt="王铂淅">
+                        <div class="photo-overlay"></div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Info section -->
+            <div class="info-section">
+                <div class="badge">Financial Expert</div>
+
+                <h1 class="name">王铂淅 Boxie Wong</h1>
+
+                <div class="titles">
+                    <div class="title">
+                        <div class="title-icon"></div>
+                        <div class="title-text"><strong>重庆大学金融专业</strong></div>
+                    </div>
+                    <div class="title">
+                        <div class="title-icon"></div>
+                        <div class="title-text"><strong>AACTP认证高级培训师</strong> · AFP CFP教练</div>
+                    </div>
+                    <div class="title">
+                        <div class="title-icon"></div>
+                        <div class="title-text"><strong>国家高级经济师</strong> · 金融专业</div>
+                    </div>
+                    <div class="title">
+                        <div class="title-icon"></div>
+                        <div class="title-text">金融从业经验<strong>18年</strong>，主修宏观经济研究及相关行业研究</div>
+                    </div>
+                    <div class="title">
+                        <div class="title-icon"></div>
+                        <div class="title-text">曾任：北京金融办旗下京华金融研究院研究员</div>
+                    </div>
+                    <div class="title">
+                        <div class="title-icon"></div>
+                        <div class="title-text">曾任：某安证券分析师讲师</div>
+                    </div>
+                </div>
+
+                <div class="achievement">
+                    <div class="achievement-label">累计统筹家族规划与传承</div>
+                    <div class="achievement-value">
+                        15<span class="achievement-unit">亿元+</span>
+                    </div>
+                </div>
+
+                <div class="watermark">Wealth Planning Expert</div>
+            </div>
+
+            <!-- Gold accent line -->
+            <div class="accent-line"></div>
+        </div>
+    </div>
+
+    <script>
+        // Generate background particles
+        const particlesContainer = document.getElementById('particles');
+        for (let i = 0; i < 30; i++) {
+            const particle = document.createElement('div');
+            particle.className = 'particle';
+            particle.style.left = Math.random() * 100 + '%';
+            particle.style.top = Math.random() * 100 + '%';
+            particle.style.animationDelay = Math.random() * 20 + 's';
+            particle.style.animationDuration = (15 + Math.random() * 10) + 's';
+            particlesContainer.appendChild(particle);
+        }
+    </script>
+</body>
+</html>

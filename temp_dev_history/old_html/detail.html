@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>产品详情 - GLL</title>
+    <style>
+        /* 复用 GLL 标准样式 */
+        body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif; background-color: #fff; margin: 0; padding: 0; color: #333; line-height: 1.6; }
+        
+        .nav-bar { padding: 15px 20px; border-bottom: 1px solid #eee; position: sticky; top: 0; background: rgba(255,255,255,0.95); backdrop-filter: blur(5px); z-index: 100; }
+        .back-link { text-decoration: none; color: #333; font-size: 16px; font-weight: 500; }
+        
+        .content { max-width: 700px; margin: 0 auto; padding: 20px; }
+        
+        .article-title { font-size: 22px; font-weight: 700; margin-bottom: 20px; line-height: 1.4; }
+        
+        /* 列表样式 */
+        .feature-list { list-style: none; padding: 0; margin: 0 0 30px 0; }
+        .feature-item { margin-bottom: 12px; display: flex; align-items: baseline; }
+        .feature-icon { color: #d9534f; margin-right: 8px; font-weight: bold; font-size: 18px; }
+        .feature-key { font-weight: 700; color: #000; margin-right: 5px; }
+        .feature-val { color: #555; }
+
+        .section-header { font-size: 16px; font-weight: bold; margin: 30px 0 15px 0; border-left: 4px solid #d9534f; padding-left: 10px; }
+
+        /* 文件卡片 */
+        .file-card { display: flex; align-items: center; background: #f7f7f7; padding: 12px; border-radius: 6px; margin-bottom: 10px; text-decoration: none; color: #333; border: 1px solid #eee; transition: background 0.2s; }
+        .file-card:hover { background: #f0f0f0; }
+        
+        /* 图标类型 */
+        .file-icon { width: 40px; height: 40px; border-radius: 4px; display: flex; align-items: center; justify-content: center; font-size: 12px; font-weight: bold; text-transform: uppercase; margin-right: 12px; flex-shrink: 0; }
+        .icon-pdf { background: #ffebee; color: #c62828; }
+        .icon-ppt { background: #fff3e0; color: #e65100; }
+        .icon-doc { background: #e3f2fd; color: #1565c0; }
+        .icon-img { background: #e8f5e9; color: #2e7d32; }
+        
+        .file-info { flex: 1; overflow: hidden; }
+        .file-name { font-size: 14px; font-weight: 500; display: block; margin-bottom: 2px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+        .file-meta { font-size: 12px; color: #999; }
+
+        .link-item { display: block; margin-bottom: 10px; color: #0056b3; text-decoration: none; font-size: 15px; }
+        .link-item:hover { text-decoration: underline; }
+        .link-icon { color: #d9534f; margin-right: 5px; font-weight: bold; }
+        
+        .poster-box { margin: 20px 0; border-radius: 8px; overflow: hidden; border: 1px solid #eee; }
+        .poster-img { width: 100%; display: block; }
+        
+        /* 错误提示 */
+        .error-box { text-align: center; padding: 50px; color: #999; }
+    </style>
+</head>
+<body>
+
+<div class="nav-bar">
+    <a href="database.html" class="back-link">&larr; 返回列表</a>
+</div>
+
+<div class="content" id="app">
+    <!-- 内容加载中... -->
+</div>
+
+<!-- 引入数据文件 -->
+<script src="data.js"></script>
+
+<script>
+    // 1. 获取 URL 里的 id (例如 ?id=axa01)
+    const urlParams = new URLSearchParams(window.location.search);
+    const pid = urlParams.get('id');
+    const app = document.getElementById('app');
+
+    // 2. 从 data.js 获取数据
+    const data = products[pid];
+
+    if (!data) {
+        app.innerHTML = '<div class="error-box">❌ 未找到该产品资料<br>请检查链接 ID 是否正确</div>';
+    } else {
+        document.title = data.title; // 修改浏览器标签页标题
+        
+        let html = `<h1 class="article-title">${data.title}</h1>`;
+
+        // 生成红圈圈列表
+        if (data.features) {
+            html += `<div style="font-weight:bold; margin-bottom:15px;">产品要素：</div><ul class="feature-list">`;
+            data.features.forEach(item => {
+                html += `<li class="feature-item"><span class="feature-icon">⭕</span><span><span class="feature-key">${item.key}：</span><span class="feature-val">${item.val}</span></span></li>`;
+            });
+            html += `</ul>`;
+        }
+
+        // 生成文件组函数
+        function renderFiles(fileList) {
+            if(!fileList) return '';
+            let s = '';
+            fileList.forEach(f => {
+                let iconClass = 'icon-pdf';
+                if (f.type === 'doc') iconClass = 'icon-doc';
+                if (f.type === 'ppt') iconClass = 'icon-ppt';
+                if (f.type === 'img') iconClass = 'icon-img';  
+                
+                s += `<a href="${f.link}" target="_blank" class="file-card">
+                        <div class="file-icon ${iconClass}">${f.type.toUpperCase()}</div>
+                        <div class="file-info">
+                            <span class="file-name">${f.name}</span>
+                            <span class="file-meta">${f.size}</span>
+                        </div>
+                      </a>`;
+            });
+            return s;
+        }
+
+        // 第一组：产品介绍
+        if (data.group1) {
+            html += `<div class="section-header">一、产品介绍类</div>${renderFiles(data.group1)}`;
+        }
+
+        // 第二组：培训
+        if (data.group2) {
+            html += `<div class="section-header">二、产品培训 & 优惠</div>${renderFiles(data.group2)}`;
+        }
+
+        // 第三组：行销辅助 & 海报
+        if (data.poster || data.group3) {
+            html += `<div class="section-header">三、行销辅助类</div>`;
+            if (data.poster) {
+                html += `<div class="poster-box"><img src="${data.poster}" class="poster-img" alt="海报" onerror="this.style.display='none'"></div>`;
+            }
+            if (data.group3) {
+                html += renderFiles(data.group3);
+            }
+        }
+
+        // 第四组：链接
+        if (data.links) {
+            html += `<div class="section-header">四、常用工具链接</div>`;
+            data.links.forEach(l => {
+                html += `<a href="${l.url}" target="_blank" class="link-item"><span class="link-icon">⭕</span> ${l.name}</a>`;
+            });
+        }
+
+        app.innerHTML = html;
+    }
+</script>
+
+</body>
+</html>

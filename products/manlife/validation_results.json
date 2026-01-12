@@ -1,0 +1,17 @@
+{
+  "irr": {
+    "year10": 65.38,
+    "year20": 68.09
+  },
+  "si": {
+    "year10": -15.16,
+    "year20": -8.06
+  },
+  "break_even_year": 6,
+  "year10_data": {
+    "total_premium": 500000,
+    "total_cv": 664349,
+    "total_death": 843404
+  },
+  "validation_passed": false
+}

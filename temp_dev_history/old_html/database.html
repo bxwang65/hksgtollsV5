@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GLL 海外业务资料库</title>
+    <!-- 引入通用样式表 -->
+    <link rel="stylesheet" href="css/common.css">
+    <style>
+        /* 页面特定样式 */
+        .article-list {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+
+        .wx-card {
+            background: white;
+            padding: 15px;
+            border-radius: 8px;
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            text-decoration: none;
+            color: #333;
+            border: 1px solid #eaeaea;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.03);
+            transition: all 0.2s;
+        }
+
+        .wx-card:hover {
+            background-color: #fafafa;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+        }
+
+        .wx-info {
+            flex: 1;
+            padding-right: 15px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            height: 100%;
+        }
+
+        .wx-title {
+            font-size: 16px;
+            font-weight: 500;
+            line-height: 1.5;
+            color: #333;
+            margin-bottom: 8px;
+            display: -webkit-box;
+            -webkit-line-clamp: 2;
+            -webkit-box-orient: vertical;
+            overflow: hidden;
+        }
+
+        .wx-desc {
+            font-size: 13px;
+            color: #999;
+            display: -webkit-box;
+            -webkit-line-clamp: 1;
+            -webkit-box-orient: vertical;
+            overflow: hidden;
+        }
+
+        .wx-thumb {
+            width: 80px;
+            height: 80px;
+            flex-shrink: 0;
+            border-radius: 4px;
+            overflow: hidden;
+            background-color: #f0f0f0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 24px;
+            color: #ccc;
+        }
+
+        .wx-thumb img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- 头部 -->
+    <header>
+        <img src="logo.png" alt="GLL Logo" class="logo">
+    </header>
+
+    <!-- 主内容区 -->
+    <div class="container container-narrow">
+        <a href="index.html" class="back-btn">&larr; 返回主页</a>
+
+        <!-- 搜索框 -->
+        <div class="search-box">
+            <input type="text" id="searchInput" class="search-input" placeholder="🔍 搜索资料...">
+        </div>
+
+        <!-- 资料列表 -->
+        <div class="article-list" id="articleList">
+
+            <!-- 安盛产品入口 -->
+            <a href="detail.html?id=axa01" class="wx-card">
+                <div class="wx-info">
+                    <div class="wx-title">【热门产品】安盛【盛利II储蓄保险 — 至尊】</div>
+                    <div class="wx-desc">557极致提领，预期收益高，30年IRR可达6.5%。</div>
+                </div>
+                <div class="wx-thumb">
+                    <img src="images/axa_logo.png" alt="AXA">
+                </div>
+            </a>
+
+            <!-- 国寿产品入口 -->
+            <a href="detail.html?id=cl01" class="wx-card">
+                <div class="wx-info">
+                    <div class="wx-title">【国S新品】国寿海外【傲珑盛世】</div>
+                    <div class="wx-desc">2年缴费，"255"极致提领，预缴享5%利率，央企背书。</div>
+                </div>
+                <div class="wx-thumb">
+                    <img src="images/cl_logo.png" alt="China Life">
+                </div>
+            </a>
+
+            <!-- 示例文章 -->
+            <a href="#" class="wx-card">
+                <div class="wx-info">
+                    <div class="wx-title">2025年保费融资市场展望</div>
+                    <div class="wx-desc">美联储降息预期下的策略调整。</div>
+                </div>
+                <div class="wx-thumb"><span>📄</span></div>
+            </a>
+
+            <!-- 太保香港产品入口 -->
+            <a href="detail.html?id=cpic01" class="wx-card">
+                <div class="wx-info">
+                    <div class="wx-title">【太保香港】世代鑫享增额终身寿险</div>
+                    <div class="wx-desc">三地上市央企，双核稳定，港属分红高预期，灵活提取。</div>
+                </div>
+                <div class="wx-thumb">
+                    <img src="images/cpic_logo.png" alt="CPIC">
+                </div>
+            </a>
+
+            <!-- 周大福人寿产品入口 -->
+            <a href="detail.html?id=ctf01" class="wx-card">
+                <div class="wx-info">
+                    <div class="wx-title">【周大福人寿】飞Y·盛世 (Value+)</div>
+                    <div class="wx-desc">2年缴费，10.1%预缴高息，独创"234-567"提领密码。</div>
+                </div>
+                <div class="wx-thumb">
+                    <img src="images/ctf_logo.png" alt="CTF Life">
+                </div>
+            </a>
+
+            <!-- 保诚香港产品入口 -->
+            <a href="detail.html?id=pru01" class="wx-card">
+                <div class="wx-info">
+                    <div class="wx-title">【保诚香港】信守明天多元货币计划</div>
+                    <div class="wx-desc">英式分红鼻祖，首创"自主入息"类信托功能，2025全面升级收益。</div>
+                </div>
+                <div class="wx-thumb">
+                    <img src="images/pru_logo.png" alt="Prudential">
+                </div>
+            </a>
+
+            <!-- 宏利产品入口 -->
+            <a href="detail.html?id=manu01" class="wx-card">
+                <div class="wx-info">
+                    <div class="wx-title">【宏利旗舰】宏利【宏Z传承】储蓄计划</div>
+                    <div class="wx-desc">567灵活提取，跨代传承，标普AA-级央企背景，2年/5年期热销中。</div>
+                </div>
+                <div class="wx-thumb">
+                    <img src="images/manu_logo.png" alt="Manulife">
+                </div>
+            </a>
+
+            <!-- 永明产品入口 -->
+            <a href="detail.html?id=sun01" class="wx-card">
+                <div class="wx-info">
+                    <div class="wx-title">【永明爆款】永明【星河Z享2】储蓄计划</div>
+                    <div class="wx-desc">2年期缴，"225"市场最快提领，复归红利双锁定，标普AA级。</div>
+                </div>
+                <div class="wx-thumb">
+                    <img src="images/sun_logo.png" alt="SunLife">
+                </div>
+            </a>
+        </div>
+    </div>
+
+    <!-- 页脚 -->
+    <footer>
+        &copy; 2025 GLL Knowledge Base.
+    </footer>
+
+    <!-- 引入通用JavaScript库 -->
+    <script src="js/common.js"></script>
+
+    <!-- 页面特定脚本 -->
+    <script>
+        // 初始化搜索过滤功能
+        document.addEventListener('DOMContentLoaded', function() {
+            initSearchFilter('searchInput', 'articleList', 'wx-card', ['wx-title', 'wx-desc']);
+        });
+    </script>
+</body>
+</html>

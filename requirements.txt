@@ -1,0 +1,8 @@
+# Python dependencies for Railway deployment
+# 本地开发不受影响
+
+Flask==3.0.0
+Flask-CORS==4.0.0
+pdfplumber==0.11.0
+Pillow==10.2.0
+gunicorn==21.2.0

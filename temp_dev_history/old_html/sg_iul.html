@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GLL 新加坡 IUL 融资精算器</title>
+    <style>
+        /* GLL Pro 风格 */
+        body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; background-color: #f0f2f5; margin: 0; color: #333; display: flex; flex-direction: column; min-height: 100vh; }
+        header { background-color: #1a1a1a; padding: 20px 0; text-align: center; box-shadow: 0 4px 12px rgba(0,0,0,0.1); }
+        .logo { height: 55px; width: auto; filter: invert(1); display: block; margin: 0 auto; }
+        .container { padding: 20px; max-width: 700px; margin: 20px auto; width: 100%; box-sizing: border-box; flex: 1; }
+        .card { background-color: white; padding: 25px; border-radius: 12px; box-shadow: 0 4px 20px rgba(0,0,0,0.06); margin-bottom: 20px; }
+        h2 { margin-top: 0; font-size: 18px; border-bottom: 2px solid #f0f2f5; padding-bottom: 12px; margin-bottom: 20px; font-weight: 700; color: #1a1a1a; }
+        
+        .section-title { font-size: 14px; font-weight: 700; color: #004080; margin-bottom: 12px; display: flex; align-items: center; text-transform: uppercase; letter-spacing: 0.5px; }
+        .section-title::before { content: ''; display: inline-block; width: 4px; height: 14px; background-color: #004080; margin-right: 8px; border-radius: 2px; }
+        
+        .input-group { margin-bottom: 15px; }
+        .input-row { display: flex; gap: 15px; }
+        .input-half { flex: 1; }
+        label { display: block; margin-bottom: 6px; font-weight: 600; font-size: 13px; color: #555; }
+        input[type="number"] { width: 100%; padding: 12px; border: 1px solid #e1e4e8; border-radius: 8px; font-size: 15px; background-color: #fcfcfc; transition: all 0.2s; box-sizing: border-box; }
+        input[type="number"]:focus { border-color: #333; background-color: #fff; outline: none; }
+        
+        /* 快捷场景按钮 */
+        .scenario-tags { display: flex; gap: 8px; margin-top: 8px; flex-wrap: wrap; }
+        .tag { font-size: 12px; padding: 6px 10px; border-radius: 20px; background: #e9ecef; color: #555; cursor: pointer; border: 1px solid #dee2e6; transition: all 0.2s; }
+        .tag:hover { background: #004080; color: white; border-color: #004080; }
+        
+        .btn { background-color: #1a1a1a; color: white; border: none; padding: 16px; width: 100%; border-radius: 8px; font-size: 16px; font-weight: bold; cursor: pointer; transition: background 0.3s; margin-top: 10px; }
+        .btn:hover { background-color: #333; transform: translateY(-1px); }
+
+        /* 结果展示区 */
+        .result-dashboard { display: grid; grid-template-columns: 1fr 1fr; gap: 15px; margin-bottom: 20px; }
+        .dash-item { background: #f8f9fa; border: 1px solid #eee; padding: 15px; border-radius: 8px; text-align: center; }
+        .dash-label { font-size: 12px; color: #666; margin-bottom: 5px; }
+        .dash-value { font-size: 20px; font-weight: bold; color: #333; }
+        .large { font-size: 28px; color: #004080; }
+        
+        /* 压力测试表格 */
+        table { width: 100%; border-collapse: collapse; margin-top: 10px; font-size: 13px; }
+        th, td { padding: 10px; text-align: center; border-bottom: 1px solid #eee; }
+        th { background-color: #f1f3f5; color: #555; font-weight: 600; }
+        tr:hover { background-color: #f8f9fa; }
+        .positive { color: #28a745; font-weight: bold; }
+        .negative { color: #dc3545; font-weight: bold; }
+
+        .risk-bar { background-color: #fff3cd; color: #856404; padding: 10px; border-radius: 6px; font-size: 13px; margin-top: 15px; display: none; border: 1px solid #ffeeba; }
+
+        footer { text-align: center; padding: 30px 20px; font-size: 12px; color: #aaa; }
+    </style>
+</head>
+<body>
+
+<header>
+    <img src="logo.png" alt="GLL Logo" class="logo">
+</header>
+
+<div class="container">
+    <div class="card">
+        <h2>新加坡 IUL 融资方案 (SGP Premium Financing)</h2>
+        
+        <!-- 1. 保单信息 -->
+        <div class="section-title">保单基础信息 (Policy Info)</div>
+        <div class="input-row">
+            <div class="input-half">
+                <div class="input-group">
+                    <label>总保费 (USD Single Premium)</label>
+                    <input type="number" id="premium" value="2538481">
+                </div>
+            </div>
+            <div class="input-half">
+                <div class="input-group">
+                    <label>身故保额 (Sum Assured USD)</label>
+                    <input type="number" id="sa" value="10000000">
+                </div>
+            </div>
+        </div>
+        <div class="input-row">
+            <div class="input-half">
+                <div class="input-group">
+                    <label>首日现金价值 (Day 1 CSV)</label>
+                    <input type="number" id="csv" value="2060000" placeholder="通常为保费的80%左右">
+                </div>
+            </div>
+            <div class="input-half">
+                <div class="input-group">
+                    <label>IUL 预期派息率 (%)</label>
+                    <input type="number" id="policyRate" value="5.75" step="0.01">
+                    <!-- 快捷标签 -->
+                    <div class="scenario-tags">
+                        <div class="tag" onclick="setPolicyRate(0)">0% 保底</div>
+                        <div class="tag" onclick="setPolicyRate(3.25)">3.25% 保守</div>
+                        <div class="tag" onclick="setPolicyRate(7.25)">7.25% 平均</div>
+                        <div class="tag" onclick="setPolicyRate(11.2)">11.2% 上限</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 2. 融资参数 -->
+        <div class="section-title">融资与汇率 (Loan & FX)</div>
+        <div class="input-row">
+            <div class="input-half">
+                <div class="input-group">
+                    <label>融资比例 LTV (% of CSV)</label>
+                    <input type="number" id="ltv" value="90">
+                </div>
+            </div>
+            <div class="input-half">
+                <div class="input-group">
+                    <label>当前贷款利率 (%)</label>
+                    <input type="number" id="loanRate" value="5.5" step="0.01">
+                </div>
+            </div>
+        </div>
+        <div class="input-row">
+            <div class="input-half">
+                <div class="input-group">
+                    <label>银行手续费 (USD)</label>
+                    <input type="number" id="bankFee" value="60000">
+                </div>
+            </div>
+            <div class="input-half">
+                <div class="input-group">
+                    <label>融资货币升值 (%)</label>
+                    <input type="number" id="fxAppreciation" value="0" placeholder="如日元升值输入 10">
+                </div>
+            </div>
+        </div>
+
+        <button class="btn" onclick="calculate()">生成分析 (Generate Analysis)</button>
+    </div>
+
+    <!-- 结果展示 -->
+    <div class="card" id="resultCard" style="display:none;">
+        <h2>测算结果 (Analysis)</h2>
+        
+        <!-- 仪表盘 -->
+        <div class="result-dashboard">
+            <div class="dash-item">
+                <div class="dash-label">客户自付金额 (Equity)</div>
+                <div class="dash-value large" id="resEquity">--</div>
+            </div>
+            <div class="dash-item">
+                <div class="dash-label">初始身故杠杆 (Leverage)</div>
+                <div class="dash-value large" id="resLeverage">-- x</div>
+            </div>
+            <div class="dash-item">
+                <div class="dash-label">净身故保额 (Net SA)</div>
+                <div class="dash-value" id="resNetSA">--</div>
+            </div>
+            <div class="dash-item">
+                <div class="dash-label">当年净息差收益 (Net Spread)</div>
+                <div class="dash-value" id="resNetIncome">--</div>
+            </div>
+        </div>
+
+        <!-- 汇率风险警示 -->
+        <div id="fxWarning" class="risk-bar"></div>
+
+        <!-- 压力测试表 -->
+        <div class="section-title" style="margin-top:20px;">
+            贷款利率敏感度分析 (Rate Sensitivity)<br>
+            <span style="font-size:11px; font-weight:normal; text-transform:none; color:#666;">
+                基于当前 IUL 派息率: <span id="displayPolicyRate" style="color:#004080; font-weight:bold;"></span>%
+            </span>
+        </div>
+        
+        <table id="stressTable">
+            <thead>
+                <tr>
+                    <th>贷款利率</th>
+                    <th>利息成本 (USD)</th>
+                    <th>息差收益 (USD)</th>
+                    <th>净回报率 (ROI)</th>
+                </tr>
+            </thead>
+            <tbody>
+                <!-- JS 动态生成 -->
+            </tbody>
+        </table>
+        <div style="font-size:11px; color:#999; margin-top:10px; text-align:center;">
+            *ROI = (保单收益 - 贷款成本) / 自付本金 (首年静态测算)
+        </div>
+    </div>
+</div>
+
+<footer>
+    &copy; GLL International Life Financing Tool. Internal Use Only.
+</footer>
+
+<script>
+    function formatMoney(num) {
+        return "$" + Math.round(num).toLocaleString('en-US');
+    }
+
+    // 快捷设置派息率
+    function setPolicyRate(rate) {
+        document.getElementById('policyRate').value = rate;
+        calculate(); // 自动触发计算
+    }
+
+    function calculate() {
+        // 1. 获取输入
+        let prem = parseFloat(document.getElementById('premium').value);
+        let sa = parseFloat(document.getElementById('sa').value);
+        let csv = parseFloat(document.getElementById('csv').value);
+        let policyRate = parseFloat(document.getElementById('policyRate').value) / 100;
+        
+        let ltv = parseFloat(document.getElementById('ltv').value) / 100;
+        let currentLoanRate = parseFloat(document.getElementById('loanRate').value) / 100;
+        let bankFee = parseFloat(document.getElementById('bankFee').value);
+        let fxPct = parseFloat(document.getElementById('fxAppreciation').value) / 100;
+
+        // 2. 基础计算 (Day 1)
+        // 贷款额度 = 首日CSV * LTV
+        let loanPrincipalUSD = csv * ltv; 
+        
+        // 考虑汇率风险：实际美元负债 = 初始贷款额 * (1 + 升值幅度)
+        let actualLoanLiability = loanPrincipalUSD * (1 + fxPct);
+
+        // 客户自付 = 总保费 - 银行放款(初始) + 手续费
+        let equity = (prem - loanPrincipalUSD) + bankFee;
+
+        // 净身故赔偿 = 保额 - 实际负债
+        let netSA = sa - actualLoanLiability;
+
+        // 杠杆倍数
+        let leverage = sa / equity;
+
+        // 3. 现金流计算
+        // 保单收益 (首年静态：基于保费估算)
+        let policyIncome = prem * policyRate;
+        
+        // 贷款成本
+        let loanCost = actualLoanLiability * currentLoanRate;
+        
+        let netIncome = policyIncome - loanCost;
+
+        // 4. 渲染仪表盘
+        document.getElementById('resEquity').textContent = formatMoney(equity);
+        document.getElementById('resLeverage').textContent = leverage.toFixed(1) + "x";
+        document.getElementById('resNetSA').textContent = formatMoney(netSA);
+        
+        let incomeEl = document.getElementById('resNetIncome');
+        incomeEl.textContent = formatMoney(netIncome);
+        incomeEl.style.color = netIncome >= 0 ? "#28a745" : "#dc3545";
+
+        // 5. 汇率风险提示
+        let fxDiv = document.getElementById('fxWarning');
+        if (fxPct > 0) {
+            let extraDebt = actualLoanLiability - loanPrincipalUSD;
+            fxDiv.style.display = 'block';
+            fxDiv.innerHTML = `⚠️ <b>汇率风险警示：</b> 融资货币升值 ${fxPct*100}%，导致您的美元债务增加 <b>${formatMoney(extraDebt)}</b>，净保额和回报率已相应缩水。`;
+        } else {
+            fxDiv.style.display = 'none';
+        }
+
+        // 6. 生成压力测试表格
+        let tableBody = document.querySelector('#stressTable tbody');
+        tableBody.innerHTML = '';
+        document.getElementById('displayPolicyRate').textContent = (policyRate * 100).toFixed(2);
+
+        // 设定测试区间
+        let stressRates = [0.025, 0.035, 0.045, 0.055, 0.065, 0.075];
+        if (!stressRates.includes(currentLoanRate)) {
+            stressRates.push(currentLoanRate);
+            stressRates.sort();
+        }
+
+        stressRates.forEach(rate => {
+            let cost = actualLoanLiability * rate;
+            let net = policyIncome - cost;
+            let roi = (net / equity) * 100;
+
+            let row = document.createElement('tr');
+            
+            // 高亮当前行
+            if (Math.abs(rate - currentLoanRate) < 0.0001) {
+                row.style.backgroundColor = "#e8f0fe";
+                row.style.border = "2px solid #004080";
+            }
+
+            row.innerHTML = `
+                <td>${(rate * 100).toFixed(2)}%</td>
+                <td>${formatMoney(cost)}</td>
+                <td class="${net >= 0 ? 'positive' : 'negative'}">${formatMoney(net)}</td>
+                <td class="${roi >= 0 ? 'positive' : 'negative'}">${roi.toFixed(2)}%</td>
+            `;
+            tableBody.appendChild(row);
+        });
+
+        document.getElementById('resultCard').style.display = 'block';
+    }
+</script>
+
+</body>
+</html>

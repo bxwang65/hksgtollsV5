@@ -1,0 +1,2173 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
+    <meta http-equiv="Pragma" content="no-cache">
+    <meta http-equiv="Expires" content="0">
+    <title>太平洋世代悦享储蓄计划2 - 储蓄保险计划书生成器</title>
+    <link rel="stylesheet" href="../../css/common.css?v=23">
+    <style>
+        /* 页面特定样式 - 高端专业设计 */
+        .proposal-container {
+            max-width: 1000px;
+            margin: 0 auto;
+            background: white;
+            padding: 35px 45px;
+            border-radius: 6px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.04);
+        }
+
+        .proposal-header {
+            text-align: left;
+            padding-bottom: 18px;
+            margin-bottom: 25px;
+            border-bottom: 2px solid #8B5CF6;
+        }
+
+        .proposal-title {
+            font-size: 22px;
+            font-weight: 700;
+            color: #1a1a1a;
+            margin-bottom: 6px;
+            letter-spacing: 0.3px;
+        }
+
+        .proposal-subtitle {
+            font-size: 12px;
+            color: #999;
+            font-weight: 400;
+            letter-spacing: 0.2px;
+        }
+
+        .proposal-info {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+            gap: 15px;
+            margin-bottom: 25px;
+            padding: 20px;
+            background: #fafbfc;
+            border-radius: 4px;
+            border: 1px solid #e8e8e8;
+        }
+
+        .info-item {
+            text-align: center;
+            padding: 12px;
+            background: white;
+            border-radius: 4px;
+            border: 1px solid #f0f0f0;
+        }
+
+        .info-item:hover {
+            border-color: #8B5CF6;
+            box-shadow: 0 2px 6px rgba(0, 86, 179, 0.08);
+        }
+
+        .info-label {
+            font-size: 11px;
+            color: #999;
+            margin-bottom: 6px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            font-weight: 500;
+        }
+
+        .info-value {
+            font-size: 18px;
+            font-weight: 700;
+            color: #8B5CF6;
+        }
+
+        .proposal-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 15px 0;
+            font-size: 12px;
+            border-top: 2px solid #8B5CF6;
+        }
+
+        .proposal-table th {
+            background: #8B5CF6;
+            color: white;
+            padding: 10px 12px;
+            text-align: center;
+            font-weight: 600;
+            font-size: 12px;
+            letter-spacing: 0.3px;
+            text-transform: uppercase;
+            border-bottom: 1px solid #6D28D9;
+        }
+
+        .proposal-table td {
+            padding: 10px 12px;
+            text-align: center;
+            border-bottom: 1px solid #e8e8e8;
+            font-size: 12px;
+            color: #333;
+        }
+
+        .proposal-table tr:nth-child(even) {
+            background: #f8f9fa;
+        }
+
+        .proposal-table tbody tr:hover {
+            background: #e8f4fd;
+        }
+
+        .proposal-table tbody tr {
+            height: 36px;
+        }
+
+        .proposal-table tbody tr td:first-child {
+            font-weight: 600;
+            color: #8B5CF6;
+            background: rgba(0, 86, 179, 0.03);
+        }
+
+        .highlight-value {
+            font-weight: 700;
+            color: #8B5CF6;
+        }
+
+        .control-panel {
+            background: #f8f9fa;
+            padding: 25px;
+            border-radius: 8px;
+            margin-bottom: 30px;
+        }
+
+        .control-title {
+            font-size: 18px;
+            font-weight: 700;
+            margin-bottom: 20px;
+            color: #1a1a1a;
+        }
+
+        .premium-display {
+            font-size: 48px;
+            font-weight: 800;
+            color: #8B5CF6;
+            text-align: center;
+            margin: 20px 0;
+        }
+
+        .premium-label {
+            font-size: 14px;
+            color: #666;
+            text-align: center;
+            margin-bottom: 10px;
+        }
+
+        .export-btn {
+            background: #8B5CF6;
+            color: white;
+            border: none;
+            padding: 15px 40px;
+            border-radius: 8px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            display: block;
+            margin: 30px auto;
+            transition: all 0.3s;
+        }
+
+        .export-btn:hover {
+            background: #00255a;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+        }
+
+        @media print {
+            .control-panel, .export-btn {
+                display: none;
+            }
+            .proposal-container {
+                box-shadow: none;
+            }
+        }
+
+        /* PDF上传动画 */
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        #pdfUploadArea:hover {
+            background: #e9ecef !important;
+            border-color: #6D28D9 !important;
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <img src="../../logo_new.png" alt="HK&SG Tools" class="logo">
+        <div class="header-title">储蓄保险计划书生成器</div>
+    </header>
+
+    <div class="container">
+        <a href="../../index.html" class="back-btn">&larr; 返回主页</a>
+
+        <div class="card-simple">
+            <h2>太平洋世代悦享储蓄计划2」</h2>
+
+            <div class="control-panel">
+                <div class="control-title">基础参数配置</div>
+
+                <div class="input-group">
+                    <label>被保险人年龄</label>
+                    <input type="number" id="insuredAge" value="30" min="0" max="100" step="1"
+                           onchange="applyWithdrawalScheme()" oninput="applyWithdrawalScheme()">
+                </div>
+
+                <div class="input-group">
+                    <label>年缴保费 (USD)</label>
+                    <input type="number" id="annualPremium" value="100000" min="10000" step="5000"
+                           onchange="applyWithdrawalScheme()" oninput="applyWithdrawalScheme()">
+                </div>
+
+                <div class="input-group">
+                    <label>缴费年期</label>
+                    <select id="paymentYears" onchange="updateProposal()">
+                        <option value="5" selected>5年</option>
+                    </select>
+                </div>
+
+                <div class="input-group">
+                    <label>显示间隔</label>
+                    <select id="displayInterval" onchange="applyWithdrawalScheme()">
+                        <option value="1" selected>每年</option>
+                        <option value="5">每5年</option>
+                        <option value="10">每10年</option>
+                    </select>
+                </div>
+
+                <div class="premium-display">
+                    $<span id="displayPremium">10,000</span>
+                </div>
+                <div class="premium-label">年缴保费</div>
+            </div>
+
+            <div class="control-panel">
+                <div class="control-title">优惠配置</div>
+
+                <!-- 预缴选项 -->
+                <div class="input-group">
+                    <label>是否预缴保费</label>
+                    <select id="enablePrepay" onchange="togglePrepayOptions(); applyWithdrawalScheme()">
+                        <option value="false" selected>否</option>
+                        <option value="true">是</option>
+                    </select>
+                </div>
+
+                <div id="prepayOptions" style="display: none;">
+                    <div class="input-group">
+                        <label>预缴利率 (%)</label>
+                        <input type="number" id="prepayInterestRate" value="4.5" min="0" max="10" step="0.1"
+                               onchange="applyWithdrawalScheme()" oninput="applyWithdrawalScheme()">
+                    </div>
+
+                    <div class="input-group">
+                        <label>预缴利息抵扣时间</label>
+                        <select id="prepayInterestTiming" onchange="applyWithdrawalScheme()">
+                            <option value="预缴时抵扣">预缴时直接抵扣</option>
+                            <option value="第5年提取" selected>第5年提取</option>
+                        </select>
+                    </div>
+                </div>
+
+                <!-- 优惠类型 -->
+                <div class="input-group">
+                    <label>优惠类型</label>
+                    <select id="discountType" onchange="toggleDiscountOptions(); applyWithdrawalScheme()">
+                        <option value="none" selected>无优惠</option>
+                        <option value="折扣">保费折扣</option>
+                        <option value="回赠">保费回赠</option>
+                    </select>
+                </div>
+
+                <!-- 折扣选项 -->
+                <div id="discountOptions" style="display: none;">
+                    <div class="input-group">
+                        <label>首年折扣比例 (%)</label>
+                        <input type="number" id="firstYearDiscount" value="8" min="0" max="50" step="1"
+                               onchange="applyWithdrawalScheme()" oninput="applyWithdrawalScheme()">
+                    </div>
+
+                    <div class="input-group">
+                        <label>次年折扣比例 (%)</label>
+                        <input type="number" id="secondYearDiscount" value="12" min="0" max="50" step="1"
+                               onchange="applyWithdrawalScheme()" oninput="applyWithdrawalScheme()">
+                    </div>
+
+                    <div class="input-group">
+                        <label>折扣抵扣时间</label>
+                        <select id="discountTiming" onchange="updateProposal()">
+                            <option value="预缴时抵扣">预缴时直接抵扣</option>
+                            <option value="次年抵扣" selected>次年抵扣保费</option>
+                        </select>
+                    </div>
+                </div>
+
+                <!-- 回赠选项 -->
+                <div id="rebateOptions" style="display: none;">
+                    <div class="input-group">
+                        <label>回赠比例 (%)</label>
+                        <input type="number" id="rebateRate" value="22" min="0" max="50" step="1"
+                               onchange="applyWithdrawalScheme()" oninput="applyWithdrawalScheme()">
+                    </div>
+
+                    <div class="input-group">
+                        <label>回赠时间</label>
+                        <select id="rebateTiming" onchange="updateProposal()">
+                            <option value="次年回赠" selected>次年回赠（抵扣保费）</option>
+                            <option value="第5年回赠">第5年回赠（返还账户）</option>
+                        </select>
+                    </div>
+
+                    <div class="input-group">
+                        <label>回赠方式</label>
+                        <select id="rebateMethod" onchange="updateProposal()">
+                            <option value="抵扣保费" selected>抵扣保费</option>
+                            <option value="返还账户">返还到账户</option>
+                        </select>
+                    </div>
+                </div>
+            </div>
+
+            <div class="control-panel">
+                <div class="control-title">提取配置（可选）</div>
+
+                <div class="input-group">
+                    <label>是否启用提取</label>
+                    <select id="enableWithdrawal" onchange="toggleWithdrawalOptions(); updateProposal()">
+                        <option value="false" selected>否（不提取）</option>
+                        <option value="true">是（启用提取）</option>
+                    </select>
+                </div>
+
+                <div id="withdrawalOptions" style="display: none;">
+                    <!-- 预设方案 -->
+                    <div class="input-group">
+                        <label>提取方案</label>
+                        <select id="withdrawalSchemeType" onchange="applyWithdrawalScheme()">
+                            <option value="none" selected>不提取（官方数据）</option>
+                            <option value="custom">自定义（仅支持上传计划书）</option>
+                        </select>
+                    </div>
+
+                    <!-- 自定义提取参数 -->
+                    <div id="customWithdrawalParams">
+                        <!-- PDF上传区域 -->
+                        <div class="input-group">
+                            <label>官方计划书 (可选)</label>
+                            <div id="pdfUploadArea"
+                                 onclick="document.getElementById('pdfFileInput').click()"
+                                 ondragover="handleDragOver(event)"
+                                 ondragleave="handleDragLeave(event)"
+                                 ondrop="handleDrop(event)"
+                                 style="border: 2px dashed #8B5CF6; border-radius: 8px; padding: 20px; text-align: center; cursor: pointer; background: #f8f9fa; transition: all 0.3s;">
+                                <div style="font-size: 32px; margin-bottom: 10px;">📄</div>
+                                <div style="font-size: 14px; color: #8B5CF6; font-weight: 600;">点击或拖拽上传官方PDF计划书</div>
+                                <div style="font-size: 12px; color: #666; margin-top: 5px;">支持太平洋世代悦享储蓄计划2官方计划书</div>
+                                <input type="file" id="pdfFileInput" accept=".pdf" style="display: none;" onchange="handlePDFUpload(this)">
+                            </div>
+                            <div id="pdfUploadSuccess" style="display: none; margin-top: 10px; padding: 12px; background: #d4edda; border: 1px solid #c3e6cb; border-radius: 6px; position: relative;">
+                                <div style="font-size: 14px; color: #155724; font-weight: 600;">✅ 已成功导入官方计划书数据</div>
+                                <div id="pdfFileInfo" style="font-size: 12px; color: #155724; margin-top: 5px;"></div>
+                                <button onclick="removePDF()" style="position: absolute; top: 10px; right: 10px; background: #dc3545; color: white; border: none; border-radius: 4px; padding: 4px 10px; font-size: 12px; cursor: pointer;">删除</button>
+                            </div>
+                            <div id="pdfUploadError" style="display: none; margin-top: 10px; padding: 12px; background: #f8d7da; border: 1px solid #f5c6cb; border-radius: 6px;">
+                                <div id="pdfErrorMessage" style="font-size: 14px; color: #721c24;"></div>
+                            </div>
+                            <div id="pdfUploading" style="display: none; margin-top: 10px; padding: 12px; background: #fff3cd; border: 1px solid #ffeaa7; border-radius: 6px;">
+                                <div style="display: flex; align-items: center; justify-content: center; gap: 10px;">
+                                    <div class="spinner" style="width: 20px; height: 20px; border: 2px solid #f3f3f3; border-top: 2px solid #8B5CF6; border-radius: 50%; animation: spin 1s linear infinite;"></div>
+                                    <div style="font-size: 14px; color: #856404;">正在解析PDF...</div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="input-group">
+                            <label>提取开始年份</label>
+                            <input type="number" id="withdrawalStartYear" value="6" min="1" max="30"
+                                   onchange="updateProposal()" oninput="updateProposal()">
+                        </div>
+
+                        <div class="input-group">
+                            <label>提取比例 (%)</label>
+                            <input type="number" id="withdrawalRate" value="7" min="1" max="30" step="0.5"
+                                   onchange="updateWithdrawalAmount(); updateProposal()" oninput="updateWithdrawalAmount(); updateProposal()">
+                        </div>
+
+                        <div class="input-group">
+                            <label>年提取金额 (USD)</label>
+                            <input type="number" id="withdrawalAmount" value="10500" min="1000" step="500"
+                                   onchange="updateWithdrawalRate(); updateProposal()" oninput="updateWithdrawalRate(); updateProposal()">
+                        </div>
+                    </div>
+
+                    <!-- 方案说明 -->
+                    <div id="withdrawalSchemeInfo" style="margin-top: 15px; padding: 15px; background: #e8f4f8; border-radius: 6px; border-left: 4px solid #8B5CF6;">
+                        <div style="font-size: 13px; color: #666; margin-bottom: 8px;">当前方案：</div>
+                        <div id="schemeDescription" style="font-size: 15px; font-weight: 600; color: #8B5CF6;">自定义方案</div>
+                        <div id="schemeDetails" style="font-size: 13px; color: #333; margin-top: 8px;"></div>
+                    </div>
+                </div>
+            </div>
+
+            <div id="proposalContent">
+                <!-- 计划书内容将在这里动态生成 -->
+            </div>
+
+            <div style="display: flex; gap: 15px; justify-content: center; margin-top: 30px; padding: 20px; background: #f8f9fa; border-radius: 8px;">
+                <button class="export-btn" onclick="exportAsImage()" style="flex: 1; max-width: 200px;">📸 导出为图片</button>
+                <button class="export-btn" onclick="exportAsExcel()" style="flex: 1; max-width: 200px;">📊 导出为Excel</button>
+                <button class="export-btn" onclick="exportAsPDF()" style="flex: 1; max-width: 200px;">📄 导出为PDF</button>
+            </div>
+        </div>
+    </div>
+
+    <footer>
+        &copy; 2025 HK&SG Tools Suite.
+    </footer>
+
+    <!-- 引入html2canvas库（用于截图）- 使用本地版本 -->
+    <script src="../../libs/html2canvas.min.js?v=23"></script>
+
+    <!-- 引入SheetJS（用于Excel导出） -->
+    <script src="https://cdn.sheetjs.com/xlsx-0.20.1/package/dist/xlsx.full.min.js"></script>
+
+    <!-- 引入jsPDF（用于PDF导出） -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf-autotable/3.6.0/jspdf.plugin.autotable.min.js"></script>
+
+    <!-- ✅ 产品名称脱敏 -->
+    <script src="../../js/product_name_mapping.js?v=24"></script>
+
+    <!-- ✅ 太平洋世代悦享储蓄计划2官方数据 -->
+    <script src="js/aia_official_data.js?v=23"></script>
+
+    <script>
+        let currentProposal = null;
+        let isDataFromPDF = false;  // ⭐ 标记数据是否来自PDF导入
+        let pdfData = null;  // ⭐ 保存PDF原始数据
+
+        /**
+         * 切换预缴选项显示
+         */
+        function togglePrepayOptions() {
+            const enablePrepay = document.getElementById('enablePrepay').value === 'true';
+            const prepayOptions = document.getElementById('prepayOptions');
+            prepayOptions.style.display = enablePrepay ? 'block' : 'none';
+        }
+
+        /**
+         * 切换折扣/回赠选项显示
+         */
+        function toggleDiscountOptions() {
+            const discountType = document.getElementById('discountType').value;
+            const discountOptions = document.getElementById('discountOptions');
+            const rebateOptions = document.getElementById('rebateOptions');
+
+            discountOptions.style.display = discountType === '折扣' ? 'block' : 'none';
+            rebateOptions.style.display = discountType === '回赠' ? 'block' : 'none';
+        }
+
+        /**
+         * 切换提取选项显示
+         */
+        function toggleWithdrawalOptions() {
+            const enableWithdrawal = document.getElementById('enableWithdrawal').value === 'true';
+            const withdrawalOptions = document.getElementById('withdrawalOptions');
+
+            withdrawalOptions.style.display = enableWithdrawal ? 'block' : 'none';
+
+            if (enableWithdrawal) {
+                applyWithdrawalScheme();
+            }
+        }
+
+        /**
+         * 应用提取预设方案
+         */
+        function applyWithdrawalScheme() {
+            const schemeType = document.getElementById('withdrawalSchemeType').value;
+            const schemeDescriptions = {
+                'none': '不提取方案',
+                'custom': '自定义（仅支持上传计划书）',
+                '567': '567方案（第6年7%）',
+                '5-18-15': '5-18-15方案（第18年15%）',
+                '10-9': '10-9方案（第10年9%）'
+            };
+
+            // 更新方案描述
+            document.getElementById('schemeDescription').textContent = schemeDescriptions[schemeType];
+
+            // ⭐ 万通产品：使用预设方案配置
+            const schemeConfigs = {
+                '567': { startYear: 6, rate: 7 },
+                '5-18-15': { startYear: 18, rate: 15 },
+                '10-9': { startYear: 10, rate: 9 }
+            };
+
+            // 如果是预设方案，应用配置
+            if (schemeType !== 'custom' && schemeConfigs[schemeType]) {
+                const config = schemeConfigs[schemeType];
+
+                document.getElementById('withdrawalStartYear').value = config.startYear;
+                document.getElementById('withdrawalRate').value = config.rate;
+
+                // ✅ 修复：正确计算提取金额 = 总保费 × 提取比例
+                const annualPremium = parseInt(document.getElementById('annualPremium').value) || 10000;
+                const paymentYears = parseInt(document.getElementById('paymentYears').value) || 5;
+                const totalPremium = annualPremium * paymentYears;
+                const amount = Math.round(totalPremium * (config.rate / 100));
+
+                document.getElementById('withdrawalAmount').value = amount;
+
+                // 更新方案详情
+                document.getElementById('schemeDetails').innerHTML =
+                    `第${config.startYear}年提取`;
+
+                // 隐藏自定义参数（使用预设值）
+                document.getElementById('customWithdrawalParams').style.display = 'none';
+
+            } else {
+                // 自定义方案，显示自定义参数
+                document.getElementById('customWithdrawalParams').style.display = 'block';
+                document.getElementById('schemeDetails').textContent = '请自行设置提取参数';
+
+                // 更新提取金额
+                updateWithdrawalAmount();
+            }
+
+            // ✅ 触发更新：重新渲染计划书（确保显示间隔筛选生效）
+            updateProposal();
+        }
+
+        /**
+         * ⭐ 应用官方预设方案（使用官方数据 + 等比例缩放）
+         */
+        function applyOfficialScheme(schemeType) {
+            const officialData = aiaOfficialData[schemeType];
+            const userAnnualPremium = parseFloat(document.getElementById('annualPremium').value) || 0;
+
+            if (!officialData || userAnnualPremium <= 0) {
+                alert('请输入年缴保费');
+                return;
+            }
+
+            // 计算缩放比例
+            const scaleRatio = userAnnualPremium / officialData.annualPremium;
+
+            console.log(`📊 应用官方方案: ${schemeType}`);
+            console.log(`  官方保费: $${officialData.annualPremium.toLocaleString()}`);
+            console.log(`  用户保费: $${userAnnualPremium.toLocaleString()}`);
+            console.log(`  缩放比例: ${scaleRatio.toFixed(4)}`);
+
+            // 填充提取参数（如果是提取方案）
+            if (officialData.withdrawalStartYear) {
+                document.getElementById('withdrawalStartYear').value = officialData.withdrawalStartYear;
+                document.getElementById('withdrawalAmount').value = Math.round(officialData.withdrawalAmount * scaleRatio);
+                document.getElementById('withdrawalRate').value = officialData.withdrawalRate;
+
+                // 更新方案详情
+                document.getElementById('schemeDetails').innerHTML =
+                    `✅ 官方数据 - 第${officialData.withdrawalStartYear}年提取${officialData.withdrawalRate}%`;
+            } else {
+                // 不提取方案
+                document.getElementById('schemeDetails').innerHTML =
+                    `✅ 官方数据 - 不提取方案`;
+            }
+
+            // 隐藏自定义参数
+            document.getElementById('customWithdrawalParams').style.display = 'none';
+
+            // ⭐ 使用官方数据生成计划书（传递schemeType）
+            generateProposalFromOfficialData(officialData, scaleRatio, schemeType);
+        }
+
+        /**
+         * ⭐ 从官方数据生成计划书（按比例缩放）
+         */
+        function generateProposalFromOfficialData(officialData, scaleRatio, schemeType) {
+            const userAnnualPremium = parseFloat(document.getElementById('annualPremium').value) || 0;
+            const totalPremium = userAnnualPremium * 5;
+            const insuredAge = parseInt(document.getElementById('insuredAge').value) || 30;
+            const displayInterval = parseInt(document.getElementById('displayInterval').value) || 1;  // ⭐ 读取用户选择的显示间隔
+
+            // ⭐ 关键：计算保单到被保险人100岁时的保单年度
+            // 例如：被保险人30岁 → 保单到100岁 = 100 - 30 = 70年
+            const maxPolicyYear = 130 - insuredAge;  // 万通到客户130岁
+            console.log(`📊 生成官方数据计划书: schemeType=${schemeType}, insuredAge=${insuredAge}, maxPolicyYear=${maxPolicyYear}`);
+            console.log(`  scaleRatio=${scaleRatio.toFixed(4)}, displayInterval=${displayInterval}`);
+            console.log(`  官方数据withdrawalStartYear: ${officialData.withdrawalStartYear}`);
+            console.log(`  官方数据withdrawalAmount: ${officialData.withdrawalAmount}`);
+
+            // 转换官方数据格式（直接使用官方IRR和SI，不需要重新计算）
+            const transformedData = Object.values(officialData.data)
+                .filter(item => item.year <= maxPolicyYear)  // ⭐ 只保留到被保险人100岁的数据
+                .map(item => {
+                    // ⭐ 关键：选择正确的现金价值字段
+                    // 提取方案：优先使用cv_with_wd（含已提取金额），如果不存在则用cv
+                    // 不提取方案：只用cv
+                    let cv;
+                    if (officialData.withdrawalStartYear) {
+                        // 提取方案：cv_with_wd（列10）表示退保发还金额及已提取金额总额
+                        cv = (item.cv_with_wd !== undefined && item.cv_with_wd > 0)
+                            ? item.cv_with_wd
+                            : item.cv;  // 回退到cv
+                    } else {
+                        // 不提取方案：只用cv（退保发还金额）
+                        cv = item.cv;
+                    }
+
+                    // ⭐ 调试：打印第6年和第7年的cv选择和回本倍数计算
+                    if (item.year === 6 || item.year === 7) {
+                        const scaledCV = Math.round(cv * scaleRatio);
+                        const calculatedMultiple = Math.round(scaledCV / totalPremium);
+                        console.log(`  第${item.year}年详情:`);
+                        console.log(`    official.cv=${item.cv}, official.cv_with_wd=${item.cv_with_wd}`);
+                        console.log(`    selected_cv=${cv}, scaleRatio=${scaleRatio.toFixed(4)}`);
+                        console.log(`    scaledCV=${scaledCV}, totalPremium=${totalPremium}`);
+                        console.log(`    计算公式: Math.round(${scaledCV} / ${totalPremium}) = ${calculatedMultiple}`);
+                    }
+
+                    // ⭐ 重要：不要使用官方数据的paid字段，重新计算累积已缴保费
+                    // 前5年：累积缴费（第1年=1倍年缴，第5年=5倍年缴）
+                    // 第6年及以后：保持5倍年缴不变
+                    const paidYears = Math.min(item.year, 5);  // 最多5年
+                    const actualPaid = paidYears * userAnnualPremium;
+
+                    return {
+                        year: item.year,
+                        age: insuredAge + item.year,  // ⭐ 重新计算年龄：被保险人年龄 + 保单年度
+                        paid: Math.round(actualPaid),  // ⭐ 使用重新计算的累积已缴保费
+                        expectedCV: Math.round(cv * scaleRatio),
+                        withdrawal: Math.round((item.withdrawal || 0) * scaleRatio),
+                        multiple: Math.floor(Math.round(cv * scaleRatio) / totalPremium),  // ⭐ 计算回本倍数：使用floor确保达到100%才算回本
+                        irr: item.irr !== undefined && item.irr !== '-' ? parseFloat(item.irr) : null,  // ⭐ 使用官方IRR（如果有）
+                        simpleRate: item.si || null  // ⭐ 使用官方SI（如果有）
+                    };
+                });
+
+            console.log(`  转换后数据: 共${transformedData.length}年（第${transformedData[0]?.year}年到第${transformedData[transformedData.length-1]?.year}年）`);
+            console.log(`  转换后数据示例（第10年）:`, transformedData.find(d => d.year === 10));
+
+            // ⭐ 读取页面上的优惠设置
+            const enablePrepay = document.getElementById('enablePrepay').value === 'true';
+            const discountType = document.getElementById('discountType').value;
+            const hasPrepay = enablePrepay;
+            const hasDiscount = discountType === '折扣';
+            const hasRebate = discountType === '回赠';
+
+            // 收集优惠参数
+            let promotion = {
+                hasPrepay: hasPrepay,
+                hasDiscount: hasDiscount,
+                hasRebate: hasRebate,
+                prepayInterest: 0,
+                firstYearDiscount: 0,
+                secondYearDiscount: 0,
+                rebateAmount: 0,
+                totalBenefit: 0,
+                actualPayment: totalPremium
+            };
+
+            // 计算各项优惠金额
+            if (hasPrepay) {
+                const prepayInterestRate = parseFloat(document.getElementById('prepayInterestRate').value) || 4.5;
+                const prepayInterestTiming = document.getElementById('prepayInterestTiming').value;
+                const rate = prepayInterestRate / 100;
+
+                // ✅ 正确计算：逐年递减余额法，利息也会累积
+                // 初始余额 = 总保费 - 第1年保费（即第2-5年的保费）
+                let balance = totalPremium - userAnnualPremium;
+                let totalInterest = 0;
+
+                // 计算第1-4年的利息（共4年，因为第1年已缴保费）
+                for (let year = 1; year <= 4; year++) {
+                    // 先计算当年的利息
+                    const yearInterest = balance * rate;
+                    totalInterest += yearInterest;
+
+                    // 然后更新余额：扣除当年保费 + 加入当年利息（利息累积）
+                    balance = balance - userAnnualPremium + yearInterest;
+                }
+
+                promotion.prepayInterest = Math.round(totalInterest);
+
+                // 根据抵扣时间调整
+                if (prepayInterestTiming === '第5年提取') {
+                    // 第5年提取（减半）
+                    promotion.prepayInterest = Math.round(promotion.prepayInterest / 2);
+                }
+
+                promotion.totalBenefit += promotion.prepayInterest;
+                promotion.actualPayment = totalPremium - promotion.totalBenefit;
+            }
+
+            if (hasDiscount) {
+                const firstYearRate = parseFloat(document.getElementById('firstYearDiscount').value) || 0;
+                const secondYearRate = parseFloat(document.getElementById('secondYearDiscount').value) || 0;
+                promotion.firstYearDiscount = Math.round(userAnnualPremium * (firstYearRate / 100));
+                promotion.secondYearDiscount = Math.round(userAnnualPremium * (secondYearRate / 100));
+                promotion.totalBenefit += (promotion.firstYearDiscount + promotion.secondYearDiscount);
+                promotion.actualPayment = totalPremium - promotion.totalBenefit;
+            }
+
+            if (hasRebate) {
+                const rebateRate = parseFloat(document.getElementById('rebateRate').value) || 0;
+                // ✅ 回赠是基于首年保费的百分比（不是总保费）
+                promotion.rebateAmount = Math.round(userAnnualPremium * (rebateRate / 100));
+                promotion.totalBenefit += promotion.rebateAmount;
+                promotion.actualPayment = totalPremium - promotion.totalBenefit;  // ✅ 减去所有优惠
+            }
+
+            // 创建方案对象（与renderProposal期望的结构一致）
+            const proposal = {
+                currency: 'USD',
+                product: {
+                    name: '太平洋世代悦享储蓄计划2储蓄保险',
+                    insuredAge: insuredAge,
+                    maxPolicyYear: maxPolicyYear,  // ⭐ 动态计算：到被保险人100岁
+                    paymentYears: 5,
+                    annualPremium: userAnnualPremium,
+                    totalPremium: totalPremium
+                },
+                displayInterval: displayInterval,  // ⭐ 使用用户选择的显示间隔
+                data: transformedData,
+
+                // 提取参数
+                withdrawal: officialData.withdrawalStartYear ? {
+                    enable: true,
+                    schemeType: schemeType,
+                    startYear: officialData.withdrawalStartYear,
+                    withdrawalRate: officialData.withdrawalRate / 100,  // 转为小数
+                    withdrawalAmount: Math.round(officialData.withdrawalAmount * scaleRatio),
+                    totalWithdrawal: 0
+                } : {
+                    enable: false
+                },
+
+                // ⭐ 优惠参数：读取页面设置
+                promotion: promotion
+            };
+
+            console.log(`  完整proposal对象:`, proposal);
+
+            // 保存并渲染
+            currentProposal = proposal;
+            isDataFromPDF = false;  // 标记为官方数据
+            renderProposal(proposal);
+        }
+
+        /**
+         * ✅ 修复：根据提取比例更新提取金额
+         * 公式：提取金额 = 总保费 × 提取比例
+         */
+        function updateWithdrawalAmount() {
+            const rate = parseFloat(document.getElementById('withdrawalRate').value) || 0;
+            const annualPremium = parseInt(document.getElementById('annualPremium').value) || 10000;
+            const paymentYears = parseInt(document.getElementById('paymentYears').value) || 5;
+            const totalPremium = annualPremium * paymentYears;
+
+            // ✅ 正确计算：提取金额 = 总保费 × 提取比例
+            const amount = Math.round(totalPremium * (rate / 100));
+            document.getElementById('withdrawalAmount').value = amount;
+
+            // ⭐ 如果数据来自PDF导入，不更新红色框描述
+            if (isDataFromPDF) {
+                return;
+            }
+
+            // 更新自定义方案描述
+            const startYear = parseInt(document.getElementById('withdrawalStartYear').value) || 6;
+            document.getElementById('schemeDetails').innerHTML =
+                `第${startYear}年提取`;
+        }
+
+        /**
+         * ✅ 修复：根据提取金额更新提取比例
+         * 公式：提取比例 = 提取金额 / 总保费
+         */
+        function updateWithdrawalRate() {
+            const amount = parseFloat(document.getElementById('withdrawalAmount').value) || 0;
+            const annualPremium = parseInt(document.getElementById('annualPremium').value) || 10000;
+            const paymentYears = parseInt(document.getElementById('paymentYears').value) || 5;
+            const totalPremium = annualPremium * paymentYears;
+
+            // ✅ 正确计算：提取比例 = 提取金额 / 总保费
+            const rate = (amount / totalPremium * 100).toFixed(2);
+            document.getElementById('withdrawalRate').value = rate;
+
+            // ⭐ 如果数据来自PDF导入，不更新红色框描述
+            if (isDataFromPDF) {
+                return;
+            }
+
+            // 更新自定义方案描述
+            const startYear = parseInt(document.getElementById('withdrawalStartYear').value) || 6;
+            document.getElementById('schemeDetails').innerHTML =
+                `第${startYear}年提取`;
+        }
+
+        /**
+         * 📄 处理PDF上传
+         */
+        async function handlePDFUpload(input) {
+            const file = input.files[0];
+            if (!file) return;
+
+            // 验证文件类型
+            if (!file.name.toLowerCase().endsWith('.pdf')) {
+                showPDFError('请上传PDF文件');
+                return;
+            }
+
+            // 隐藏上传区域，显示加载状态
+            document.getElementById('pdfUploadArea').style.display = 'none';
+            document.getElementById('pdfUploading').style.display = 'block';
+            document.getElementById('pdfUploadSuccess').style.display = 'none';
+            document.getElementById('pdfUploadError').style.display = 'none';
+
+            try {
+                // 创建FormData
+                const formData = new FormData();
+                formData.append('file', file);
+
+                // 调用PDF解析API
+                const response = await fetch('http://localhost:5007/api/parse-pdf', {
+                    method: 'POST',
+                    body: formData
+                });
+
+                if (!response.ok) {
+                    throw new Error('PDF解析失败');
+                }
+
+                const result = await response.json();
+
+                if (!result.success) {
+                    let errorMsg = 'PDF解析失败';
+                    if (result.error) {
+                        errorMsg += ': ' + result.error;
+                    }
+                    throw new Error(errorMsg);
+                }
+
+                // ✅ 解析成功，填充数据
+                fillDataFromPDF(result);
+
+                // 显示成功消息
+                document.getElementById('pdfUploading').style.display = 'none';
+                document.getElementById('pdfUploadSuccess').style.display = 'block';
+
+                // 安全地构建文件信息
+                let infoText = '';
+                if (result.annualPremium) {
+                    infoText += `年缴保费: $${result.annualPremium.toLocaleString()}`;
+                }
+                if (result.withdrawalAmount) {
+                    infoText += (infoText ? ' | ' : '') + `提取金额: $${result.withdrawalAmount.toLocaleString()}/年`;
+                }
+                if (result.withdrawalStartYear) {
+                    infoText += (infoText ? ' | ' : '') + `开始年份: 第${result.withdrawalStartYear}年`;
+                }
+                document.getElementById('pdfFileInfo').textContent = infoText || 'PDF解析成功';
+
+            } catch (error) {
+                console.error('PDF解析错误:', error);
+                showPDFError('PDF解析失败: ' + error.message);
+
+                // 恢复上传区域
+                document.getElementById('pdfUploading').style.display = 'none';
+                document.getElementById('pdfUploadArea').style.display = 'block';
+            }
+        }
+
+        /**
+         * 从PDF解析结果填充数据
+         */
+        function fillDataFromPDF(result) {
+            console.log('fillDataFromPDF called, result:', result);
+
+            if (!result) {
+                console.error('fillDataFromPDF: result is undefined');
+                showPDFError('PDF解析失败：返回数据为空');
+                return;
+            }
+
+            isDataFromPDF = true;  // ⭐ 标记数据来自PDF
+            pdfData = result.data || [];  // ⭐ 保存PDF原始数据
+
+            console.log('pdfData set, length:', pdfData.length);
+
+            // ⭐ 关键修复：从PDF数据计算投保年龄
+            // PDF中每条记录有age字段，但那是"保单年度终结时的年龄"
+            // 投保年龄 = 第1年的年龄 - 1 = 第1年的age - 1
+            // 或者：投保年龄 = 任意记录的age - 对应的year
+            let calculatedInsuredAge = null;
+            if (pdfData.length > 0 && pdfData[0]) {
+                const firstRecord = pdfData[0];
+                // 第1年记录：age是保单第1年末的年龄
+                // 投保年龄 = age - year
+                calculatedInsuredAge = firstRecord.age - firstRecord.year;
+                console.log(`✅ 从PDF计算投保年龄: ${firstRecord.age} - ${firstRecord.year} = ${calculatedInsuredAge}`);
+            }
+
+            // ⭐ 填充被保险人年龄（使用计算出的年龄）
+            if (calculatedInsuredAge !== null && calculatedInsuredAge > 0) {
+                document.getElementById('insuredAge').value = calculatedInsuredAge;
+                console.log(`✅ 已填充投保年龄: ${calculatedInsuredAge}岁`);
+            }
+
+            // 填充年缴保费
+            if (result.annualPremium && result.annualPremium > 0) {
+                document.getElementById('annualPremium').value = result.annualPremium;
+                console.log(`✅ 已填充年缴保费: $${result.annualPremium.toLocaleString()}`);
+            }
+
+            // ⭐ 计算并填充提取开始年份和提取金额（从数据中找到第一个有提取的年份）
+            if (pdfData.length > 0) {
+                const firstWithdrawalYear = pdfData.find(item => item.withdrawal > 0);
+                if (firstWithdrawalYear) {
+                    document.getElementById('withdrawalStartYear').value = firstWithdrawalYear.year;
+                    console.log(`✅ 已填充提取开始年份: 第${firstWithdrawalYear.year}年`);
+
+                    // ⭐ 填充提取金额
+                    const withdrawalAmount = firstWithdrawalYear.withdrawal;
+                    document.getElementById('withdrawalAmount').value = withdrawalAmount;
+                    console.log(`✅ 已填充提取金额: $${withdrawalAmount.toLocaleString()}`);
+
+                    // ⭐ 计算总保费（从已交保费的最大值或年缴保费×缴费年数）
+                    // 万通产品：前5年的paid逐渐增加，第5年或之后达到最大值
+                    let totalPremium = 0;
+                    if (result.annualPremium) {
+                        totalPremium = result.annualPremium * 5;
+                    } else {
+                        // 从PDF数据中找到最大的paid值作为总保费
+                        const maxPaid = Math.max(...pdfData.slice(0, 6).map(d => d.paid)); // 前6年
+                        totalPremium = maxPaid;
+                    }
+
+                    // ⭐ 计算并填充提取比例（提取金额/总保费 × 100%）
+                    const rate = totalPremium > 0 ? ((withdrawalAmount / totalPremium) * 100).toFixed(2) : 0;
+                    document.getElementById('withdrawalRate').value = rate;
+                    console.log(`✅ 已填充提取比例: ${rate}% (提取金额$${withdrawalAmount.toLocaleString()} / 总保费$${totalPremium.toLocaleString()})`);
+                }
+            }
+
+            // ⭐ 统一格式：第XX年提取
+            const startYear = result.withdrawalStartYear || result.withdrawalStartYear;
+            document.getElementById('schemeDetails').innerHTML =
+                `✅ 从官方PDF导入 - 第${startYear}年提取`;
+
+            // 更新自定义方案描述
+            document.getElementById('schemeDescription').textContent = result.schemeDescription || '自定义方案（从官方PDF导入）';
+
+            // ⭐ 禁用所有相关输入框，防止用户修改PDF导入的数据
+            disableInputsForPDF();
+
+            // ⭐ 立即更新计划书，显示PDF原始数据
+            updateProposal();
+        }
+
+        /**
+         * 禁用输入框（PDF数据保护）
+         */
+        function disableInputsForPDF() {
+            // 禁用被保险人年龄
+            document.getElementById('insuredAge').disabled = true;
+            // 禁用年缴保费
+            document.getElementById('annualPremium').disabled = true;
+            // 禁用提取开始年份
+            document.getElementById('withdrawalStartYear').disabled = true;
+            // 禁用提取比例
+            document.getElementById('withdrawalRate').disabled = true;
+            // 禁用年提取金额
+            document.getElementById('withdrawalAmount').disabled = true;
+
+            // 添加视觉提示
+            const inputs = ['insuredAge', 'annualPremium', 'withdrawalStartYear', 'withdrawalRate', 'withdrawalAmount'];
+            inputs.forEach(id => {
+                const input = document.getElementById(id);
+                input.style.backgroundColor = '#e9ecef';
+                input.style.cursor = 'not-allowed';
+                input.title = '此数据来自官方PDF，删除PDF后可编辑';
+            });
+        }
+
+        /**
+         * 显示PDF上传错误
+         */
+        function showPDFError(message) {
+            document.getElementById('pdfUploading').style.display = 'none';
+            document.getElementById('pdfUploadError').style.display = 'block';
+            document.getElementById('pdfErrorMessage').textContent = message;
+        }
+
+        /**
+         * 处理拖拽悬停
+         */
+        function handleDragOver(e) {
+            e.preventDefault();
+            e.stopPropagation();
+            document.getElementById('pdfUploadArea').style.background = '#d1fae5';
+            document.getElementById('pdfUploadArea').style.borderColor = '#10b981';
+        }
+
+        /**
+         * 处理拖拽离开
+         */
+        function handleDragLeave(e) {
+            e.preventDefault();
+            e.stopPropagation();
+            document.getElementById('pdfUploadArea').style.background = '#f8f9fa';
+            document.getElementById('pdfUploadArea').style.borderColor = '#8B5CF6';
+        }
+
+        /**
+         * 处理文件拖放
+         */
+        function handleDrop(e) {
+            e.preventDefault();
+            e.stopPropagation();
+
+            document.getElementById('pdfUploadArea').style.background = '#f8f9fa';
+            document.getElementById('pdfUploadArea').style.borderColor = '#8B5CF6';
+
+            const files = e.dataTransfer.files;
+            if (files.length > 0) {
+                const file = files[0];
+                if (file.name.toLowerCase().endsWith('.pdf')) {
+                    // 创建一个新的FileList对象
+                    const dataTransfer = new DataTransfer();
+                    dataTransfer.items.add(file);
+
+                    // 更新input的files
+                    const input = document.getElementById('pdfFileInput');
+                    input.files = dataTransfer.files;
+
+                    // 触发上传
+                    handlePDFUpload(input);
+                } else {
+                    showPDFError('请上传PDF文件');
+                }
+            }
+        }
+
+        /**
+         * 删除已上传的PDF
+         */
+        function removePDF() {
+            // 清除文件输入
+            document.getElementById('pdfFileInput').value = '';
+
+            // 隐藏成功消息
+            document.getElementById('pdfUploadSuccess').style.display = 'none';
+
+            // 显示上传区域
+            document.getElementById('pdfUploadArea').style.display = 'block';
+
+            // 隐藏错误消息
+            document.getElementById('pdfUploadError').style.display = 'none';
+
+            // ⭐ 恢复所有输入框为可编辑状态
+            enableInputsAfterPDF();
+        }
+
+        /**
+         * 恢复输入框可编辑状态（删除PDF后）
+         */
+        function enableInputsAfterPDF() {
+            // 启用被保险人年龄
+            document.getElementById('insuredAge').disabled = false;
+            // 启用年缴保费
+            document.getElementById('annualPremium').disabled = false;
+            // 启用提取开始年份
+            document.getElementById('withdrawalStartYear').disabled = false;
+            // 启用提取比例
+            document.getElementById('withdrawalRate').disabled = false;
+            // 启用年提取金额
+            document.getElementById('withdrawalAmount').disabled = false;
+
+            // 移除视觉提示
+            const inputs = ['insuredAge', 'annualPremium', 'withdrawalStartYear', 'withdrawalRate', 'withdrawalAmount'];
+            inputs.forEach(id => {
+                const input = document.getElementById(id);
+                input.style.backgroundColor = '';
+                input.style.cursor = '';
+                input.title = '';
+            });
+
+            // 恢复默认方案描述
+            document.getElementById('schemeDescription').textContent = '自定义方案';
+            document.getElementById('schemeDetails').innerHTML = '';
+
+            isDataFromPDF = false;  // ⭐ 清除PDF导入标记
+            pdfData = null;  // ⭐ 清除PDF原始数据
+        }
+
+        /**
+         * 更新计划书
+         */
+        function updateProposal() {
+            console.log('updateProposal called, isDataFromPDF:', isDataFromPDF, 'pdfData:', pdfData);
+
+            // ⭐ 如果数据来自PDF，直接使用PDF原始数据，不要用算法计算
+            if (isDataFromPDF && pdfData) {
+                console.log('Using PDF data directly');
+                const displayInterval = document.getElementById('displayInterval').value || '1';
+
+                // ⭐ 关键：从PDF计算投保年龄（而不是从输入框读取）
+                let pdfInsuredAge = 0;
+                if (pdfData.length > 0 && pdfData[0]) {
+                    pdfInsuredAge = pdfData[0].age - pdfData[0].year;
+                    console.log(`✅ PDF模式：使用计算出的投保年龄 ${pdfInsuredAge}岁`);
+                }
+
+                const annualPremium = parseInt(document.getElementById('annualPremium').value) || 0;
+
+                // ⭐ 转换PDF数据格式为renderProposal期望的格式
+                // PDF返回字段：age, year, paid, withdrawal, expectedCV
+                // 需要计算显示年龄 = 投保年龄 + 保单年度
+                const transformedData = pdfData.map(item => ({
+                    year: item.year,
+                    age: pdfInsuredAge + item.year,  // ⭐ 使用PDF的投保年龄计算显示年龄
+                    paid: item.paid || 0,  // ⭐ 使用paid字段（已交保费）
+                    expectedCV: item.expectedCV || 0,  // ⭐ 使用expectedCV字段（现金价值）
+                    withdrawal: item.withdrawal || 0,  // ⭐ 使用withdrawal字段（提取金额）
+                    multiple: item.paid ? Math.floor(item.expectedCV / (annualPremium * 5)) : 0,  // ⭐ 计算回本倍数
+                    irr: null,
+                    simpleRate: null
+                }));
+
+                // 收集优惠参数（PDF数据模式下用户也可以手动设置）
+                const hasPrepay = document.getElementById('enablePrepay').value === 'true';
+                const discountType = document.getElementById('discountType').value;
+                const hasDiscount = discountType === '折扣';
+                const hasRebate = discountType === '回赠';
+
+                // 计算优惠金额
+                let prepayInterest = 0;
+                let firstYearDiscount = 0;
+                let secondYearDiscount = 0;
+                let rebateAmount = 0;
+                let totalBenefit = 0;
+                let actualPayment = annualPremium * 5;
+
+                if (hasPrepay) {
+                    const prepayInterestRate = parseFloat(document.getElementById('prepayInterestRate').value) || 4.5;
+                    const prepayInterestTiming = document.getElementById('prepayInterestTiming').value;
+                    const rate = prepayInterestRate / 100;
+
+                    // ✅ 正确计算：逐年递减余额法，利息也会累积
+                    // 初始余额 = 总保费 - 第1年保费（即第2-5年的保费）
+                    let balance = (annualPremium * 5) - annualPremium;
+                    let totalInterest = 0;
+
+                    // 计算第1-4年的利息（共4年，因为第1年已缴保费）
+                    for (let year = 1; year <= 4; year++) {
+                        // 先计算当年的利息
+                        const yearInterest = balance * rate;
+                        totalInterest += yearInterest;
+
+                        // 然后更新余额：扣除当年保费 + 加入当年利息（利息累积）
+                        balance = balance - annualPremium + yearInterest;
+                    }
+
+                    prepayInterest = Math.round(totalInterest);
+
+                    // 根据抵扣时间调整
+                    if (prepayInterestTiming === '第5年提取') {
+                        // 第5年提取（减半）
+                        prepayInterest = Math.round(prepayInterest / 2);
+                    }
+                }
+
+                if (hasDiscount) {
+                    const firstYearRate = parseFloat(document.getElementById('firstYearDiscount').value) || 0;
+                    const secondYearRate = parseFloat(document.getElementById('secondYearDiscount').value) || 0;
+                    firstYearDiscount = Math.round(annualPremium * (firstYearRate / 100));
+                    secondYearDiscount = Math.round(annualPremium * (secondYearRate / 100));
+                }
+
+                if (hasRebate) {
+                    const rebateRate = parseFloat(document.getElementById('rebateRate').value) || 0;
+                    // 回赠是基于首年保费的百分比
+                    rebateAmount = Math.round(annualPremium * (rebateRate / 100));
+                }
+
+                totalBenefit = prepayInterest + firstYearDiscount + secondYearDiscount + rebateAmount;
+                actualPayment = (annualPremium * 5) - totalBenefit;
+
+                // 使用PDF原始数据
+                const data = {
+                    insuredAge: pdfInsuredAge,  // ⭐ 使用PDF的投保年龄
+                    annualPremium: annualPremium,
+                    totalPremium: annualPremium * 5,
+                    paymentYears: 5,
+                    displayInterval: displayInterval,
+                    product: {
+                        insuredAge: pdfInsuredAge,  // ⭐ 使用PDF的投保年龄
+                        annualPremium: annualPremium,
+                        totalPremium: annualPremium * 5,
+                        maxPolicyYear: 130 - pdfInsuredAge,  // ⭐ 万通到客户130岁
+                        paymentYears: 5
+                    },
+                    promotion: {
+                        hasPrepay: hasPrepay,
+                        hasDiscount: hasDiscount,
+                        hasRebate: hasRebate,
+                        prepayInterest: prepayInterest,
+                        firstYearDiscount: firstYearDiscount,
+                        secondYearDiscount: secondYearDiscount,
+                        rebateAmount: rebateAmount,
+                        totalBenefit: totalBenefit,
+                        actualPayment: actualPayment
+                    },
+                    withdrawal: {
+                        enable: true,
+                        schemeType: 'custom',
+                        useOfficialData: true,
+                        startYear: parseInt(document.getElementById('withdrawalStartYear').value) || 0,
+                        withdrawalRate: parseFloat(document.getElementById('withdrawalRate').value) / 100 || 0,
+                        withdrawalAmount: parseInt(document.getElementById('withdrawalAmount').value) || 0,
+                        totalWithdrawal: 0  // PDF数据不需要这个
+                    },
+                    data: transformedData  // ⭐ 注意：是data.data不是data.years
+                };
+
+                console.log('Data created:', data);
+                currentProposal = data;
+
+                // 渲染计划书
+                renderProposal(data);
+                return;
+            }
+
+            // 原有逻辑：使用算法计算
+            const insuredAge = parseInt(document.getElementById('insuredAge').value) || 0;
+            const annualPremium = parseInt(document.getElementById('annualPremium').value) || 10000;
+            const paymentYears = parseInt(document.getElementById('paymentYears').value) || 5;
+            const displayInterval = document.getElementById('displayInterval').value || '1';
+
+            // 收集优惠参数
+            const promotionParams = {
+                // 预缴参数
+                enablePrepay: document.getElementById('enablePrepay').value === 'true',
+                prepayInterestRate: parseFloat(document.getElementById('prepayInterestRate').value) || 4.5,
+                prepayInterestTiming: document.getElementById('prepayInterestTiming').value,
+
+                // 优惠类型
+                discountType: document.getElementById('discountType').value,
+
+                // 折扣参数
+                firstYearDiscount: parseFloat(document.getElementById('firstYearDiscount').value) || 0,
+                secondYearDiscount: parseFloat(document.getElementById('secondYearDiscount').value) || 0,
+                discountTiming: document.getElementById('discountTiming').value,
+
+                // 回赠参数
+                rebateRate: parseFloat(document.getElementById('rebateRate').value) || 0,
+                rebateTiming: document.getElementById('rebateTiming').value,
+                rebateMethod: document.getElementById('rebateMethod').value
+            };
+
+            // 收集提取参数
+            const enableWithdrawal = document.getElementById('enableWithdrawal').value === 'true';
+            let withdrawalParams = { enable: false };
+
+            // ⭐ 设置方案描述
+            const schemeDescription = document.getElementById('schemeDescription');
+            if (!enableWithdrawal) {
+                schemeDescription.textContent = '不提取方案';
+            }
+
+            if (enableWithdrawal) {
+                withdrawalParams = {
+                    enable: true,
+                    schemeType: document.getElementById('withdrawalSchemeType').value,
+                    startYear: parseInt(document.getElementById('withdrawalStartYear').value) || 6,
+                    withdrawalRate: parseFloat(document.getElementById('withdrawalRate').value) / 100 || 0,
+                    withdrawalAmount: parseInt(document.getElementById('withdrawalAmount').value) || 0
+                };
+            }
+
+            // 更新显示
+            document.getElementById('displayPremium').textContent = annualPremium.toLocaleString();
+
+            // ⭐ 使用万通算法（简化版）
+            const data = generateYFLifeProposalData({
+                insuredAge: insuredAge,
+                annualPremium: annualPremium,
+                paymentYears: paymentYears,
+                promotionParams: promotionParams,
+                withdrawalParams: withdrawalParams,
+                displayInterval: displayInterval
+            });
+            currentProposal = data;
+
+            // 渲染计划书
+            renderProposal(data);
+        }
+
+        /**
+         * ⭐ 万通保险算法生成器
+         */
+        function generateYFLifeProposalData(params) {
+            const { insuredAge, annualPremium, paymentYears, promotionParams, withdrawalParams, displayInterval } = params;
+
+            // 计算总保费
+            const totalPremium = annualPremium * paymentYears;
+            const maxPolicyYear = 130 - insuredAge;  // 万通到130岁
+
+            // 计算优惠
+            let prepayInterest = 0;
+            let firstYearDiscount = 0;
+            let secondYearDiscount = 0;
+            let rebateAmount = 0;
+            let totalBenefit = 0;
+            let actualPayment = totalPremium;
+
+            if (promotionParams.enablePrepay) {
+                const rate = promotionParams.prepayInterestRate / 100;
+                let balance = totalPremium - annualPremium;
+                let interest = 0;
+
+                for (let year = 1; year <= 4; year++) {
+                    interest += balance * rate;
+                    balance = balance - annualPremium + interest;
+                }
+
+                prepayInterest = Math.round(interest);
+                if (promotionParams.prepayInterestTiming === '第5年提取') {
+                    prepayInterest = Math.round(prepayInterest / 2);
+                }
+            }
+
+            if (promotionParams.discountType === '折扣') {
+                firstYearDiscount = Math.round(annualPremium * (promotionParams.firstYearDiscount / 100));
+                secondYearDiscount = Math.round(annualPremium * (promotionParams.secondYearDiscount / 100));
+            }
+
+            if (promotionParams.discountType === '回赠') {
+                rebateAmount = Math.round(annualPremium * (promotionParams.rebateRate / 100));
+            }
+
+            totalBenefit = prepayInterest + firstYearDiscount + secondYearDiscount + rebateAmount;
+            actualPayment = totalPremium - totalBenefit;
+
+            // 生成年度数据
+            const data = [];
+            for (let year = 1; year <= maxPolicyYear; year++) {
+                const age = insuredAge + year;
+
+                // 计算已缴保费
+                const paidYears = Math.min(year, paymentYears);
+                let paid = paidYears * annualPremium;
+
+                // 应用折扣
+                if (firstYearDiscount > 0 && year >= 1) {
+                    paid -= firstYearDiscount;
+                }
+                if (secondYearDiscount > 0 && year >= 2) {
+                    paid -= secondYearDiscount;
+                }
+
+                // 简化的现金价值计算（保守估计）
+                // 前5年：现金价值较低
+                // 第6年开始：较快增长
+                let cv = 0;
+                if (year <= 5) {
+                    cv = Math.round(paid * (0.3 + year * 0.1));
+                } else {
+                    // 第6年后：使用复利增长
+                    const baseCV = paid * 0.8;
+                    const growthRate = 0.05;
+                    cv = Math.round(baseCV * Math.pow(1 + growthRate, year - 5));
+                }
+
+                // 计算提取金额
+                let withdrawal = 0;
+                if (withdrawalParams.enable && year >= withdrawalParams.startYear) {
+                    withdrawal = withdrawalParams.withdrawalAmount;
+                    // 现金价值减少
+                    cv = Math.round(cv - withdrawal * (year - withdrawalParams.startYear + 1) * 0.3);
+                    if (cv < 0) cv = 0;
+                }
+
+                // 计算倍数
+                const multiple = totalPremium > 0 ? Math.floor(cv / totalPremium) : 0;
+
+                data.push({
+                    year: year,
+                    age: age,
+                    paid: paid,
+                    expectedCV: cv,
+                    withdrawal: withdrawal,
+                    multiple: multiple,
+                    irr: null,
+                    simpleRate: null
+                });
+            }
+
+            return {
+                product: {
+                    insuredAge: insuredAge,
+                    annualPremium: annualPremium,
+                    totalPremium: totalPremium,
+                    maxPolicyYear: maxPolicyYear,
+                    paymentYears: paymentYears
+                },
+                withdrawal: {
+                    enable: withdrawalParams.enable,
+                    schemeType: withdrawalParams.schemeType || 'none',
+                    startYear: withdrawalParams.startYear || 0,
+                    withdrawalRate: withdrawalParams.withdrawalRate || 0,
+                    withdrawalAmount: withdrawalParams.withdrawalAmount || 0,
+                    totalWithdrawal: 0
+                },
+                displayInterval: displayInterval,
+                promotion: {
+                    hasPrepay: promotionParams.enablePrepay,
+                    hasDiscount: promotionParams.discountType === '折扣',
+                    hasRebate: promotionParams.discountType === '回赠',
+                    prepayInterest: prepayInterest,
+                    firstYearDiscount: firstYearDiscount,
+                    secondYearDiscount: secondYearDiscount,
+                    rebateAmount: rebateAmount,
+                    totalBenefit: totalBenefit,
+                    actualPayment: actualPayment
+                },
+                data: data
+            };
+        }
+
+        /**
+         * 渲染计划书
+         */
+        function renderProposal(data) {
+            const container = document.getElementById('proposalContent');
+
+            // ⭐ 如果数据来自PDF，显示优惠摘要（如果设置了）和提取摘要
+            if (isDataFromPDF) {
+                const showWithdrawal = data.withdrawal && data.withdrawal.enable && data.withdrawal.withdrawalAmount > 0;
+
+                // 生成优惠摘要HTML（如果手动设置了优惠）
+                let promotionHtml = '';
+                if (data.promotion && (data.promotion.hasPrepay || data.promotion.hasDiscount || data.promotion.hasRebate)) {
+                    const p = data.promotion;
+
+                    promotionHtml = `
+                        <div style="margin: 20px 0; padding: 20px; background: #e8f4f8; border-radius: 8px; border-left: 4px solid #8B5CF6;">
+                            <div style="font-size: 16px; font-weight: 700; color: #8B5CF6; margin-bottom: 15px;">💰 优惠摘要</div>
+
+                            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 15px;">
+                                ${p.hasPrepay ? `
+                                    <div style="padding: 10px; background: white; border-radius: 6px;">
+                                        <div style="font-size: 12px; color: #666;">预缴利息优惠</div>
+                                        <div style="font-size: 20px; font-weight: 700; color: #28a745;">-$${p.prepayInterest.toLocaleString()}</div>
+                                    </div>
+                                ` : ''}
+
+                                ${p.hasDiscount ? `
+                                    <div style="padding: 10px; background: white; border-radius: 6px;">
+                                        <div style="font-size: 12px; color: #666;">首年折扣</div>
+                                        <div style="font-size: 20px; font-weight: 700; color: #28a745;">-$${p.firstYearDiscount.toLocaleString()}</div>
+                                    </div>
+                                    <div style="padding: 10px; background: white; border-radius: 6px;">
+                                        <div style="font-size: 12px; color: #666;">次年折扣</div>
+                                        <div style="font-size: 20px; font-weight: 700; color: #28a745;">-$${p.secondYearDiscount.toLocaleString()}</div>
+                                    </div>
+                                ` : ''}
+
+                                ${p.hasRebate ? `
+                                    <div style="padding: 10px; background: white; border-radius: 6px;">
+                                        <div style="font-size: 12px; color: #666;">保费回赠</div>
+                                        <div style="font-size: 20px; font-weight: 700; color: #28a745;">-$${p.rebateAmount.toLocaleString()}</div>
+                                    </div>
+                                ` : ''}
+
+                                <div style="padding: 10px; background: #8B5CF6; border-radius: 6px;">
+                                    <div style="font-size: 12px; color: rgba(255,255,255,0.8);">总优惠</div>
+                                    <div style="font-size: 20px; font-weight: 700; color: white;">-$${p.totalBenefit.toLocaleString()}</div>
+                                </div>
+
+                                <div style="padding: 10px; background: #28a745; border-radius: 6px;">
+                                    <div style="font-size: 12px; color: rgba(255,255,255,0.8);">实际支出</div>
+                                    <div style="font-size: 20px; font-weight: 700; color: white;">$${p.actualPayment.toLocaleString()}</div>
+                                </div>
+                            </div>
+                        </div>
+                    `;
+                }
+
+                // 生成提取摘要HTML（如果启用了提取）
+                let withdrawalHtml = '';
+                if (data.withdrawal && data.withdrawal.enable) {
+                    const w = data.withdrawal;
+
+                    withdrawalHtml = `
+                        <div style="margin: 20px 0; padding: 20px; background: #fff3e0; border-radius: 8px; border-left: 4px solid #ff9800;">
+                            <div style="font-size: 16px; font-weight: 700; color: #e65100; margin-bottom: 15px;">💵 提取摘要</div>
+
+                            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 15px;">
+                                <div style="padding: 10px; background: white; border-radius: 6px;">
+                                    <div style="font-size: 12px; color: #666;">提取方案</div>
+                                    <div style="font-size: 18px; font-weight: 700; color: #e65100;">${w.schemeType === 'custom' ? '自定义' : w.schemeType}</div>
+                                </div>
+
+                                <div style="padding: 10px; background: white; border-radius: 6px;">
+                                    <div style="font-size: 12px; color: #666;">开始年份</div>
+                                    <div style="font-size: 18px; font-weight: 700; color: #e65100;">第${w.startYear}年</div>
+                                </div>
+
+                                <div style="padding: 10px; background: white; border-radius: 6px;">
+                                    <div style="font-size: 12px; color: #666;">年提取金额</div>
+                                    <div style="font-size: 18px; font-weight: 700; color: #e65100;">$${w.withdrawalAmount.toLocaleString()}</div>
+                                </div>
+
+                                <div style="padding: 10px; background: white; border-radius: 6px;">
+                                    <div style="font-size: 12px; color: #666;">提取比例</div>
+                                    <div style="font-size: 18px; font-weight: 700; color: #e65100;">${(w.withdrawalRate * 100).toFixed(2)}%</div>
+                                </div>
+                            </div>
+                        </div>
+                    `;
+                }
+
+                // ⭐ 根据displayInterval筛选数据
+                const interval = parseInt(data.displayInterval);
+                const filteredData = interval === 1
+                    ? data.data  // 每年：显示所有年份
+                    : data.data.filter(row => row.year % interval === 1);  // 每5年/10年：显示1, 6, 11...
+
+                const html = `
+                    <div class="proposal-container" id="proposalArea">
+                        <div class="proposal-header">
+                            <div class="proposal-title">太平洋世代悦享储蓄计划2」</div>
+                            <div class="proposal-subtitle">计划书摘要（至${data.product.insuredAge + data.product.maxPolicyYear}岁）- 官方PDF数据</div>
+                        </div>
+
+                        ${promotionHtml}
+
+                        ${withdrawalHtml}
+
+                        <div class="proposal-info">
+                            <div class="info-item">
+                                <div class="info-label">被保险人年龄</div>
+                                <div class="info-value">${data.product.insuredAge}岁</div>
+                            </div>
+                            <div class="info-item">
+                                <div class="info-label">保单至</div>
+                                <div class="info-value">${data.product.insuredAge + data.product.maxPolicyYear}岁</div>
+                            </div>
+                            <div class="info-item">
+                                <div class="info-label">缴费年期</div>
+                                <div class="info-value">${data.product.paymentYears}年</div>
+                            </div>
+                            <div class="info-item">
+                                <div class="info-label">年缴保费</div>
+                                <div class="info-value">$${data.product.annualPremium.toLocaleString()}</div>
+                            </div>
+                            ${data.promotion && data.promotion.totalBenefit > 0 ? `
+                                <div class="info-item">
+                                    <div class="info-label">实际支出</div>
+                                    <div class="info-value" style="color: #28a745;">$${data.promotion.actualPayment.toLocaleString()}</div>
+                                </div>
+                            ` : `
+                                <div class="info-item">
+                                    <div class="info-label">总保费</div>
+                                    <div class="info-value">$${data.product.totalPremium.toLocaleString()}</div>
+                                </div>
+                            `}
+                            ${showWithdrawal ? `
+                                <div class="info-item">
+                                    <div class="info-label">提取方案</div>
+                                    <div class="info-value" style="color: #ff9800;">第${data.withdrawal.startYear}年提取</div>
+                                </div>
+                                <div class="info-item">
+                                    <div class="info-label">提取比例</div>
+                                    <div class="info-value" style="color: #ff9800;">${(data.withdrawal.withdrawalRate * 100).toFixed(2)}%</div>
+                                </div>
+                            ` : ''}
+                        </div>
+
+                        <table class="proposal-table">
+                        <thead>
+                            <tr>
+                                <th>保单年度</th>
+                                <th>客户年龄</th>
+                                <th>已缴保费</th>
+                                <th>预期现金价值</th>
+                                ${showWithdrawal ? `<th>提取金额</th>` : ''}
+                                <th>回本倍数</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            ${(() => {
+                                // ⭐ 跟踪已显示的倍数，避免重复显示
+                                const shownMultiples = new Set();
+                                return filteredData.map(row => {
+                                    const safeRow = {
+                                        year: row.year || 0,
+                                        age: row.age || 0,
+                                        paid: row.paid || 0,
+                                        expectedCV: row.expectedCV || 0,
+                                        withdrawal: row.withdrawal || 0,
+                                        multiple: row.multiple || 0
+                                    };
+
+                                    // ⭐ 只在首次达到新的整数倍时显示
+                                    const currentMultiple = safeRow.multiple;
+                                    let multipleText = '';
+                                    if (currentMultiple >= 1 && !shownMultiples.has(currentMultiple)) {
+                                        shownMultiples.add(currentMultiple);
+                                        multipleText = 'X' + currentMultiple;
+                                    }
+
+                                    const withdrawalText = safeRow.withdrawal > 0 ? `$${safeRow.withdrawal.toLocaleString()}` : '-';
+
+                                    return `
+                                        <tr>
+                                            <td class="highlight-value">第${safeRow.year}年</td>
+                                            <td>${safeRow.age}岁</td>
+                                            <td>$${safeRow.paid.toLocaleString()}</td>
+                                            <td class="highlight-value">$${safeRow.expectedCV.toLocaleString()}</td>
+                                            ${showWithdrawal ? `<td style="color: #ff9800; font-weight: 600;">${withdrawalText}</td>` : ''}
+                                            <td>${multipleText}</td>
+                                        </tr>
+                                    `;
+                                }).join('');
+                            })()}
+                        </tbody>
+                    </table>
+
+                    <div style="margin-top: 20px; padding: 15px 18px; background: #fffbeb; border-left: 3px solid #f59e0b; border-radius: 3px; font-size: 11px; color: #92400e; line-height: 1.6;">
+                        <strong style="font-size: 12px; color: #92400e; display: block; margin-bottom: 8px;">重要提示</strong>
+                        <ul style="margin: 8px 0 0 18px; padding: 0;">
+                            <li style="margin-bottom: 4px;">本计划书数据来源于官方PDF文件，数据准确性高</li>
+                            <li style="margin-bottom: 4px;">实际保单价值以保险公司建议书为准</li>
+                            <li style="margin-bottom: 4px;">红利为非保证利益，实际派发可能有所不同</li>
+                            <li style="margin-bottom: 4px;">早期退保可能会遭受损失</li>
+                            ${promotionHtml ? '<li style="margin-bottom: 4px;">优惠已应用到实际支出中</li>' : ''}
+                            ${showWithdrawal ? `
+                                <li>官方数据：现金价值和提取金额均来自官方计划书</li>
+                            ` : ''}
+                        </ul>
+                    </div>
+                </div>
+            `;
+                container.innerHTML = html;
+                return;
+            }
+
+            // 生成优惠摘要HTML
+            let promotionHtml = '';
+            if (data.promotion && (data.promotion.hasPrepay || data.promotion.hasDiscount || data.promotion.hasRebate)) {
+                const p = data.promotion;
+
+                promotionHtml = `
+                    <div style="margin: 20px 0; padding: 20px; background: #e8f4f8; border-radius: 8px; border-left: 4px solid #8B5CF6;">
+                        <div style="font-size: 16px; font-weight: 700; color: #8B5CF6; margin-bottom: 15px;">💰 优惠摘要</div>
+
+                        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 15px;">
+                            ${p.hasPrepay ? `
+                                <div style="padding: 10px; background: white; border-radius: 6px;">
+                                    <div style="font-size: 12px; color: #666;">预缴利息优惠</div>
+                                    <div style="font-size: 20px; font-weight: 700; color: #28a745;">-$${p.prepayInterest.toLocaleString()}</div>
+                                </div>
+                            ` : ''}
+
+                            ${p.hasDiscount ? `
+                                <div style="padding: 10px; background: white; border-radius: 6px;">
+                                    <div style="font-size: 12px; color: #666;">首年折扣</div>
+                                    <div style="font-size: 20px; font-weight: 700; color: #28a745;">-$${p.firstYearDiscount.toLocaleString()}</div>
+                                </div>
+                                <div style="padding: 10px; background: white; border-radius: 6px;">
+                                    <div style="font-size: 12px; color: #666;">次年折扣</div>
+                                    <div style="font-size: 20px; font-weight: 700; color: #28a745;">-$${p.secondYearDiscount.toLocaleString()}</div>
+                                </div>
+                            ` : ''}
+
+                            ${p.hasRebate ? `
+                                <div style="padding: 10px; background: white; border-radius: 6px;">
+                                    <div style="font-size: 12px; color: #666;">保费回赠</div>
+                                    <div style="font-size: 20px; font-weight: 700; color: #28a745;">-$${p.rebateAmount.toLocaleString()}</div>
+                                </div>
+                            ` : ''}
+
+                            <div style="padding: 10px; background: #8B5CF6; border-radius: 6px;">
+                                <div style="font-size: 12px; color: rgba(255,255,255,0.8);">总优惠</div>
+                                <div style="font-size: 20px; font-weight: 700; color: white;">-$${p.totalBenefit.toLocaleString()}</div>
+                            </div>
+
+                            <div style="padding: 10px; background: #28a745; border-radius: 6px;">
+                                <div style="font-size: 12px; color: rgba(255,255,255,0.8);">实际支出</div>
+                                <div style="font-size: 20px; font-weight: 700; color: white;">$${p.actualPayment.toLocaleString()}</div>
+                            </div>
+                        </div>
+                    </div>
+                `;
+            }
+
+            // 生成提取摘要HTML
+            let withdrawalHtml = '';
+            if (data.withdrawal && data.withdrawal.enable) {
+                const w = data.withdrawal;
+
+                // 数据来源标识
+                const dataSource = w.useOfficialData ?
+                    '<span style="background: #4caf50; color: white; padding: 2px 8px; border-radius: 4px; font-size: 11px;">官方数据</span>' :
+                    '<span style="background: #ff9800; color: white; padding: 2px 8px; border-radius: 4px; font-size: 11px;">估算</span>';
+
+                withdrawalHtml = `
+                    <div style="margin: 20px 0; padding: 20px; background: #fff3e0; border-radius: 8px; border-left: 4px solid #ff9800;">
+                        <div style="font-size: 16px; font-weight: 700; color: #e65100; margin-bottom: 15px;">💵 提取摘要 ${dataSource}</div>
+
+                        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 15px;">
+                            <div style="padding: 10px; background: white; border-radius: 6px;">
+                                <div style="font-size: 12px; color: #666;">提取方案</div>
+                                <div style="font-size: 18px; font-weight: 700; color: #e65100;">${w.schemeType === 'custom' ? '自定义' : w.schemeType}</div>
+                            </div>
+
+                            <div style="padding: 10px; background: white; border-radius: 6px;">
+                                <div style="font-size: 12px; color: #666;">开始年份</div>
+                                <div style="font-size: 18px; font-weight: 700; color: #e65100;">第${w.startYear}年</div>
+                            </div>
+
+                            <div style="padding: 10px; background: white; border-radius: 6px;">
+                                <div style="font-size: 12px; color: #666;">年提取金额</div>
+                                <div style="font-size: 18px; font-weight: 700; color: #e65100;">$${w.withdrawalAmount.toLocaleString()}</div>
+                            </div>
+
+                            <div style="padding: 10px; background: white; border-radius: 6px;">
+                                <div style="font-size: 12px; color: #666;">提取比例</div>
+                                <div style="font-size: 18px; font-weight: 700; color: #e65100;">${(w.withdrawalRate * 100).toFixed(2)}%</div>
+                            </div>
+                        </div>
+                    </div>
+                `;
+            }
+
+            // ⭐ 根据displayInterval筛选数据
+            const interval = parseInt(data.displayInterval);
+            const filteredData = interval === 1
+                ? data.data  // 每年：显示所有年份
+                : data.data.filter(row => row.year % interval === 1);  // 每5年/10年：显示1, 6, 11...
+
+            // 检查是否显示提取列
+            const showWithdrawal = data.withdrawal && data.withdrawal.enable;
+
+            const html = `
+                <div class="proposal-container" id="proposalArea">
+                    <div class="proposal-header">
+                        <div class="proposal-title">太平洋世代悦享储蓄计划2」</div>
+                        <div class="proposal-subtitle">计划书摘要（至${data.product.insuredAge + data.product.maxPolicyYear}岁）</div>
+                    </div>
+
+                    ${promotionHtml}
+
+                    ${withdrawalHtml}
+
+                    <div class="proposal-info">
+                        <div class="info-item">
+                            <div class="info-label">被保险人年龄</div>
+                            <div class="info-value">${data.product.insuredAge}岁</div>
+                        </div>
+                        <div class="info-item">
+                            <div class="info-label">保单至</div>
+                            <div class="info-value">${data.product.insuredAge + data.product.maxPolicyYear}岁</div>
+                        </div>
+                        <div class="info-item">
+                            <div class="info-label">缴费年期</div>
+                            <div class="info-value">${data.product.paymentYears}年</div>
+                        </div>
+                        <div class="info-item">
+                            <div class="info-label">年缴保费</div>
+                            <div class="info-value">$${data.product.annualPremium.toLocaleString()}</div>
+                        </div>
+                        ${data.promotion && data.promotion.totalBenefit > 0 ? `
+                            <div class="info-item">
+                                <div class="info-label">实际支出</div>
+                                <div class="info-value" style="color: #28a745;">$${data.promotion.actualPayment.toLocaleString()}</div>
+                            </div>
+                        ` : `
+                            <div class="info-item">
+                                <div class="info-label">总保费</div>
+                                <div class="info-value">$${data.product.totalPremium.toLocaleString()}</div>
+                            </div>
+                        `}
+                        ${data.withdrawal && data.withdrawal.enable ? `
+                            <div class="info-item">
+                                <div class="info-label">提取方案</div>
+                                <div class="info-value" style="color: #ff9800;">${data.withdrawal.schemeType === 'custom' ? '自定义' : data.withdrawal.schemeType}</div>
+                            </div>
+                        ` : ''}
+                    </div>
+
+                    <table class="proposal-table">
+                        <thead>
+                            <tr>
+                                <th>保单年度</th>
+                                <th>客户年龄</th>
+                                <th>已缴保费</th>
+                                <th>预期现金价值</th>
+                                ${showWithdrawal ? `<th>提取金额</th>` : ''}
+                                <th>回本倍数</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            ${(() => {
+                                // ⭐ 跟踪已显示的倍数，避免重复显示
+                                const shownMultiples = new Set();
+                                return filteredData.map(row => {
+                                    // ⭐ 安全检查：确保所有数值都存在
+                                    const safeRow = {
+                                        year: row.year || 0,
+                                        age: row.age || 0,
+                                        paid: row.paid || 0,
+                                        expectedCV: row.expectedCV || 0,
+                                        withdrawal: row.withdrawal || 0,
+                                        multiple: row.multiple || 0
+                                    };
+
+                                    // ⭐ 只在首次达到新的整数倍时显示
+                                    const currentMultiple = safeRow.multiple;
+                                    let multipleText = '';
+                                    if (currentMultiple >= 1 && !shownMultiples.has(currentMultiple)) {
+                                        shownMultiples.add(currentMultiple);
+                                        multipleText = 'X' + currentMultiple;
+                                    }
+
+                                    // 提取金额
+                                    const withdrawalText = safeRow.withdrawal > 0 ? `$${safeRow.withdrawal.toLocaleString()}` : '-';
+
+                                    return `
+                                        <tr>
+                                            <td class="highlight-value">第${safeRow.year}年</td>
+                                            <td>${safeRow.age}岁</td>
+                                            <td>$${safeRow.paid.toLocaleString()}</td>
+                                            <td class="highlight-value">$${safeRow.expectedCV.toLocaleString()}</td>
+                                            ${showWithdrawal ? `<td style="color: #ff9800; font-weight: 600;">${withdrawalText}</td>` : ''}
+                                            <td>${multipleText}</td>
+                                        </tr>
+                                    `;
+                                }).join('');
+                            })()}
+                        </tbody>
+                    </table>
+
+                    <div style="margin-top: 30px; padding: 15px; background: #fff3cd; border-left: 4px solid #ffc107; font-size: 13px; color: #856404;">
+                        <strong>重要提示：</strong>
+                        <ul style="margin: 10px 0 0 20px; padding: 0;">
+                            <li>本计划书仅供参考，实际保单价值以保险公司建议书为准</li>
+                            <li>红利为非保证利益，实际派发可能有所不同</li>
+                            <li>早期退保可能会遭受损失</li>
+                            ${data.promotion && data.promotion.totalBenefit > 0 ? `
+                                <li><strong>有优惠情况下</strong>：回本倍数基于实际支出计算</li>
+                            ` : ''}
+                            ${data.withdrawal && data.withdrawal.enable ? `
+                                ${data.withdrawal.useOfficialData ? `
+                                    <li><strong>预设提取方案</strong>：使用官方计划书数据，数据准确性高</li>
+                                ` : `
+                                    <li><strong>自定义提取方案</strong>：使用估算算法，基于最接近的官方方案调整，可能与官方数据有偏差</li>
+                                `}
+                                <li><strong>提取金额计算</strong>：每年提取金额 = 总保费 × 提取比例（例如：总保费50万，提取16%，则每年提取8万）</li>
+                                <li><strong>提取对退保价值的影响</strong>：提取开始越早，对长期退保价值积累影响越大（第5年提取退保价值减少57%，第20年提取仅减少5.8%）</li>
+                            ` : ''}
+                        </ul>
+                    </div>
+                </div>
+            `;
+
+            container.innerHTML = html;
+        }
+
+        /**
+         * 导出为图片（美化版本）
+         */
+        function exportAsImage() {
+            if (typeof html2canvas === 'undefined') {
+                alert('html2canvas库未加载，请检查网络连接。');
+                console.error('html2canvas is not loaded');
+                return;
+            }
+
+            const element = document.getElementById('proposalArea');
+
+            if (!element) {
+                alert('找不到要导出的内容区域');
+                return;
+            }
+
+            const btn = event.target;
+            const originalText = btn.textContent;
+            btn.textContent = '⏳ 正在生成图片...';
+            btn.disabled = true;
+
+            // ⭐ 保存原始样式
+            const originalStyle = {
+                padding: element.style.padding,
+                maxWidth: element.style.maxWidth
+            };
+
+            // ⭐ 设置合适的padding，不要太大
+            element.style.padding = '20px 30px';
+            element.style.maxWidth = '100%';
+
+            html2canvas(element, {
+                scale: 3,  // ⭐ 3倍清晰度确保文字清晰
+                backgroundColor: '#ffffff',
+                useCORS: true,
+                logging: false,
+                allowTaint: true,
+                windowHeight: element.scrollHeight + 40,
+                windowWidth: element.scrollWidth + 60
+            }).then(canvas => {
+                // 创建下载链接
+                const link = document.createElement('a');
+                link.download = `太平洋世代悦享储蓄计划2_计划书_${currentProposal.product.annualPremium}.png`;
+                link.href = canvas.toDataURL('image/png', 0.95);
+                link.click();
+
+                // ⭐ 恢复原始样式
+                element.style.padding = originalStyle.padding;
+                element.style.maxWidth = originalStyle.maxWidth;
+
+                btn.textContent = originalText;
+                btn.disabled = false;
+
+                console.log('图片导出成功');
+            }).catch(error => {
+                console.error('导出失败:', error);
+                alert('图片导出失败：' + error.message);
+
+                // 恢复原始样式
+                element.style.padding = originalStyle.padding;
+                element.style.maxWidth = originalStyle.maxWidth;
+
+                btn.textContent = originalText;
+                btn.disabled = false;
+            });
+        }
+
+        /**
+         * 导出为Excel
+         */
+        function exportAsExcel() {
+            if (!currentProposal || !currentProposal.data) {
+                alert('没有可导出的数据');
+                return;
+            }
+
+            const btn = event.target;
+            const originalText = btn.textContent;
+            btn.textContent = '⏳ 正在生成Excel...';
+            btn.disabled = true;
+
+            try {
+                const data = currentProposal.data;
+
+                // 创建Excel工作簿
+                const wb = XLSX.utils.book_new();
+
+                // 准备表头
+                const headers = ['保单年度', '客户年龄', '已缴保费(USD)', '预期现金价值(USD)'];
+
+                // 如果有提取，添加提取列
+                if (currentProposal.withdrawal && currentProposal.withdrawal.enable && currentProposal.withdrawal.withdrawalAmount > 0) {
+                    headers.push('提取金额(USD)');
+                }
+
+                headers.push('回本倍数');
+
+                // 准备数据行
+                const excelData = [headers];
+
+                // ⭐ 跟踪已显示的倍数
+                const shownMultiples = new Set();
+
+                data.forEach(row => {
+                    const rowData = [
+                        row.year,
+                        row.age,
+                        row.paid,
+                        row.expectedCV
+                    ];
+
+                    if (currentProposal.withdrawal && currentProposal.withdrawal.enable && currentProposal.withdrawal.withdrawalAmount > 0) {
+                        rowData.push(row.withdrawal || 0);
+                    }
+
+                    // 回本倍数：只在首次达到新倍数时显示
+                    const multiple = row.multiple || 0;
+                    let multipleText = '';
+                    if (multiple >= 1 && !shownMultiples.has(multiple)) {
+                        shownMultiples.add(multiple);
+                        multipleText = 'X' + multiple;
+                    }
+                    rowData.push(multipleText);
+
+                    excelData.push(rowData);
+                });
+
+                // 创建工作表
+                const ws = XLSX.utils.aoa_to_sheet(excelData);
+
+                // 设置列宽
+                ws['!cols'] = headers.map(() => ({ wch: 18 }));
+
+                // 添加工作表到工作簿
+                XLSX.utils.book_append_sheet(wb, ws, '太平洋世代悦享储蓄计划2计划书');
+
+                // 导出文件
+                XLSX.writeFile(wb, `太平洋世代悦享储蓄计划2_计划书_${currentProposal.product.annualPremium}.xlsx`);
+
+                btn.textContent = originalText;
+                btn.disabled = false;
+                console.log('Excel导出成功');
+            } catch (error) {
+                console.error('Excel导出失败:', error);
+                alert('Excel导出失败：' + error.message);
+
+                btn.textContent = originalText;
+                btn.disabled = false;
+            }
+        }
+
+        /**
+         * 导出为PDF（使用图片方式，解决中文乱码）
+         */
+        function exportAsPDF() {
+            if (typeof html2canvas === 'undefined') {
+                alert('html2canvas库未加载，请检查网络连接。');
+                return;
+            }
+
+            if (!currentProposal || !currentProposal.data) {
+                alert('没有可导出的数据');
+                return;
+            }
+
+            const btn = event.target;
+            const originalText = btn.textContent;
+            btn.textContent = '⏳ 正在生成PDF...';
+            btn.disabled = true;
+
+            const element = document.getElementById('proposalArea');
+
+            // ⭐ 保存原始样式
+            const originalStyle = {
+                padding: element.style.padding,
+                maxWidth: element.style.maxWidth
+            };
+
+            // ⭐ 设置合适的padding
+            element.style.padding = '20px 30px';
+            element.style.maxWidth = '100%';
+
+            html2canvas(element, {
+                scale: 3,  // ⭐ 3倍清晰度
+                backgroundColor: '#ffffff',
+                useCORS: true,
+                logging: false,
+                allowTaint: true,
+                windowHeight: element.scrollHeight + 40,
+                windowWidth: element.scrollWidth + 60
+            }).then(canvas => {
+                // 恢复原始样式
+                element.style.padding = originalStyle.padding;
+                element.style.maxWidth = originalStyle.maxWidth;
+
+                try {
+                    const { jsPDF } = window.jspdf;
+
+                    // 计算图片在PDF中的尺寸（A4横向）
+                    const imgWidth = 297;  // A4横向宽度（mm）
+                    const imgHeight = (canvas.height * imgWidth) / canvas.width;
+
+                    const doc = new jsPDF('l', 'mm', 'a4');
+
+                    // 添加图片到PDF（自动分页）
+                    const pdfWidth = doc.internal.pageSize.getWidth();
+                    const pdfHeight = doc.internal.pageSize.getHeight();
+
+                    let heightLeft = imgHeight;
+                    let position = 0;
+
+                    // 第一页
+                    doc.addImage(canvas, 'PNG', 0, position, imgWidth, imgHeight);
+                    heightLeft -= pdfHeight;
+
+                    // 如果内容超过一页，添加新页
+                    while (heightLeft > 0) {
+                        position = heightLeft - imgHeight;
+                        doc.addPage();
+                        doc.addImage(canvas, 'PNG', 0, position, imgWidth, imgHeight);
+                        heightLeft -= pdfHeight;
+                    }
+
+                    // 保存PDF
+                    doc.save(`太平洋世代悦享储蓄计划2_计划书_${currentProposal.product.annualPremium}.pdf`);
+
+                    btn.textContent = originalText;
+                    btn.disabled = false;
+                    console.log('PDF导出成功');
+                } catch (error) {
+                    console.error('PDF导出失败:', error);
+                    alert('PDF导出失败：' + error.message + '\n\n请确保已正确加载jsPDF库');
+
+                    btn.textContent = originalText;
+                    btn.disabled = false;
+                }
+            }).catch(error => {
+                console.error('图片生成失败:', error);
+                alert('图片生成失败：' + error.message);
+
+                // 恢复原始样式
+                element.style.padding = originalStyle.padding;
+                element.style.maxWidth = originalStyle.maxWidth;
+
+                btn.textContent = originalText;
+                btn.disabled = false;
+            });
+        }
+
+
+        // 页面加载时初始化
+        document.addEventListener('DOMContentLoaded', function() {
+            // 检查html2canvas是否加载
+            console.log('html2canvas loaded:', typeof html2canvas !== 'undefined');
+
+            // ⭐ 自动应用默认的"不提取"官方方案
+            applyWithdrawalScheme();
+        });
+
+        // ⭐ 产品名称脱敏处理
+        document.addEventListener('DOMContentLoaded', function() {
+            // 替换页面标题
+            const maskedTitle = maskProductName(document.title);
+            document.title = maskedTitle;
+
+            // 替换所有文本节点（包括动态生成的计划书内容）
+            const walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT, null, false);
+            let node;
+            while (node = walker.nextNode()) {
+                const originalText = node.textContent;
+                const maskedText = maskProductName(originalText);
+                if (originalText !== maskedText) {
+                    node.textContent = maskedText;
+                }
+            }
+
+            console.log('✅ 产品名称脱敏已应用 - 太平洋 → 太P洋');
+        });
+    </script>
+</body>
+</html>

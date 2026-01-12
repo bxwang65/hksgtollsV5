@@ -1,0 +1,502 @@
+[
+  {
+    "year": 1,
+    "cvNoWD": "-",
+    "wdAmount": "-",
+    "cvWithWD": "-",
+    "irrNoWD": "-",
+    "irrWD": "-",
+    "siNoWD": "-",
+    "siWD": "-"
+  },
+  {
+    "year": 2,
+    "cvNoWD": "-",
+    "wdAmount": "-",
+    "cvWithWD": "-",
+    "irrNoWD": "-",
+    "irrWD": "-",
+    "siNoWD": "-",
+    "siWD": "-"
+  },
+  {
+    "year": 3,
+    "cvNoWD": "92,460",
+    "wdAmount": "-",
+    "cvWithWD": "-",
+    "irrNoWD": "-76.20%",
+    "irrWD": "-76.20%",
+    "siNoWD": "-44.86%",
+    "siWD": "-44.86%"
+  },
+  {
+    "year": 4,
+    "cvNoWD": "172,284",
+    "wdAmount": "-",
+    "cvWithWD": "-",
+    "irrNoWD": "-63.09%",
+    "irrWD": "-63.09%",
+    "siNoWD": "-34.26%",
+    "siWD": "-34.26%"
+  },
+  {
+    "year": 5,
+    "cvNoWD": "1,099,260",
+    "wdAmount": "-",
+    "cvWithWD": "-",
+    "irrNoWD": "-10.19%",
+    "irrWD": "-10.19%",
+    "siNoWD": "-8.91%",
+    "siWD": "-8.91%"
+  },
+  {
+    "year": 6,
+    "cvNoWD": "1,317,276",
+    "wdAmount": "105,000",
+    "cvWithWD": "105,000",
+    "irrNoWD": "-3.22%",
+    "irrWD": "-3.22%",
+    "siNoWD": "-3.05%",
+    "siWD": "-3.05%"
+  },
+  {
+    "year": 7,
+    "cvNoWD": "1,524,300",
+    "wdAmount": "105,000",
+    "cvWithWD": "105,000",
+    "irrNoWD": "0.32%",
+    "irrWD": "0.29%",
+    "siNoWD": "0.32%",
+    "siWD": "0.29%"
+  },
+  {
+    "year": 8,
+    "cvNoWD": "1,707,564",
+    "wdAmount": "105,000",
+    "cvWithWD": "105,000",
+    "irrNoWD": "2.18%",
+    "irrWD": "2.21%",
+    "siNoWD": "2.31%",
+    "siWD": "2.34%"
+  },
+  {
+    "year": 9,
+    "cvNoWD": "1,829,580",
+    "wdAmount": "105,000",
+    "cvWithWD": "105,000",
+    "irrNoWD": "2.87%",
+    "irrWD": "2.99%",
+    "siNoWD": "3.14%",
+    "siWD": "3.27%"
+  },
+  {
+    "year": 10,
+    "cvNoWD": "1,981,020",
+    "wdAmount": "105,000",
+    "cvWithWD": "105,000",
+    "irrNoWD": "3.52%",
+    "irrWD": "3.76%",
+    "siNoWD": "4.01%",
+    "siWD": "4.29%"
+  },
+  {
+    "year": 11,
+    "cvNoWD": "2,122,860",
+    "wdAmount": "105,000",
+    "cvWithWD": "105,000",
+    "irrNoWD": "3.92%",
+    "irrWD": "4.25%",
+    "siNoWD": "4.61%",
+    "siWD": "5.02%"
+  },
+  {
+    "year": 12,
+    "cvNoWD": "2,284,584",
+    "wdAmount": "105,000",
+    "cvWithWD": "98,685",
+    "irrNoWD": "4.28%",
+    "irrWD": "4.66%",
+    "siNoWD": "5.23%",
+    "siWD": "5.71%"
+  },
+  {
+    "year": 13,
+    "cvNoWD": "2,439,132",
+    "wdAmount": "105,000",
+    "cvWithWD": "84,779",
+    "irrNoWD": "4.50%",
+    "irrWD": "4.95%",
+    "siNoWD": "5.69%",
+    "siWD": "6.27%"
+  },
+  {
+    "year": 14,
+    "cvNoWD": "2,620,140",
+    "wdAmount": "105,000",
+    "cvWithWD": "84,201",
+    "irrNoWD": "4.74%",
+    "irrWD": "5.23%",
+    "siNoWD": "6.22%",
+    "siWD": "6.87%"
+  },
+  {
+    "year": 15,
+    "cvNoWD": "2,839,920",
+    "wdAmount": "105,000",
+    "cvWithWD": "83,950",
+    "irrNoWD": "5.01%",
+    "irrWD": "5.52%",
+    "siNoWD": "6.87%",
+    "siWD": "7.55%"
+  },
+  {
+    "year": 16,
+    "cvNoWD": "3,032,172",
+    "wdAmount": "105,000",
+    "cvWithWD": "83,190",
+    "irrNoWD": "5.14%",
+    "irrWD": "5.68%",
+    "siNoWD": "7.30%",
+    "siWD": "8.04%"
+  },
+  {
+    "year": 17,
+    "cvNoWD": "3,247,452",
+    "wdAmount": "105,000",
+    "cvWithWD": "82,582",
+    "irrNoWD": "5.27%",
+    "irrWD": "5.84%",
+    "siNoWD": "7.77%",
+    "siWD": "8.55%"
+  },
+  {
+    "year": 18,
+    "cvNoWD": "3,444,240",
+    "wdAmount": "105,000",
+    "cvWithWD": "81,633",
+    "irrNoWD": "5.31%",
+    "irrWD": "5.93%",
+    "siNoWD": "8.10%",
+    "siWD": "8.96%"
+  },
+  {
+    "year": 19,
+    "cvNoWD": "3,782,700",
+    "wdAmount": "105,000",
+    "cvWithWD": "81,950",
+    "irrNoWD": "5.57%",
+    "irrWD": "6.15%",
+    "siNoWD": "8.95%",
+    "siWD": "9.71%"
+  },
+  {
+    "year": 20,
+    "cvNoWD": "4,163,916",
+    "wdAmount": "105,000",
+    "cvWithWD": "82,437",
+    "irrNoWD": "5.82%",
+    "irrWD": "6.36%",
+    "siNoWD": "9.87%",
+    "siWD": "10.50%"
+  },
+  {
+    "year": 21,
+    "cvNoWD": "4,442,256",
+    "wdAmount": "105,000",
+    "cvWithWD": "81,838",
+    "irrNoWD": "5.86%",
+    "irrWD": "6.43%",
+    "siNoWD": "10.32%",
+    "siWD": "10.98%"
+  },
+  {
+    "year": 22,
+    "cvNoWD": "4,739,136",
+    "wdAmount": "105,000",
+    "cvWithWD": "81,241",
+    "irrNoWD": "5.90%",
+    "irrWD": "6.49%",
+    "siNoWD": "10.80%",
+    "siWD": "11.47%"
+  },
+  {
+    "year": 23,
+    "cvNoWD": "5,059,164",
+    "wdAmount": "105,000",
+    "cvWithWD": "80,692",
+    "irrNoWD": "5.94%",
+    "irrWD": "6.50%",
+    "siNoWD": "11.30%",
+    "siWD": "11.82%"
+  },
+  {
+    "year": 24,
+    "cvNoWD": "5,400,480",
+    "wdAmount": "105,000",
+    "cvWithWD": "80,180",
+    "irrNoWD": "5.98%",
+    "irrWD": "6.50%",
+    "siNoWD": "11.82%",
+    "siWD": "12.15%"
+  },
+  {
+    "year": 25,
+    "cvNoWD": "5,842,668",
+    "wdAmount": "105,000",
+    "cvWithWD": "80,218",
+    "irrNoWD": "6.07%",
+    "irrWD": "6.50%",
+    "siNoWD": "12.59%",
+    "siWD": "12.49%"
+  },
+  {
+    "year": 26,
+    "cvNoWD": "6,279,180",
+    "wdAmount": "105,000",
+    "cvWithWD": "82,178",
+    "irrNoWD": "6.13%",
+    "irrWD": "6.50%",
+    "siNoWD": "13.28%",
+    "siWD": "12.83%"
+  },
+  {
+    "year": 27,
+    "cvNoWD": "6,786,984",
+    "wdAmount": "105,000",
+    "cvWithWD": "84,289",
+    "irrNoWD": "6.21%",
+    "irrWD": "6.50%",
+    "siNoWD": "14.10%",
+    "siWD": "13.19%"
+  },
+  {
+    "year": 28,
+    "cvNoWD": "7,337,112",
+    "wdAmount": "105,000",
+    "cvWithWD": "86,247",
+    "irrNoWD": "6.28%",
+    "irrWD": "6.50%",
+    "siNoWD": "14.97%",
+    "siWD": "13.56%"
+  },
+  {
+    "year": 29,
+    "cvNoWD": "7,935,360",
+    "wdAmount": "105,000",
+    "cvWithWD": "88,130",
+    "irrNoWD": "6.35%",
+    "irrWD": "6.50%",
+    "siNoWD": "15.89%",
+    "siWD": "13.93%"
+  },
+  {
+    "year": 30,
+    "cvNoWD": "8,776,800",
+    "wdAmount": "105,000",
+    "cvWithWD": "90,576",
+    "irrNoWD": "6.50%",
+    "irrWD": "6.50%",
+    "siNoWD": "17.33%",
+    "siWD": "14.32%"
+  },
+  {
+    "year": 31,
+    "cvNoWD": "9,347,700",
+    "wdAmount": "105,000",
+    "cvWithWD": "91,790",
+    "irrNoWD": "6.50%",
+    "irrWD": "6.50%",
+    "siNoWD": "18.04%",
+    "siWD": "14.72%"
+  },
+  {
+    "year": 32,
+    "cvNoWD": "9,954,144",
+    "wdAmount": "105,000",
+    "cvWithWD": "92,980",
+    "irrNoWD": "6.50%",
+    "irrWD": "6.50%",
+    "siNoWD": "18.79%",
+    "siWD": "15.13%"
+  },
+  {
+    "year": 33,
+    "cvNoWD": "10,602,060",
+    "wdAmount": "105,000",
+    "cvWithWD": "94,090",
+    "irrNoWD": "6.50%",
+    "irrWD": "6.50%",
+    "siNoWD": "19.57%",
+    "siWD": "15.55%"
+  },
+  {
+    "year": 34,
+    "cvNoWD": "11,291,160",
+    "wdAmount": "105,000",
+    "cvWithWD": "95,168",
+    "irrNoWD": "6.50%",
+    "irrWD": "6.50%",
+    "siNoWD": "20.40%",
+    "siWD": "15.99%"
+  },
+  {
+    "year": 35,
+    "cvNoWD": "12,023,880",
+    "wdAmount": "105,000",
+    "cvWithWD": "96,204",
+    "irrNoWD": "6.50%",
+    "irrWD": "6.50%",
+    "siNoWD": "21.26%",
+    "siWD": "16.44%"
+  },
+  {
+    "year": 36,
+    "cvNoWD": "12,806,172",
+    "wdAmount": "105,000",
+    "cvWithWD": "97,205",
+    "irrNoWD": "6.50%",
+    "irrWD": "6.50%",
+    "siNoWD": "22.17%",
+    "siWD": "16.90%"
+  },
+  {
+    "year": 37,
+    "cvNoWD": "13,638,084",
+    "wdAmount": "105,000",
+    "cvWithWD": "98,160",
+    "irrNoWD": "6.50%",
+    "irrWD": "6.50%",
+    "siNoWD": "23.12%",
+    "siWD": "17.38%"
+  },
+  {
+    "year": 38,
+    "cvNoWD": "14,525,292",
+    "wdAmount": "105,000",
+    "cvWithWD": "99,090",
+    "irrNoWD": "6.50%",
+    "irrWD": "6.50%",
+    "siNoWD": "24.12%",
+    "siWD": "17.87%"
+  },
+  {
+    "year": 39,
+    "cvNoWD": "15,468,360",
+    "wdAmount": "105,000",
+    "cvWithWD": "99,974",
+    "irrNoWD": "6.50%",
+    "irrWD": "6.50%",
+    "siNoWD": "25.17%",
+    "siWD": "18.39%"
+  },
+  {
+    "year": 40,
+    "cvNoWD": "16,474,284",
+    "wdAmount": "105,000",
+    "cvWithWD": "100,835",
+    "irrNoWD": "6.50%",
+    "irrWD": "6.50%",
+    "siNoWD": "26.27%",
+    "siWD": "18.92%"
+  },
+  {
+    "year": 41,
+    "cvNoWD": "17,544,804",
+    "wdAmount": "105,000",
+    "cvWithWD": "101,664",
+    "irrNoWD": "6.50%",
+    "irrWD": "6.50%",
+    "siNoWD": "27.43%",
+    "siWD": "19.47%"
+  },
+  {
+    "year": 42,
+    "cvNoWD": "18,683,520",
+    "wdAmount": "105,000",
+    "cvWithWD": "102,470",
+    "irrNoWD": "6.50%",
+    "irrWD": "6.50%",
+    "siNoWD": "28.64%",
+    "siWD": "20.04%"
+  },
+  {
+    "year": 43,
+    "cvNoWD": "19,898,724",
+    "wdAmount": "105,000",
+    "cvWithWD": "103,252",
+    "irrNoWD": "6.50%",
+    "irrWD": "6.50%",
+    "siNoWD": "29.92%",
+    "siWD": "20.63%"
+  },
+  {
+    "year": 44,
+    "cvNoWD": "21,192,000",
+    "wdAmount": "105,000",
+    "cvWithWD": "104,010",
+    "irrNoWD": "6.50%",
+    "irrWD": "6.50%",
+    "siNoWD": "31.26%",
+    "siWD": "21.24%"
+  },
+  {
+    "year": 45,
+    "cvNoWD": "22,569,432",
+    "wdAmount": "105,000",
+    "cvWithWD": "104,742",
+    "irrNoWD": "6.50%",
+    "irrWD": "6.50%",
+    "siNoWD": "32.67%",
+    "siWD": "21.88%"
+  },
+  {
+    "year": 46,
+    "cvNoWD": "24,037,344",
+    "wdAmount": "105,000",
+    "cvWithWD": "105,000",
+    "irrNoWD": "6.50%",
+    "irrWD": "6.50%",
+    "siNoWD": "34.15%",
+    "siWD": "22.54%"
+  },
+  {
+    "year": 47,
+    "cvNoWD": "25,598,364",
+    "wdAmount": "105,000",
+    "cvWithWD": "105,000",
+    "irrNoWD": "6.50%",
+    "irrWD": "6.50%",
+    "siNoWD": "35.70%",
+    "siWD": "23.23%"
+  },
+  {
+    "year": 48,
+    "cvNoWD": "27,260,700",
+    "wdAmount": "105,000",
+    "cvWithWD": "105,000",
+    "irrNoWD": "6.50%",
+    "irrWD": "6.50%",
+    "siNoWD": "37.33%",
+    "siWD": "23.95%"
+  },
+  {
+    "year": 49,
+    "cvNoWD": "29,032,260",
+    "wdAmount": "105,000",
+    "cvWithWD": "105,000",
+    "irrNoWD": "6.50%",
+    "irrWD": "6.50%",
+    "siNoWD": "39.05%",
+    "siWD": "24.70%"
+  },
+  {
+    "year": 50,
+    "cvNoWD": "30,921,048",
+    "wdAmount": "105,000",
+    "cvWithWD": "105,000",
+    "irrNoWD": "6.50%",
+    "irrWD": "6.50%",
+    "siNoWD": "40.86%",
+    "siWD": "25.48%"
+  }
+]

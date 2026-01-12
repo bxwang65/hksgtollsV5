@@ -1,0 +1,211 @@
+{
+  "product": {
+    "name": "寰宇盈活储蓄保险计划",
+    "company": "友邦",
+    "code": "AIA",
+    "version": "1.0",
+    "status": "production",
+    "lastUpdated": "2026-01-06"
+  },
+  "parameters": {
+    "maxAge": 100,
+    "paymentYears": 5,
+    "minPremium": 10000,
+    "defaultPremium": 100000,
+    "currency": "USD",
+    "maxPolicyYear": 100,
+    "basePremium": 100000,
+    "totalPremium": 500000,
+    "baseAge": 0,
+    "baseGender": "M"
+  },
+  "pdf": {
+    "dataExtraction": {
+      "none": {
+        "pages": [12, 13, 14],
+        "pageIndex": [11, 12, 13],
+        "description": "不提领方案"
+      },
+      "withdrawal": {
+        "pages": [17, 18, 19, 20, 21, 22],
+        "pageIndex": [16, 17, 18, 19, 20, 21],
+        "description": "提领方案",
+        "note": "第5年开始每年提取30,000"
+      }
+    },
+    "columnMapping": {
+      "none": {
+        "totalColumns": 12,
+        "1": "年龄",
+        "2": "保单年度",
+        "3": "缴付保费总额",
+        "4": "保证现金价值(A)",
+        "5": "复归红利(B)",
+        "6": "终期分红(C)",
+        "7": "退保发还金额总额(A)+(B)+(C)",
+        "8": "身故赔偿-保证金额(D)",
+        "9": "身故赔偿-复归红利(E)",
+        "10": "身故赔偿-终期分红(F)",
+        "11": "总额(A)+(E)+(F)=(G)",
+        "12": "总赔偿金额(D或G)之较高者"
+      },
+      "withdrawal": {
+        "totalColumns": 12,
+        "1": "年龄",
+        "2": "保单年度",
+        "3": "缴付保费总额",
+        "4": "提取金额",
+        "5": "保证现金价值(A)",
+        "6": "复归红利(B)",
+        "7": "终期分红(C)",
+        "8": "总额(A)+(B)+(C)",
+        "9": "退保发还金额总额(A)+(B)+(C)",
+        "10": "身故赔偿-保证金额(D)",
+        "11": "身故赔偿-复归红利(E)",
+        "12": "身故赔偿-终期分红(F)"
+      }
+    },
+    "cvFields": {
+      "none": {
+        "cv": 7,
+        "total_premium": 3
+      },
+      "withdrawal": {
+        "cv": 9,
+        "withdrawal": 4,
+        "total_premium": 3
+      }
+    },
+    "baseData": {
+      "sumAssured": null,
+      "annualPremium": 100000,
+      "paymentYears": 5,
+      "age": 0,
+      "gender": "M",
+      "withdrawalAmount": 30000,
+      "withdrawalStart": 5
+    }
+  },
+  "schemes": {
+    "supported": ["none", "withdrawal"],
+    "none": {
+      "name": "不提领（官方数据）",
+      "description": "基于官方PDF数据，不进行任何提取，支持按比例缩放",
+      "dataSource": "official",
+      "useField": "cv",
+      "scaling": {
+        "enabled": true,
+        "description": "支持按比例缩放生成不同保额的计划书",
+        "baseAnnualPremium": 100000,
+        "method": "proportional"
+      }
+    },
+    "withdrawal": {
+      "name": "提领（官方数据）",
+      "description": "基于官方PDF数据，第5年开始每年提取30,000，持续到100岁",
+      "dataSource": "official",
+      "useField": "cv",
+      "scaling": {
+        "enabled": false,
+        "description": "提领方案不支持缩放，仅使用官方数据"
+      },
+      "withdrawal": {
+        "startYear": 5,
+        "amount": 30000,
+        "endAge": 100,
+        "pattern": "fixed_annual"
+      }
+    }
+  },
+  "calculations": {
+    "irr": {
+      "method": "XIRR",
+      "algorithm": "Newton-Raphson",
+      "description": "扩展内部收益率，使用牛顿迭代法"
+    },
+    "si": {
+      "method": "Simple Interest",
+      "avgInvestmentYears": 3,
+      "description": "单利，使用3年平均投入年限"
+    },
+    "scaling": {
+      "method": "proportional",
+      "description": "按比例缩放：所有金额按比例调整，年度和年龄保持不变",
+      "formula": "scaled_value = base_value * (user_annual_premium / base_annual_premium)",
+      "preserveFields": ["year", "age"]
+    }
+  },
+  "performance": {
+    "breakEvenYear": {
+      "none": 7
+    },
+    "irr": {
+      "none": {
+        "year10": null,
+        "year20": null,
+        "year30": null
+      }
+    },
+    "si": {
+      "none": {
+        "year10": null,
+        "year20": null,
+        "year30": null
+      }
+    },
+    "validation": {
+      "none": {
+        "year7": {
+          "total_premium": 500000,
+          "cash_value": 506464,
+          "break_even": true
+        },
+        "year10": {
+          "total_premium": 500000,
+          "cash_value": 659765
+        },
+        "year20": {
+          "total_premium": 500000,
+          "cash_value": 1357738
+        }
+      }
+    }
+  },
+  "officialData": {
+    "none": {
+      "baseAnnualPremium": 100000,
+      "totalPremium": 500000,
+      "file": "js/aia_none_data.js",
+      "variable": "aiaOfficialData"
+    },
+    "withdrawal": {
+      "baseAnnualPremium": 100000,
+      "totalPremium": 500000,
+      "annualWithdrawal": 30000,
+      "withdrawalStart": 5,
+      "file": "js/aia_withdrawal_data.js",
+      "variable": "aiaWithdrawalData",
+      "baseAge": 15,
+      "endAge": 100
+    }
+  },
+  "features": {
+    "officialData": true,
+    "scaling": true,
+    "pdfUpload": false,
+    "withdrawalUpload": false,
+    "exportImage": true,
+    "exportExcel": true,
+    "prepayInterest": false,
+    "discount": false,
+    "rebate": false
+  },
+  "ui": {
+    "theme": "aia",
+    "colors": {
+      "primary": "FF6C00",
+      "secondary": "CC5500",
+      "accent": "FFB366"
+    }
+  }
+}

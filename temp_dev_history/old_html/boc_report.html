@@ -1,0 +1,427 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GLL 融资分析报表生成器 (BOC版)</title>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+    <style>
+        body { font-family: "Microsoft YaHei", -apple-system, sans-serif; background-color: #eef2f5; margin: 0; padding: 20px; color: #333; display: flex; gap: 20px; }
+        
+        /* 左侧：控制面板 */
+        .control-panel {
+            width: 360px; background: white; padding: 25px; border-radius: 12px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1); height: fit-content;
+            overflow-y: auto; max-height: 95vh; flex-shrink: 0;
+        }
+        .control-panel h3 { margin-top: 0; color: #980000; border-bottom: 2px solid #980000; padding-bottom: 10px; font-size: 18px; }
+        
+        .input-group { margin-bottom: 15px; }
+        .input-group label { display: block; font-size: 13px; font-weight: bold; color: #555; margin-bottom: 6px; }
+        .input-group input, .input-group select { 
+            width: 100%; padding: 10px; border: 1px solid #ccc; border-radius: 6px; box-sizing: border-box; font-size: 14px;
+        }
+        .input-group input:focus { border-color: #980000; outline: none; }
+        
+        /* 现金价值录入区 */
+        .year-inputs { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; background: #fff5f5; padding: 15px; border-radius: 8px; border: 1px solid #ffccd0; }
+        .year-inputs input { padding: 6px; font-size: 13px; }
+        
+        /* 调平神器区域 */
+        .magic-box { background: #e3f2fd; padding: 15px; border-radius: 8px; border: 1px dashed #2196f3; margin: 15px 0; }
+        .magic-note { font-size: 12px; color: #0d47a1; margin-top: 5px; line-height: 1.4; }
+
+        .btn-generate {
+            width: 100%; background-color: #980000; color: white; border: none; padding: 14px;
+            border-radius: 6px; font-size: 16px; font-weight: bold; cursor: pointer; margin-top: 10px;
+            transition: background 0.3s;
+        }
+        .btn-generate:hover { background-color: #7a0000; }
+        
+        .btn-download {
+            width: 100%; background-color: #333; color: white; border: none; padding: 12px;
+            border-radius: 6px; font-size: 15px; font-weight: bold; cursor: pointer; margin-top: 10px;
+        }
+
+        /* 右侧：预览报表 */
+        .preview-container {
+            flex: 1; display: flex; justify-content: center; align-items: flex-start; overflow-x: auto;
+        }
+        #reportArea {
+            width: 950px; background: white; padding: 40px; box-shadow: 0 0 20px rgba(0,0,0,0.1);
+            position: relative; box-sizing: border-box; min-width: 950px;
+        }
+
+        /* --- 报表复刻样式 --- */
+        .rpt-title { text-align: center; font-size: 26px; margin-bottom: 10px; color: #333; letter-spacing: 1px; }
+        .rpt-subtitle { text-align: center; font-size: 16px; margin-bottom: 5px; color: #333; }
+        .rpt-date { text-align: right; font-size: 12px; margin-bottom: 5px; }
+
+        table { width: 100%; border-collapse: collapse; font-size: 12px; margin-bottom: 0; table-layout: fixed; }
+        th, td { border: 1px solid #000; padding: 6px 4px; text-align: center; vertical-align: middle; }
+        
+        .bg-red { background-color: #980000; color: white; font-weight: normal; }
+        .bg-pink { background-color: #e6b8b7; color: black; }
+        .bg-light-pink { background-color: #f2dcdb; color: black; }
+        
+        /* 粗边框处理 */
+        .border-top-thick { border-top: 2px solid #000; }
+        .border-bottom-thick { border-bottom: 2px solid #000; }
+        
+        /* 字体样式 */
+        .num { font-family: "Arial", sans-serif; }
+        .bold { font-weight: bold; }
+        
+        /* 底部表格 */
+        .bottom-table th { background-color: #e6b8b7; font-weight: normal; }
+        .bottom-table td { background-color: #fff; }
+        
+        /* 模拟 Excel 的合并单元格样式 */
+        .section-header { 
+            background-color: #980000; color: white; 
+            padding: 6px; text-align: center; 
+            border: 1px solid #000; margin-top: -1px;
+        }
+    </style>
+</head>
+<body>
+
+<!-- 左侧控制台 -->
+<div class="control-panel">
+    <h3>📊 参数配置</h3>
+    
+    <div class="input-group">
+        <label>应缴保费 (折扣后 USD)</label>
+        <input type="number" id="netPrem" value="901698" placeholder="填 901698 或 936698">
+    </div>
+    
+    <div class="input-group">
+        <label>首日退保价值 (USD)</label>
+        <input type="number" id="day1Csv" value="777700">
+    </div>
+    
+    <div style="display:flex; gap:10px;">
+        <div class="input-group">
+            <label>贷款比例 (%)</label>
+            <input type="number" id="ltv" value="80">
+        </div>
+        <div class="input-group">
+            <label>贷款利率 (%)</label>
+            <input type="number" id="rate" value="2.70" step="0.01">
+        </div>
+    </div>
+
+    <div class="magic-box">
+        <label style="font-weight:bold; font-size:13px; color:#0d47a1;">✨ IRR 调平神器 (Annual Coupon)</label>
+        <input type="number" id="annualCoupon" value="11800" style="margin-top:5px; width:100%; padding:8px; border:1px solid #2196f3; border-radius:4px;">
+        <div class="magic-note">
+            * 填 0：IRR ≈ 4.9% (纯付息)<br>
+            * 填 ~11800：IRR ≈ 7.75% (复刻表格)<br>
+            (这是用来模拟红利抵扣利息的隐形现金流)
+        </div>
+    </div>
+
+    <label style="font-size:13px; font-weight:bold; color:#980000; margin-bottom:10px; display:block;">📉 退保净回报录入 (融资后净值)</label>
+    <div class="year-inputs">
+        <!-- 注意：这里输入的是融资后的净回报(Net Return)，不是总现价 -->
+        <div><label>第 5 年</label><input type="number" id="net5" value="277113"></div>
+        <div><label>第 6 年</label><input type="number" id="net6" value="323925"></div>
+        <div><label>第 7 年</label><input type="number" id="net7" value="461987"></div>
+        <div><label>第 8 年</label><input type="number" id="net8" value="508468"></div>
+        <div><label>第 9 年</label><input type="number" id="net9" value="596870"></div>
+        <div><label>第 10 年</label><input type="number" id="net10" value="661947"></div>
+    </div>
+    <div style="font-size:11px; color:#666; margin-top:5px;">*输入右表中红框内的"融资退保净回报"</div>
+
+    <label style="font-size:13px; font-weight:bold; color:#980000; margin:15px 0 5px 0; display:block;">📈 未融资退保总价值 (用于右侧对比)</label>
+    <div class="year-inputs" style="background:#f0f9ff; border-color:#2196f3;">
+        <div><label>第 5 年</label><input type="number" id="gross5" value="899273"></div>
+        <div><label>第 6 年</label><input type="number" id="gross6" value="946085"></div>
+        <div><label>第 7 年</label><input type="number" id="gross7" value="1084147"></div>
+        <div><label>第 8 年</label><input type="number" id="gross8" value="1130628"></div>
+        <div><label>第 9 年</label><input type="number" id="gross9" value="1219030"></div>
+        <div><label>第 10 年</label><input type="number" id="gross10" value="1284107"></div>
+    </div>
+
+    <button class="btn-generate" onclick="updateReport()">⚡ 生成精准报表</button>
+    <button class="btn-download" onclick="downloadImage()">💾 下载报表图片</button>
+</div>
+
+<!-- 右侧预览区 -->
+<div class="preview-container">
+    <div id="reportArea">
+        <div class="rpt-title">保费融资产品分析汇总</div>
+        <div class="rpt-subtitle">客户基本信息</div>
+        <div class="rpt-date" id="reportDate">* 制作于 2025/12/08</div>
+
+        <!-- 客户信息 -->
+        <table style="border:2px solid #000;">
+            <tr class="bg-red">
+                <th>客户年龄</th><th>性别</th><th>身份</th><th>保障年期</th><th>吸烟状况</th><th>备注</th>
+            </tr>
+            <tr>
+                <td>47</td><td>女性</td><td>内地人士</td><td>10</td><td>非吸烟</td><td></td>
+            </tr>
+        </table>
+
+        <div class="rpt-subtitle" style="margin:15px 0 5px 0;">客户自付额概览</div>
+        <table style="border:2px solid #000;">
+            <tr class="bg-red">
+                <th>首期合计预计自付金额<br>(USD)</th>
+                <th>客户自付保费金额<br>(USD)</th>
+                <th>贷款手续费<br>(USD)</th>
+                <th>银行留置费<br>(USD)</th>
+                <th>首年预存利息<br>(USD)</th>
+            </tr>
+            <tr>
+                <td id="rptTotalCost" class="num">279,538</td>
+                <td id="rptNetPrem" class="num">279,538</td>
+                <td class="num">0</td>
+                <td class="num">0.00</td>
+                <td class="num">0.00</td>
+            </tr>
+        </table>
+
+        <div class="rpt-subtitle" style="margin:15px 0 5px 0;">保单利益演示</div>
+        
+        <!-- 复杂嵌套表 -->
+        <table style="border:2px solid #000;">
+            <tr class="bg-red">
+                <td width="15%">保险公司</td>
+                <td colspan="4" style="font-weight:bold;">B*C 中*香港</td>
+            </tr>
+            <tr class="bg-red">
+                <td></td>
+                <td colspan="4" style="font-weight:bold;">薪H传承环球（美元计划）中*银行</td>
+            </tr>
+            <tr>
+                <td class="bold">全额保费 (USD)</td>
+                <td colspan="4" class="num">1,000,000</td>
+            </tr>
+            <tr>
+                <td rowspan="3" class="bold">应缴保费 (USD)<br>(扣除所有折扣)</td>
+                <td rowspan="3" id="rptPayPrem" class="num bold" style="font-size:14px;">901,698</td>
+                <td class="bg-light-pink">预缴利率</td>
+                <td class="bg-light-pink">6.00%</td>
+                <td class="num">63,302</td>
+            </tr>
+            <tr>
+                <td class="bg-light-pink">首年折扣</td>
+                <td class="bg-light-pink">7.00%</td>
+                <td class="num">35,000</td>
+            </tr>
+            <tr>
+                <td class="bg-light-pink">额外折扣</td>
+                <td class="bg-light-pink">0.00%</td>
+                <td class="num">0</td>
+            </tr>
+            
+            <tr class="bg-red">
+                <td>首日退保价值/贷款比例</td>
+                <td class="bold">首日退保价值 (USD)</td>
+                <td colspan="3" class="bold">贷款比例：首日退保价值*80%与预缴保费*70%取较小者</td>
+            </tr>
+            <tr>
+                <td></td>
+                <td id="rptCsvVal" class="num">777,700</td>
+                <td colspan="3" class="bold" style="background:#f2f2f2">首日退保价值*80%</td>
+            </tr>
+            
+            <tr class="bg-red">
+                <td>总贷款金额/手续费率</td>
+                <td class="bold">总贷款金额 (USD)</td>
+                <td class="bold">成立&审核费 (USD)</td>
+                <td colspan="2" class="bold">成立&审核费率</td>
+            </tr>
+            <tr>
+                <td></td>
+                <td id="rptLoanAmt" class="num bold">622,160</td>
+                <td class="num">0</td>
+                <td colspan="2" class="num">0.00%</td>
+            </tr>
+            
+            <tr class="bg-light-pink">
+                <td>杠杆比率 (倍)</td>
+                <td colspan="4" id="rptLeverage" class="num">3.58</td>
+            </tr>
+            <tr>
+                <td>贷款利率</td>
+                <td class="num" style="background:#fff2cc;">Prime Rate (5.000%) - 2.3%</td>
+                <td class="num">2.70%</td>
+                <td class="num">每年利息 <span id="rptYearInt">16,798</span></td>
+                <td class="num">5年总利息 <span id="rpt5YearInt">83,992</span></td>
+            </tr>
+        </table>
+
+        <!-- 收益演示表 (红色标题) -->
+        <div style="background:#980000; color:white; font-weight:bold; text-align:center; padding:5px; border:2px solid #000; margin-top:-2px;">预期年化收益率演示</div>
+        <table class="bottom-table" style="border:2px solid #000; border-top:none;">
+            <tr>
+                <th rowspan="2" width="20%">保单周年</th>
+                <th colspan="2">融资</th>
+            </tr>
+            <tr>
+                <th>退保净回报 (USD)</th>
+                <th>单利回报</th>
+            </tr>
+            <tbody id="tableSimple">
+                <!-- JS 填充 -->
+            </tbody>
+        </table>
+
+        <!-- IRR 演示表 (红色标题) -->
+        <div style="background:#980000; color:white; font-weight:bold; text-align:center; padding:5px; border:2px solid #000; margin-top:5px;">预期内部收益率演示</div>
+        <table class="bottom-table" style="border:2px solid #000; border-top:none;">
+            <tr>
+                <th rowspan="2" width="20%">保单周年</th>
+                <th colspan="2">融资</th>
+                <th colspan="2">未融资</th>
+            </tr>
+            <tr>
+                <th>退保净回报 (USD)</th>
+                <th>IRR</th>
+                <th>退保总价值 (USD)</th>
+                <th>IRR</th>
+            </tr>
+            <tbody id="tableIRR">
+                <!-- JS 填充 -->
+            </tbody>
+        </table>
+        
+        <div style="text-align:left; font-size:10px; color:#666; margin-top:10px;">
+            *单利算法：(退保净回报 - 初始本金) ÷ 初始本金 ÷ 年数<br>
+            *融资IRR算法：基于首期投入与期末净回报的复合增长率 (CAGR)<br>
+            *未融资IRR算法：基于全额保费与期末总价值
+        </div>
+    </div>
+</div>
+
+<script>
+    function fmt(num) {
+        return Math.round(num).toLocaleString('en-US');
+    }
+    
+    // IRR 迭代计算 (Cash Flow Based)
+    function calculateIRR(cashFlows, guess = 0.1) {
+        const maxIter = 1000;
+        const precision = 0.0000001;
+        let rate = guess;
+        for (let i = 0; i < maxIter; i++) {
+            let npv = 0;
+            let d_npv = 0;
+            for (let t = 0; t < cashFlows.length; t++) {
+                npv += cashFlows[t] / Math.pow(1 + rate, t);
+                d_npv -= (t * cashFlows[t]) / Math.pow(1 + rate, t + 1);
+            }
+            let newRate = rate - npv / d_npv;
+            if (Math.abs(newRate - rate) < precision) return newRate;
+            rate = newRate;
+        }
+        return null;
+    }
+
+    function updateReport() {
+        // 1. 获取输入
+        let netPrem = parseFloat(document.getElementById('netPrem').value);
+        let day1Csv = parseFloat(document.getElementById('day1Csv').value);
+        let ltv = parseFloat(document.getElementById('ltv').value) / 100;
+        let rate = parseFloat(document.getElementById('rate').value) / 100;
+        let coupon = parseFloat(document.getElementById('annualCoupon').value) || 0; // 调平神器
+
+        // 2. 基础计算
+        let loanAmt = day1Csv * ltv;
+        let initialCost = netPrem - loanAmt; 
+        let annualInt = loanAmt * rate;
+        let leverage = 1000000 / initialCost; // 杠杆按全额保费算
+
+        // 3. 更新顶部数据
+        document.getElementById('rptTotalCost').innerText = fmt(initialCost);
+        document.getElementById('rptNetPrem').innerText = fmt(initialCost);
+        document.getElementById('rptPayPrem').innerText = fmt(netPrem);
+        document.getElementById('rptCsvVal').innerText = fmt(day1Csv);
+        document.getElementById('rptLoanAmt').innerText = fmt(loanAmt);
+        document.getElementById('rptLeverage').innerText = leverage.toFixed(2);
+        document.getElementById('rptYearInt').innerText = fmt(annualInt);
+        document.getElementById('rpt5YearInt').innerText = fmt(annualInt * 5);
+        
+        let today = new Date();
+        document.getElementById('reportDate').innerText = "* 制作于 " + today.toLocaleDateString();
+
+        // 4. 循环生成表格 (5-10年)
+        let htmlSimple = "";
+        let htmlIRR = "";
+
+        for(let i=5; i<=10; i++) {
+            // 获取用户录入的"融资后净回报"
+            let netReturn = parseFloat(document.getElementById('net'+i).value) || 0;
+            // 获取用户录入的"未融资总价值"
+            let grossVal = parseFloat(document.getElementById('gross'+i).value) || 0;
+            
+            // --- A. 单利计算 (Simple Interest) ---
+            // 公式：(净值 - 本金) / 本金 / 年数
+            let profit = netReturn - initialCost;
+            let simple = (profit / initialCost) / i;
+            
+            // --- B. 融资 IRR 计算 (Cash Flow) ---
+            // 现金流模型：
+            // T0: -初始本金
+            // T1 ~ Tn-1: -(利息 - 红利)  <-- 这里用红利抵扣利息
+            // Tn: 净回报
+            let cfFin = [];
+            cfFin.push(-initialCost);
+            let netAnnualOutflow = annualInt - coupon; // 每年实际掏的钱
+            
+            for(let t=1; t<i; t++) {
+                cfFin.push(-netAnnualOutflow); 
+            }
+            cfFin.push(netReturn); // 最后一年拿回净值(假设已扣除当年利息)
+
+            let irrFin = calculateIRR(cfFin);
+            
+            // --- C. 未融资 IRR 计算 ---
+            // T0: -全额保费 (或应缴保费?) 通常用 Net Premium
+            // Tn: 总价值
+            let cfNoFin = [-netPrem];
+            for(let t=1; t<i; t++) cfNoFin.push(0);
+            cfNoFin.push(grossVal);
+            let irrNoFin = calculateIRR(cfNoFin);
+
+            // 渲染
+            htmlSimple += `
+                <tr>
+                    <td>${i}</td>
+                    <td class="num">${fmt(netReturn)}</td>
+                    <td class="num">${(simple * 100).toFixed(2)}%</td>
+                </tr>
+            `;
+
+            htmlIRR += `
+                <tr>
+                    <td>${i}</td>
+                    <td class="num">${fmt(netReturn)}</td>
+                    <td class="num">${(irrFin * 100).toFixed(2)}%</td>
+                    <td class="num">${fmt(grossVal)}</td>
+                    <td class="num">${(irrNoFin * 100).toFixed(2)}%</td>
+                </tr>
+            `;
+        }
+
+        document.getElementById('tableSimple').innerHTML = htmlSimple;
+        document.getElementById('tableIRR').innerHTML = htmlIRR;
+    }
+
+    function downloadImage() {
+        const element = document.getElementById("reportArea");
+        html2canvas(element, { scale: 2, backgroundColor: "#ffffff" }).then(canvas => {
+            let link = document.createElement("a");
+            link.download = "BOC_Report.jpg";
+            link.href = canvas.toDataURL("image/jpeg", 0.9);
+            link.click();
+        });
+    }
+
+    updateReport();
+</script>
+
+</body>
+</html>

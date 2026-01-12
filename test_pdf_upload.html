@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>PDF上传测试</title>
+</head>
+<body>
+    <h1>保诚PDF上传测试</h1>
+
+    <input type="file" id="pdfFileInput" accept=".pdf">
+    <button onclick="testUpload()">测试上传</button>
+
+    <div id="result"></div>
+
+    <script>
+        async function testUpload() {
+            const input = document.getElementById('pdfFileInput');
+            const file = input.files[0];
+
+            if (!file) {
+                alert('请选择PDF文件');
+                return;
+            }
+
+            console.log('开始上传PDF:', file.name);
+
+            const formData = new FormData();
+            formData.append('file', file);
+
+            try {
+                const response = await fetch('http://localhost:5006/api/parse-pdf', {
+                    method: 'POST',
+                    body: formData
+                });
+
+                const result = await response.json();
+
+                console.log('服务器返回:', result);
+
+                const resultDiv = document.getElementById('result');
+                resultDiv.innerHTML = '<h2>解析结果</h2>';
+                resultDiv.innerHTML += '<p>成功: ' + result.success + '</p>';
+                resultDiv.innerHTML += '<p>数据年数: ' + (result.data ? result.data.length : 0) + '</p>';
+                resultDiv.innerHTML += '<p>年缴保费: ' + (result.annualPremium || 0) + '</p>';
+                resultDiv.innerHTML += '<p>总保费: ' + (result.totalPremium || 0) + '</p>';
+
+                if (result.data && result.data.length > 0) {
+                    resultDiv.innerHTML += '<h3>前5年数据:</h3><pre>';
+                    resultDiv.innerHTML += JSON.stringify(result.data.slice(0, 5), null, 2);
+                    resultDiv.innerHTML += '</pre>';
+                }
+            } catch (error) {
+                console.error('上传失败:', error);
+                document.getElementById('result').innerHTML = '<p style="color: red;">错误: ' + error.message + '</p>';
+            }
+        }
+    </script>
+</body>
+</html>

@@ -1,0 +1,401 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GLL 储蓄分红全能精算器</title>
+    <style>
+        /* --- 样式表 (保持 GLL 高端深色风格) --- */
+        body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; background-color: #f0f2f5; margin: 0; color: #333; display: flex; flex-direction: column; min-height: 100vh; }
+        header { background-color: #1a1a1a; padding: 20px 0; text-align: center; box-shadow: 0 4px 12px rgba(0,0,0,0.1); }
+        .logo { height: 55px; width: auto; filter: invert(1); display: block; margin: 0 auto; }
+        .container { padding: 20px; max-width: 600px; margin: 20px auto; width: 100%; box-sizing: border-box; flex: 1; }
+        .card { background-color: white; padding: 25px; border-radius: 12px; box-shadow: 0 4px 20px rgba(0,0,0,0.06); margin-bottom: 20px; }
+        h2 { margin-top: 0; font-size: 18px; border-bottom: 2px solid #f0f2f5; padding-bottom: 12px; margin-bottom: 20px; font-weight: 700; color: #1a1a1a; }
+        
+        /* 标题装饰 */
+        .section-title { font-size: 14px; font-weight: 700; color: #0056b3; margin-bottom: 12px; display: flex; align-items: center; text-transform: uppercase; letter-spacing: 0.5px; }
+        .section-title::before { content: ''; display: inline-block; width: 4px; height: 14px; background-color: #0056b3; margin-right: 8px; border-radius: 2px; }
+        
+        .input-group { margin-bottom: 15px; }
+        .input-row { display: flex; gap: 15px; }
+        .input-half { flex: 1; }
+        label { display: block; margin-bottom: 6px; font-weight: 600; font-size: 13px; color: #555; }
+        
+        /* 输入框美化 */
+        input[type="number"], select { width: 100%; padding: 12px; border: 1px solid #e1e4e8; border-radius: 8px; font-size: 15px; background-color: #fcfcfc; transition: all 0.2s; box-sizing: border-box; }
+        input[type="number"]:focus, select:focus { border-color: #333; background-color: #fff; outline: none; box-shadow: 0 0 0 2px rgba(0,0,0,0.05); }
+        
+        /* 功能区块 */
+        .feature-box { background-color: #f8f9fa; padding: 15px; border-radius: 8px; border: 1px dashed #ced4da; margin-bottom: 20px; }
+        
+        /* 按钮 */
+        .btn { background-color: #1a1a1a; color: white; border: none; padding: 16px; width: 100%; border-radius: 8px; font-size: 16px; font-weight: bold; cursor: pointer; transition: background 0.3s; margin-top: 10px; }
+        .btn:hover { background-color: #333; transform: translateY(-1px); }
+        
+        /* 结果展示 */
+        .result-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 15px; margin-top: 20px; }
+        .result-item { background-color: #fff; padding: 20px 10px; border-radius: 10px; text-align: center; border: 1px solid #eee; box-shadow: 0 4px 10px rgba(0,0,0,0.03); }
+        .result-label { font-size: 12px; color: #666; margin-bottom: 8px; text-transform: uppercase; letter-spacing: 1px; }
+        .result-value { font-size: 32px; font-weight: 800; color: #28a745; line-height: 1; }
+        .highlight { color: #007bff; }
+        
+        /* 详情小字 */
+        .detail-row { display: flex; justify-content: space-between; font-size: 13px; color: #555; padding: 4px 0; border-bottom: 1px dashed #eee; }
+        .detail-row:last-child { border-bottom: none; }
+        
+        footer { text-align: center; padding: 30px 20px; font-size: 12px; color: #aaa; }
+    </style>
+</head>
+<body>
+
+<header>
+    <img src="logo.png" alt="GLL Logo" class="logo">
+</header>
+
+<div class="container">
+    <div class="card">
+        <h2>参数配置 (Input)</h2>
+        
+        <!-- 1. 基础信息 -->
+        <div class="section-title">基础计划</div>
+        <div class="input-row">
+            <div class="input-half">
+                <div class="input-group">
+                    <label>年缴保费 ($)</label>
+                    <input type="number" id="annualPrem" value="200000">
+                </div>
+            </div>
+            <div class="input-half">
+                <div class="input-group">
+                    <label>缴费年期</label>
+                    <select id="payTerm">
+                        <option value="5">5 年</option>
+                        <option value="2">2 年</option>
+                        <option value="10">10 年</option>
+                        <option value="3">3 年</option>
+                    </select>
+                </div>
+            </div>
+        </div>
+
+        <!-- 2. 推广优惠 -->
+        <div class="section-title">市场优惠 (Promotion)</div>
+        <div class="feature-box">
+            <div class="input-group">
+                <label>优惠模式</label>
+                <select id="promoMode">
+                    <option value="none">无优惠</option>
+                    <option value="discount">保费折扣 (Discount - 直接减免)</option>
+                    <option value="rebate">保费回赠 (Rebate - 期末返还)</option>
+                </select>
+            </div>
+            <div class="input-row" id="promoInputs" style="display:none;">
+                <div class="input-half">
+                    <div class="input-group">
+                        <label>首年折扣 (%)</label>
+                        <input type="number" id="discountY1" value="0" placeholder="0">
+                    </div>
+                </div>
+                <div class="input-half">
+                    <div class="input-group">
+                        <label>次年折扣 (%)</label>
+                        <input type="number" id="discountY2" value="26" placeholder="0">
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 3. 预缴选项 -->
+        <div class="section-title">预缴设置 (Prepayment)</div>
+        <div class="feature-box">
+            <div class="input-group">
+                <label>是否预缴?</label>
+                <select id="prepayOption" onchange="togglePrepay()">
+                    <option value="no">否 (年缴模式)</option>
+                    <option value="yes">是 (一次性付清)</option>
+                </select>
+            </div>
+            <div id="prepaySettings" style="display:none;">
+                <div class="input-row">
+                    <div class="input-half">
+                        <div class="input-group">
+                            <label>预缴利息 (%)</label>
+                            <input type="number" id="prepayRate" value="4.5" step="0.1">
+                        </div>
+                    </div>
+                    <div class="input-half">
+                        <div class="input-group">
+                            <label>给付方式</label>
+                            <select id="prepayMode">
+                                <option value="smart">提前减免 (Smart Pay)</option>
+                                <option value="refund">缴费期末减免 (Refund)</option>
+                            </select>
+                        </div>
+                    </div>
+                </div>
+                <div style="font-size:12px; color:#666; margin-top:8px;">
+                    *Smart Pay: 按预缴利息贴现，Day 1 支付更少<br>
+                    *Refund: Day 1 支付全额，利息在期末返还
+                </div>
+            </div>
+        </div>
+
+        <!-- 4. 测算节点 -->
+        <div class="section-title">测算目标</div>
+        <div class="input-row">
+            <div class="input-half">
+                <div class="input-group">
+                    <label>第 N 年</label>
+                    <input type="number" id="currentYear" value="10">
+                </div>
+            </div>
+            <div class="input-half">
+                <div class="input-group">
+                    <label>第 N 年现价 ($)</label>
+                    <input type="number" id="cashValue" value="1320680">
+                </div>
+            </div>
+        </div>
+
+        <button class="btn" onclick="calculate()">开始精算 (Calculate)</button>
+    </div>
+
+    <!-- 结果卡片 -->
+    <div class="card" id="resultCard" style="display:none;">
+        <h2>精算报告 (Report)</h2>
+        
+        <div style="background:#f9f9f9; padding:15px; border-radius:8px; margin-bottom:20px;">
+            <div class="detail-row">
+                <span>实际本金投入:</span>
+                <strong id="resPrincipal" style="color:#333;">--</strong>
+            </div>
+            <div class="detail-row">
+                <span>实际净收益:</span>
+                <strong id="resNetProfit" style="color:#333;">--</strong>
+            </div>
+            <div class="detail-row">
+                <span>加权资金占用:</span>
+                <span id="resDuration">-- 年</span>
+            </div>
+            <div class="detail-row" id="rebateRow" style="display:none;">
+                <span style="color:#fd7e14;">*含回赠/返还:</span>
+                <span id="resRebateAmt" style="color:#fd7e14; font-weight:bold;">--</span>
+            </div>
+        </div>
+
+        <div class="result-grid">
+            <div class="result-item">
+                <div class="result-label">IRR 复利</div>
+                <div class="result-value highlight" id="resIrr">--%</div>
+            </div>
+            <div class="result-item">
+                <div class="result-label">SI 单利</div>
+                <div class="result-value" id="resSimple">--%</div>
+            </div>
+        </div>
+        <div style="text-align:center; margin-top:15px; font-size:12px; color:#aaa;">
+            *单利采用加权平均资金占用时长 (Weighted Average Duration) 计算
+        </div>
+    </div>
+</div>
+
+<footer>
+    &copy; GLL Ultimate Tool. Precision Engineered.
+</footer>
+
+<script>
+    // --- UI 逻辑 ---
+    const elPromoMode = document.getElementById('promoMode');
+    const elPromoInputs = document.getElementById('promoInputs');
+    const elPrepayOption = document.getElementById('prepayOption');
+    const elPrepaySettings = document.getElementById('prepaySettings');
+
+    elPromoMode.addEventListener('change', function() {
+        elPromoInputs.style.display = (this.value === 'none') ? 'none' : 'flex';
+    });
+    function togglePrepay() {
+        elPrepaySettings.style.display = (elPrepayOption.value === 'yes') ? 'block' : 'none';
+    }
+    function formatMoney(num) {
+        return "$" + Math.round(num).toLocaleString('en-US');
+    }
+
+    // --- 核心算法 ---
+    
+    // 牛顿法求 IRR
+    function calculateIRR(cashFlows, guess = 0.1) {
+        const maxIter = 1000;
+        const precision = 0.0000001;
+        let rate = guess;
+        for (let i = 0; i < maxIter; i++) {
+            let npv = 0;
+            let d_npv = 0;
+            for (let t = 0; t < cashFlows.length; t++) {
+                npv += cashFlows[t] / Math.pow(1 + rate, t);
+                d_npv -= (t * cashFlows[t]) / Math.pow(1 + rate, t + 1);
+            }
+            let newRate = rate - npv / d_npv;
+            if (Math.abs(newRate - rate) < precision) return newRate;
+            rate = newRate;
+        }
+        return null;
+    }
+
+    function calculate() {
+        // 1. 读取输入
+        let basePrem = parseFloat(document.getElementById('annualPrem').value);
+        let term = parseFloat(document.getElementById('payTerm').value);
+        let year = parseFloat(document.getElementById('currentYear').value);
+        let cv = parseFloat(document.getElementById('cashValue').value);
+        
+        let promoMode = document.getElementById('promoMode').value; // none, discount, rebate
+        let d1 = parseFloat(document.getElementById('discountY1').value) || 0;
+        let d2 = parseFloat(document.getElementById('discountY2').value) || 0;
+
+        let isPrepay = (document.getElementById('prepayOption').value === 'yes');
+        let prepayRate = parseFloat(document.getElementById('prepayRate').value) / 100;
+        let prepayType = document.getElementById('prepayMode').value; // smart, refund
+
+        // 2. 步骤一：构建“应付清单” (Schedule of Liabilities)
+        // 这一步计算在不考虑预缴的情况下，保险公司每年要求付多少钱
+        let targetPremiums = []; 
+        let pendingRebates = 0; // 累计待返还的金额(如果是Rebate模式)
+
+        for (let i = 0; i < term; i++) {
+            let discountPct = 0;
+            if (i === 0) discountPct = d1 / 100;
+            if (i === 1) discountPct = d2 / 100;
+            
+            let amountDue = basePrem; 
+            let discountAmt = basePrem * discountPct;
+
+            if (promoMode === 'discount') {
+                // 折扣模式：应付金额直接减少
+                amountDue = basePrem - discountAmt;
+            } else if (promoMode === 'rebate') {
+                // 回赠模式：应付金额不变，记录回赠
+                amountDue = basePrem;
+                pendingRebates += discountAmt;
+            }
+            targetPremiums.push(amountDue);
+        }
+
+        // 3. 步骤二：构建实际现金流 (Cash Flows) 和 加权时长 (Weighted Duration)
+        
+        let cashFlows = new Array(year + 1).fill(0);
+        let actualPrincipal = 0; // 实际掏的总本金
+        let weightedDuration = 0; // 最终要算的加权平均时长
+        
+        // 辅助变量：用于展示回赠/利息返还总额
+        let totalReturnAmt = 0; 
+
+        if (isPrepay) {
+            // --- 场景 A: 预缴 (Prepayment) ---
+            // 资金在 Day 1 (Index 0) 全部流出
+            // 占用时长 = N 年 (因为都在第0年付的)
+            
+            let day1Payment = 0;
+            
+            if (prepayType === 'smart') {
+                // Smart Pay: 将未来的 targetPremiums 贴现到现在
+                for (let i = 0; i < term; i++) {
+                    day1Payment += targetPremiums[i] / Math.pow(1 + prepayRate, i);
+                }
+            } else {
+                // Refund: 支付全额 targetPremiums的总和
+                // 利息在期末返还
+                day1Payment = targetPremiums.reduce((a,b)=>a+b, 0);
+                
+                // 计算利息返还
+                // 逻辑：基于 targetPremiums 计算利息 (你付了多少钱，就生多少息)
+                let interestRefund = 0;
+                for (let i = 1; i < term; i++) {
+                    interestRefund += targetPremiums[i] * prepayRate * i; // i 就是提前支付的年数
+                }
+                
+                // 利息入账：通常在缴费期结束时 (第 term 年)
+                if (term <= year) {
+                    cashFlows[term] += interestRefund;
+                    totalReturnAmt += interestRefund;
+                }
+            }
+
+            // 记录流出
+            cashFlows[0] -= day1Payment;
+            actualPrincipal = day1Payment;
+            
+            // 预缴模式下，所有本金都是 Day 1 出去的，所以平均时长就是 N
+            weightedDuration = year;
+
+        } else {
+            // --- 场景 B: 年缴 (Annual Payment) ---
+            // 资金分批流出，需要计算加权平均时长
+            
+            let totalWeightedTime = 0; // 累积 (金额 x 时长)
+            
+            for (let i = 0; i < term; i++) {
+                let payment = targetPremiums[i];
+                
+                // 记录流出
+                cashFlows[i] -= payment;
+                actualPrincipal += payment;
+                
+                // 累积权重: 金额 * (总年数 - 当前第几年)
+                // 例如第0年付的，待了 N 年
+                let duration = year - i;
+                if (duration > 0) {
+                    totalWeightedTime += payment * duration;
+                }
+            }
+            
+            // 计算加权平均时长
+            weightedDuration = totalWeightedTime / actualPrincipal;
+        }
+
+        // 4. 步骤三：处理 Promo Rebate (保费回赠)
+        // 回赠通常在缴费期结束时给付
+        if (promoMode === 'rebate' && pendingRebates > 0) {
+            if (term <= year) {
+                cashFlows[term] += pendingRebates;
+                totalReturnAmt += pendingRebates;
+            }
+        }
+
+        // 5. 步骤四：终值入账
+        cashFlows[year] += cv;
+
+        // 6. 步骤五：计算指标
+        
+        // 净收益 (Net Profit) = 所有现金流之和 (流出为负，流入为正)
+        let totalNetProfit = cashFlows.reduce((a,b) => a+b, 0);
+        
+        // IRR
+        let irr = calculateIRR(cashFlows);
+        
+        // 单利 (Simple Interest)
+        // 公式：(总净收益 / 实际本金) / 加权时长
+        // 注意：SI 通常看的是 "收益率"，即 (Profit / Principal) / Time
+        let simpleInterest = (totalNetProfit / actualPrincipal) / weightedDuration;
+
+        // 7. 渲染结果
+        document.getElementById('resPrincipal').textContent = formatMoney(actualPrincipal);
+        document.getElementById('resNetProfit').textContent = formatMoney(totalNetProfit);
+        document.getElementById('resDuration').textContent = weightedDuration.toFixed(2);
+        
+        if (totalReturnAmt > 0) {
+            document.getElementById('rebateRow').style.display = 'flex';
+            document.getElementById('resRebateAmt').textContent = formatMoney(totalReturnAmt);
+        } else {
+            document.getElementById('rebateRow').style.display = 'none';
+        }
+
+        document.getElementById('resIrr').textContent = irr ? (irr * 100).toFixed(2) + "%" : "Err";
+        document.getElementById('resSimple').textContent = (simpleInterest * 100).toFixed(2) + "%";
+        
+        document.getElementById('resultCard').style.display = 'block';
+    }
+</script>
+
+</body>
+</html>

@@ -1,0 +1,302 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>储蓄保险计划书生成器 - 选择产品</title>
+    <link rel="stylesheet" href="css/common.css">
+    <script src="js/product_name_mapping.js"></script>
+    <style>
+        .product-card {
+            background: white;
+            border-radius: 12px;
+            padding: 30px;
+            margin-bottom: 20px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+            border: 2px solid #e8e8e8;
+            transition: all 0.3s;
+            cursor: pointer;
+        }
+
+        .product-card:hover {
+            border-color: #0056b3;
+            box-shadow: 0 8px 25px rgba(0, 86, 179, 0.15);
+            transform: translateY(-5px);
+        }
+
+        .product-logo {
+            font-size: 32px;
+            margin-bottom: 15px;
+        }
+
+        .product-name {
+            font-size: 24px;
+            font-weight: 700;
+            color: #1a1a1a;
+            margin-bottom: 10px;
+        }
+
+        .product-desc {
+            font-size: 14px;
+            color: #666;
+            line-height: 1.6;
+            margin-bottom: 15px;
+        }
+
+        .product-features {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-top: 15px;
+        }
+
+        .feature-tag {
+            background: #e8f4fd;
+            color: #0056b3;
+            padding: 5px 12px;
+            border-radius: 15px;
+            font-size: 12px;
+            font-weight: 600;
+        }
+
+        .info-box {
+            background: #fff3cd;
+            border-left: 4px solid #ffc107;
+            padding: 15px 20px;
+            border-radius: 6px;
+            margin: 20px 0;
+        }
+
+        .info-box-title {
+            font-weight: 700;
+            color: #856404;
+            margin-bottom: 8px;
+            font-size: 14px;
+        }
+
+        .info-box-content {
+            font-size: 13px;
+            color: #856404;
+            line-height: 1.6;
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <img src="logo_new.png" alt="HK&SG Tools" class="logo">
+        <div class="header-title">储蓄保险计划书生成器</div>
+    </header>
+
+    <div class="container">
+        <a href="index.html" class="back-btn">&larr; 返回主页</a>
+
+        <div class="card">
+            <div class="welcome-text">
+                <h1>选择产品</h1>
+                <p>选择您需要生成计划书的保险产品</p>
+            </div>
+
+            <!-- 安盛盛利 -->
+            <div class="product-card" onclick="goToProduct('axa_proposal.html')">
+                <div class="product-logo">🏛️</div>
+                <div class="product-name">安盛 - 盛利2储蓄保险计划</div>
+                <div class="product-desc">
+                    长期储蓄保险计划，提供灵活的保费缴纳期和多种提取方案选择，适合追求长期财富增值的客户。
+                    基于官方PDF数据，支持自定义提取方案。
+                </div>
+                <div class="product-features">
+                    <span class="feature-tag">灵活缴费期</span>
+                    <span class="feature-tag">多种提取方案</span>
+                    <span class="feature-tag">优惠支持</span>
+                    <span class="feature-tag">官方数据</span>
+                </div>
+            </div>
+
+            <!-- 周大福匠心2 -->
+            <div class="product-card" onclick="goToProduct('chowtaifook_proposal.html')">
+                <div class="product-logo">⚜️</div>
+                <div class="product-name">周大福 - 匠心2储蓄保险计划</div>
+                <div class="product-desc">
+                    长期储蓄保险计划，提供稳定的现金价值增长和灵活的提取选项，适合注重长期规划的客户。
+                    支持预设提取方案和自定义提取，数据基于官方PDF。
+                </div>
+                <div class="product-features">
+                    <span class="feature-tag">稳定增长</span>
+                    <span class="feature-tag">灵活提取</span>
+                    <span class="feature-tag">优惠支持</span>
+                    <span class="feature-tag">官方数据</span>
+                </div>
+            </div>
+
+            <!-- 宏利宏挚家传承 -->
+            <div class="product-card" onclick="goToProduct('manlife_proposal.html')">
+                <div class="product-logo">🏦</div>
+                <div class="product-name">宏利 - 宏挚家传承保险计划</div>
+                <div class="product-desc">
+                    传承储蓄保险计划，专注于长期财富积累和家族传承，提供高额保障和稳定的现金价值增长。
+                    支持不提取和提取两种方案，提取方案支持上传官方PDF。
+                </div>
+                <div class="product-features">
+                    <span class="feature-tag">传承保障</span>
+                    <span class="feature-tag">高额保单</span>
+                    <span class="feature-tag">提取方案</span>
+                    <span class="feature-tag">官方数据</span>
+                </div>
+            </div>
+
+
+            <!-- 友邦寰宇盈活 -->
+            <div class="product-card" onclick="goToProduct('aia_proposal.html')">
+                <div class="product-logo">🔶</div>
+                <div class="product-name">友邦 - 寰宇盈活储蓄保险计划</div>
+                <div class="product-desc">
+                    长期储蓄保险计划，第7年快速回本，100年超长保障期，适合注重快速回本和长期保障的客户。
+                    基于官方PDF数据提取，支持按比例缩放保额。
+                </div>
+                <div class="product-features">
+                    <span class="feature-tag">快速回本</span>
+                    <span class="feature-tag">100年保障</span>
+                    <span class="feature-tag">官方数据</span>
+                    <span class="feature-tag">按比例缩放</span>
+                </div>
+            </div>
+
+            <!-- 富卫盈聚天下II -->
+            <div class="product-card" onclick="goToProduct('fwd_proposal.html')">
+                <div class="product-logo">🌟</div>
+                <div class="product-name">富卫 - 盈聚天下II保险计划</div>
+                <div class="product-desc">
+                    长期储蓄保险计划，137年超长保障期，灵活的提取选择，适合追求长期财富积累和家族传承的客户。
+                    支持不提取和提取两种方案，基于官方PDF数据，提供完整的计划书生成。
+                </div>
+                <div class="product-features">
+                    <span class="feature-tag">137年保障</span>
+                    <span class="feature-tag">灵活提取</span>
+                    <span class="feature-tag">官方数据</span>
+                    <span class="feature-tag">家族传承</span>
+                </div>
+            </div>
+
+            <!-- 保诚信守明天 -->
+            <div class="product-card" onclick="goToProduct('products/pru/pru_proposal.html')">
+                <div class="product-logo">🔵</div>
+                <div class="product-name">保诚 - 信守明天多元货币计划</div>
+                <div class="product-desc">
+                    多元货币储蓄保险计划，100年保障期，支持多种货币选择，适合追求货币多元化和长期财富规划的客户。
+                    支持不提取和提取两种方案，基于官方PDF数据，提供完整的计划书生成。
+                </div>
+                <div class="product-features">
+                    <span class="feature-tag">多元货币</span>
+                    <span class="feature-tag">100年保障</span>
+                    <span class="feature-tag">官方数据</span>
+                    <span class="feature-tag">财富规划</span>
+                </div>
+            </div>
+
+            <!-- 太平洋世代悦享 -->
+            <div class="product-card" onclick="goToProduct('products/yflife/yflife_proposal.html')">
+                <div class="product-logo">💜</div>
+                <div class="product-name">太平洋保险 - 世代悦享2储蓄产品</div>
+                <div class="product-desc">
+                    长期储蓄保险计划，130岁超长保障期，灵活的提取选择，适合追求长期财富积累的客户。
+                    支持不提取和提取两种方案，提取比例自动计算，基于官方PDF数据，提供完整的计划书生成。
+                </div>
+                <div class="product-features">
+                    <span class="feature-tag">130岁保障</span>
+                    <span class="feature-tag">灵活提取</span>
+                    <span class="feature-tag">官方数据</span>
+                    <span class="feature-tag">自动计算</span>
+                </div>
+            </div>
+
+            <!-- 中国人寿智裕世代 -->
+            <div class="product-card" onclick="goToProduct('products/chinalife/chinalife_proposal.html')">
+                <div class="product-logo">❤️</div>
+                <div class="product-name">中国人寿 - 智裕世代多元货币储蓄计划</div>
+                <div class="product-desc">
+                    多元货币储蓄保险计划，138岁超长保障期（最高），支持灵活提取和财富传承，适合追求长期保障的客户。
+                    支持不提取和提取两种方案，年份年龄自动分离，提取比例自动计算，基于官方PDF数据。
+                </div>
+                <div class="product-features">
+                    <span class="feature-tag">138岁保障</span>
+                    <span class="feature-tag">最高年龄</span>
+                    <span class="feature-tag">官方数据</span>
+                    <span class="feature-tag">财富传承</span>
+                </div>
+            </div>
+            <div class="info-box">
+                <div class="info-box-title">💡 使用提示</div>
+                <div class="info-box-content">
+                    所有产品均基于官方PDF数据生成，确保数据准确性。支持按比例缩放保额、预缴利息计算、
+                    折扣回赠配置、多种提取方案，以及图片/Excel/PDF三种导出格式。
+                </div>
+            </div>
+
+            <div style="margin-top: 40px; padding-top: 30px; border-top: 1px solid #eee;">
+                <h3 style="font-size: 16px; margin-bottom: 15px; color: #1a1a1a;">✨ 功能特点</h3>
+                <div class="grid">
+                    <div class="card-simple">
+                        <div class="card-icon">📊</div>
+                        <div class="card-title">数据准确</div>
+                        <div class="card-desc">基于官方PDF数据，确保准确性</div>
+                    </div>
+                    <div class="card-simple">
+                        <div class="card-icon">⚡</div>
+                        <div class="card-title">快速生成</div>
+                        <div class="card-desc">即时生成完整计划书，无需等待</div>
+                    </div>
+                    <div class="card-simple">
+                        <div class="card-icon">🎨</div>
+                        <div class="card-title">专业美观</div>
+                        <div class="card-desc">统一设计风格，专业展示效果</div>
+                    </div>
+                    <div class="card-simple">
+                        <div class="card-icon">📤</div>
+                        <div class="card-title">多种导出</div>
+                        <div class="card-desc">支持图片、Excel、PDF多种格式</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <footer>
+        <div class="disclaimer">
+            免责声明：本工具生成之计划书仅供参考，具体保单条款及利益请以保险公司官方文件为准。
+        </div>
+        <div style="margin-top: 10px; color: #aaa;">
+            © 2026 HK&SG Tools | 储蓄保险计划书生成器
+        </div>
+    </footer>
+
+    <script>
+        function goToProduct(url) {
+            window.location.href = url;
+        }
+
+        // ⭐ 产品名称脱敏处理
+        document.addEventListener('DOMContentLoaded', function() {
+            // 替换所有产品名称
+            const productNameElements = document.querySelectorAll('.product-name');
+
+            productNameElements.forEach(function(element) {
+                const originalName = element.textContent;
+                const maskedName = maskProductName(originalName);
+                element.textContent = maskedName;
+            });
+
+            // 替换产品描述中的公司名称
+            const productDescElements = document.querySelectorAll('.product-desc');
+
+            productDescElements.forEach(function(element) {
+                const originalDesc = element.textContent;
+                const maskedDesc = maskProductName(originalDesc);
+                element.textContent = maskedDesc;
+            });
+
+            console.log('✅ 产品名称脱敏已应用');
+        });
+    </script>
+</body>
+</html>

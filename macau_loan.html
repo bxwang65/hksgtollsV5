@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GLL 澳门融资保单测算 (9年期)</title>
+    <style>
+        /* GLL 标准深色风格 */
+        body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; background-color: #f0f2f5; margin: 0; color: #333; display: flex; flex-direction: column; min-height: 100vh; }
+        header { background-color: #1a1a1a; padding: 20px 0; text-align: center; box-shadow: 0 4px 12px rgba(0,0,0,0.1); }
+        .logo { height: 55px; width: auto; filter: invert(1); display: block; margin: 0 auto; }
+        .container { padding: 20px; max-width: 600px; margin: 20px auto; width: 100%; box-sizing: border-box; flex: 1; }
+        .card { background-color: white; padding: 25px; border-radius: 12px; box-shadow: 0 4px 20px rgba(0,0,0,0.06); margin-bottom: 20px; }
+        h2 { margin-top: 0; font-size: 18px; border-bottom: 2px solid #f0f2f5; padding-bottom: 12px; margin-bottom: 20px; font-weight: 700; color: #1a1a1a; }
+        
+        .section-title { font-size: 14px; font-weight: 700; color: #b78a2e; margin-bottom: 12px; display: flex; align-items: center; text-transform: uppercase; letter-spacing: 0.5px; }
+        .section-title::before { content: ''; display: inline-block; width: 4px; height: 14px; background-color: #b78a2e; margin-right: 8px; border-radius: 2px; }
+        
+        .input-group { margin-bottom: 15px; }
+        .input-row { display: flex; gap: 15px; }
+        .input-half { flex: 1; }
+        label { display: block; margin-bottom: 6px; font-weight: 600; font-size: 13px; color: #555; }
+        input[type="number"] { width: 100%; padding: 12px; border: 1px solid #e1e4e8; border-radius: 8px; font-size: 15px; background-color: #fcfcfc; transition: all 0.2s; box-sizing: border-box; }
+        input[type="number"]:focus { border-color: #333; background-color: #fff; outline: none; }
+        
+        .btn { background-color: #1a1a1a; color: white; border: none; padding: 16px; width: 100%; border-radius: 8px; font-size: 16px; font-weight: bold; cursor: pointer; transition: background 0.3s; margin-top: 10px; }
+        .btn:hover { background-color: #333; transform: translateY(-1px); }
+        
+        /* 结果区 */
+        .result-box { background-color: #fcfcfc; border: 1px solid #eee; border-radius: 10px; padding: 15px; margin-bottom: 15px; }
+        .result-row { display: flex; justify-content: space-between; margin-bottom: 8px; font-size: 14px; color: #555; }
+        .result-row.main { font-weight: bold; color: #333; font-size: 15px; border-top: 1px dashed #ddd; padding-top: 8px; margin-top: 8px; }
+        
+        .highlight-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 15px; }
+        .highlight-item { background: #fff; border: 1px solid #e0e0e0; border-radius: 8px; padding: 15px; text-align: center; box-shadow: 0 2px 8px rgba(0,0,0,0.03); }
+        .highlight-label { font-size: 12px; color: #888; margin-bottom: 5px; }
+        .highlight-value { font-size: 26px; font-weight: 800; color: #b78a2e; } /* 金色系 */
+        
+        .note { font-size: 11px; color: #999; text-align: center; margin-top: 10px; line-height: 1.5; }
+        
+        footer { text-align: center; padding: 30px 20px; font-size: 12px; color: #aaa; }
+    </style>
+</head>
+<body>
+
+<header>
+    <img src="logo.png" alt="GLL Logo" class="logo">
+</header>
+
+<div class="container">
+    <div class="card">
+        <h2>澳门融资方案参数 (Macau Financing)</h2>
+        
+        <!-- 1. 保单数据 -->
+        <div class="section-title">保单数据 (Policy Data)</div>
+        <div class="input-group">
+            <label>优惠后总保费 (HKD)</label>
+            <input type="number" id="discountedPrem" value="8657653">
+        </div>
+        <div class="input-row">
+            <div class="input-half">
+                <div class="input-group">
+                    <label>首日退保价值 (HKD)</label>
+                    <input type="number" id="day1Value" value="7371500">
+                </div>
+            </div>
+            <div class="input-half">
+                <div class="input-group">
+                    <label>第9年预期退保 (HKD)</label>
+                    <input type="number" id="year9Value" value="13077700">
+                </div>
+            </div>
+        </div>
+
+        <!-- 2. 融资设定 -->
+        <div class="section-title">融资设定 (Bank Loan)</div>
+        <div class="input-row">
+            <div class="input-half">
+                <div class="input-group">
+                    <label>贷款比例 LTV (%)</label>
+                    <input type="number" id="ltv" value="89.5" step="0.1">
+                </div>
+            </div>
+            <div class="input-half">
+                <div class="input-group">
+                    <label>贷款年利率 (%)</label>
+                    <input type="number" id="loanRate" value="4.15" step="0.01">
+                </div>
+            </div>
+        </div>
+        
+        <div class="input-row">
+            <div class="input-half">
+                <div class="input-group">
+                    <label>银行手续费 (%)</label>
+                    <input type="number" id="feeRate" value="2.0" step="0.1">
+                </div>
+            </div>
+            <div class="input-half">
+                <div class="input-group">
+                    <label>9年定寿总保费 (HKD)</label>
+                    <input type="number" id="termLifeCost" value="22883.76">
+                </div>
+            </div>
+        </div>
+
+        <button class="btn" onclick="calculate()">开始测算 (Calculate)</button>
+    </div>
+
+    <!-- 结果卡片 -->
+    <div class="card" id="resultCard" style="display:none;">
+        <h2>测算结果 (Results)</h2>
+        
+        <!-- 成本分析 -->
+        <div class="result-box">
+            <div class="result-row">
+                <span>银行贷款金额 (Loan Amount):</span>
+                <span id="resLoanAmt">--</span>
+            </div>
+            <div class="result-row">
+                <span>银行手续费 (Handling Fee):</span>
+                <span id="resFee">--</span>
+            </div>
+            <div class="result-row">
+                <span>定寿成本 (Term Life):</span>
+                <span id="resTermLife">--</span>
+            </div>
+            <div class="result-row main">
+                <span>Day 1 客户实付 (Self Pay):</span>
+                <span id="resSelfPay">--</span>
+            </div>
+        </div>
+
+        <!-- 收益分析 -->
+        <div class="result-box">
+            <div class="result-row">
+                <span>9年总利息 (Total Interest):</span>
+                <span id="resTotalInterest">--</span>
+            </div>
+            <div class="result-row">
+                <span>期满应还总额 (Repayment):</span>
+                <span id="resRepayment">--</span>
+            </div>
+            <div class="result-row main">
+                <span>第9年净现金 (Net Cash):</span>
+                <span id="resNetCash">--</span>
+            </div>
+            <div class="result-row" style="color:#28a745; font-weight:bold; margin-top:5px;">
+                <span>预期净收益 (Net Profit):</span>
+                <span id="resProfit">--</span>
+            </div>
+        </div>
+
+        <!-- 回报率 -->
+        <div class="highlight-grid">
+            <div class="highlight-item">
+                <div class="highlight-label">IRR 内部回报率</div>
+                <div class="highlight-value" id="resIrr">--%</div>
+            </div>
+            <div class="highlight-item">
+                <div class="highlight-label">年化单利 (PPT口径)</div>
+                <div class="highlight-value" id="resSimplePPT">--%</div>
+            </div>
+        </div>
+        
+        <div class="note">
+            *单利(PPT口径) 分母为：保费 - 贷款 (不含手续费及定寿)<br>
+            若按实际总支出计算，单利为 <span id="resSimpleReal">--%</span>
+        </div>
+    </div>
+</div>
+
+<footer>
+    &copy; GLL Macau Financing Tool. Internal Use Only.
+</footer>
+
+<script>
+    function formatMoney(num) {
+        return "HKD " + Math.round(num).toLocaleString('en-US');
+    }
+
+    function calculate() {
+        // 1. 获取输入
+        let prem = parseFloat(document.getElementById('discountedPrem').value);
+        let day1Val = parseFloat(document.getElementById('day1Value').value);
+        let year9Val = parseFloat(document.getElementById('year9Value').value);
+        
+        let ltv = parseFloat(document.getElementById('ltv').value) / 100;
+        let rate = parseFloat(document.getElementById('loanRate').value) / 100;
+        let feeRate = parseFloat(document.getElementById('feeRate').value) / 100;
+        let termLife = parseFloat(document.getElementById('termLifeCost').value);
+
+        // 2. 核心计算
+        // 贷款额 = 首日现价 * LTV
+        let loanAmt = day1Val * ltv; // 7,371,500 * 0.895 = 6,597,492.5
+        
+        // 手续费 = 贷款额 * 2%
+        let fee = loanAmt * feeRate;
+        
+        // 9年总利息 (单利) = 贷款额 * 利率 * 9
+        let totalInterest = loanAmt * rate * 9;
+
+        // --- Day 1 流出 ---
+        // 纯保费差额 (用于PPT单利分母) = 优惠保费 - 贷款额
+        let netPremDiff = prem - loanAmt;
+        
+        // 客户实付 (Total Self Pay) = 差额 + 手续费 + 定寿
+        let selfPayTotal = netPremDiff + fee + termLife;
+
+        // --- Year 9 流入 ---
+        // 应还银行总额 = 本金 + 9年挂账利息
+        let repayment = loanAmt + totalInterest;
+        
+        // 净现金到手
+        let netCashYear9 = year9Val - repayment;
+
+        // --- 利润与回报 ---
+        let profit = netCashYear9 - selfPayTotal;
+
+        // A. IRR 计算
+        // Cashflow: [-SelfPay, 0, 0, ..., 0, +NetCash] (第9年)
+        // 使用公式: (End / Start)^(1/9) - 1
+        let irr = Math.pow(netCashYear9 / selfPayTotal, 1/9) - 1;
+
+        // B. 单利 (PPT Marketing Logic)
+        // PPT 逻辑：利润 / (保费 - 贷款) / 9
+        // 注意：分母不包含手续费和定寿
+        let simplePPT = (profit / netPremDiff) / 9;
+
+        // C. 单利 (Real Logic)
+        // 真实逻辑：利润 / 实际总掏的钱 / 9
+        let simpleReal = (profit / selfPayTotal) / 9;
+
+
+        // 3. 渲染结果
+        document.getElementById('resLoanAmt').textContent = formatMoney(loanAmt);
+        document.getElementById('resFee').textContent = formatMoney(fee);
+        document.getElementById('resTermLife').textContent = formatMoney(termLife);
+        document.getElementById('resSelfPay').textContent = formatMoney(selfPayTotal);
+
+        document.getElementById('resTotalInterest').textContent = formatMoney(totalInterest);
+        document.getElementById('resRepayment').textContent = formatMoney(repayment);
+        document.getElementById('resNetCash').textContent = formatMoney(netCashYear9);
+        document.getElementById('resProfit').textContent = formatMoney(profit);
+
+        document.getElementById('resIrr').textContent = (irr * 100).toFixed(2) + "%";
+        document.getElementById('resSimplePPT').textContent = (simplePPT * 100).toFixed(2) + "%";
+        document.getElementById('resSimpleReal').textContent = (simpleReal * 100).toFixed(2) + "%";
+
+        document.getElementById('resultCard').style.display = 'block';
+    }
+</script>
+
+</body>
+</html>

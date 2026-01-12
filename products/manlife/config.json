@@ -1,0 +1,224 @@
+{
+  "product": {
+    "name": "宏挚家传承保险计划",
+    "company": "宏利",
+    "code": "MANLIFE",
+    "version": "1.1",
+    "status": "production",
+    "lastUpdated": "2026-01-06"
+  },
+  "parameters": {
+    "maxAge": 120,
+    "paymentYears": 5,
+    "minPremium": 10000,
+    "defaultPremium": 100000,
+    "currency": "USD",
+    "maxPolicyYear": 120,
+    "basePremium": 500000,
+    "baseAge": 0,
+    "baseGender": "M"
+  },
+  "pdf": {
+    "dataExtraction": {
+      "none": {
+        "pages": [4, 5, 6, 7, 8],
+        "pageIndex": [3, 4, 5, 6, 7],
+        "description": "不提取方案"
+      },
+      "withdrawal": {
+        "pages": [10, 11, 12, 13, 14, 15],
+        "pageIndex": [9, 10, 11, 12, 13, 14],
+        "description": "提取方案",
+        "note": "第10页前25年 + 第11-15页完整数据"
+      }
+    },
+    "columnMapping": {
+      "none": {
+        "totalColumns": 8,
+        "1": "保单年度",
+        "2": "缴付保费总额",
+        "3": "保证现金价值(A)",
+        "4": "终期红利(B)",
+        "5": "退保价值总额(A)+(B)",
+        "6": "保证身故赔偿(C)",
+        "7": "终期红利(D)",
+        "8": "身故赔偿总额(C)+(D)"
+      },
+      "withdrawal": {
+        "totalColumns": 9,
+        "1": "保单年度",
+        "2": "缴付保费总额",
+        "3": "该年提取款项-保证现金价值(A)",
+        "4": "该年提取款项-终期红利(B)",
+        "5": "该年提取款项总额(A)+(B)",
+        "6": "款项提取后名义金额",
+        "7": "款项提取后退保价值-保证现金价值(C)",
+        "8": "款项提取后退保价值-终期红利(D)",
+        "9": "款项提取后退保价值总额(C)+(D)"
+      }
+    },
+    "cvFields": {
+      "none": {
+        "cv": 5,
+        "total_premium": 2
+      },
+      "withdrawal": {
+        "cv": 9,
+        "withdrawal": 5,
+        "total_premium": 2
+      }
+    },
+    "baseData": {
+      "sumAssured": 500000,
+      "annualPremium": 100000,
+      "paymentYears": 5,
+      "age": 0,
+      "gender": "M",
+      "withdrawalAmount": 35000,
+      "withdrawalStart": 6
+    }
+  },
+  "schemes": {
+    "supported": ["none", "withdrawal"],
+    "none": {
+      "name": "不提取（官方数据）",
+      "description": "基于官方PDF数据，不进行任何提取，支持按比例缩放",
+      "dataSource": "official",
+      "useField": "cv",
+      "scaling": {
+        "enabled": true,
+        "description": "支持按比例缩放生成不同保额的计划书",
+        "baseSumAssured": 500000,
+        "method": "proportional"
+      }
+    },
+    "withdrawal": {
+      "name": "提取（仅支持上传官方计划书）",
+      "description": "上传官方PDF提取方案计划书，自动识别提取金额和退保价值",
+      "dataSource": "upload",
+      "useField": "cv",
+      "pdfUpload": {
+        "enabled": true,
+        "supportedPages": [10, 11, 12, 13, 14, 15],
+        "autoMerge": true,
+        "mergeStrategy": "page10_first25_plus_rest",
+        "description": "自动合并第10页前25年 + 第11-15页完整数据"
+      },
+      "extraction": {
+        "annualWithdrawal": 35000,
+        "withdrawalStartYear": 6,
+        "fields": {
+          "withdrawalAmount": 5,
+          "cashValue": 9
+        }
+      }
+    }
+  },
+  "calculations": {
+    "irr": {
+      "method": "XIRR",
+      "algorithm": "Newton-Raphson",
+      "description": "扩展内部收益率，使用牛顿迭代法"
+    },
+    "si": {
+      "method": "Simple Interest",
+      "avgInvestmentYears": 3,
+      "description": "单利，使用3年平均投入年限"
+    },
+    "scaling": {
+      "method": "proportional",
+      "description": "按比例缩放：所有金额按比例调整，年度和年龄保持不变",
+      "formula": "scaled_value = base_value * (user_sum_assured / base_sum_assured)",
+      "preserveFields": ["year", "age"]
+    }
+  },
+  "performance": {
+    "breakEvenYear": {
+      "none": 5,
+      "withdrawal": null
+    },
+    "irr": {
+      "none": {
+        "year10": null,
+        "year20": null,
+        "year30": null
+      },
+      "withdrawal": {
+        "year10": null,
+        "year20": null,
+        "year30": null
+      }
+    },
+    "si": {
+      "none": {
+        "year10": null,
+        "year20": null,
+        "year30": null
+      },
+      "withdrawal": {
+        "year10": null,
+        "year20": null,
+        "year30": null
+      }
+    },
+    "validation": {
+      "none": {
+        "year10": {
+          "total_premium": 500000,
+          "cash_value": 664349,
+          "death_benefit": 843404
+        }
+      },
+      "withdrawal": {
+        "year10": {
+          "total_premium": 500000,
+          "withdrawal_amount": 35000,
+          "cash_value": 462721
+        }
+      }
+    }
+  },
+  "officialData": {
+    "none": {
+      "basePremium": 100000,
+      "totalPremium": 500000,
+      "sumAssured": 500000,
+      "file": "js/manlife_official_data.js",
+      "variable": "manlifeOfficialData"
+    },
+    "withdrawal": {
+      "basePremium": 100000,
+      "totalPremium": 500000,
+      "sumAssured": 500000,
+      "annualWithdrawal": 35000,
+      "withdrawalStart": 6,
+      "file": "js/manlife_withdrawal_data.js",
+      "variable": "manlifeWithdrawalData",
+      "dataPath": "withdrawal/withdrawal_complete_data.json"
+    }
+  },
+  "features": {
+    "officialData": true,
+    "scaling": true,
+    "pdfUpload": true,
+    "withdrawalUpload": true,
+    "exportImage": true,
+    "exportExcel": true,
+    "prepayInterest": false,
+    "discount": false,
+    "rebate": false
+  },
+  "ui": {
+    "theme": "manlife",
+    "colors": {
+      "primary": "#0066CC",
+      "secondary": "#004C99",
+      "accent": "#FF6B00"
+    },
+    "withdrawal": {
+      "highlight": "#FF6B00",
+      "withdrawalColumn": 5,
+      "cvColumn": 9
+    }
+  }
+}

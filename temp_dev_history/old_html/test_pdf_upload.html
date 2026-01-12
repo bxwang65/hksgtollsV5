@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>PDF Upload Test</title>
+</head>
+<body>
+    <h1>PDF Upload Test</h1>
+    <input type="file" id="pdfFile" accept=".pdf">
+    <button onclick="uploadPDF()">Upload</button>
+    <div id="result"></div>
+
+    <script>
+        async function uploadPDF() {
+            const file = document.getElementById('pdfFile').files[0];
+            if (!file) {
+                alert('Please select a PDF file');
+                return;
+            }
+
+            const formData = new FormData();
+            formData.append('file', file);
+
+            try {
+                const response = await fetch('http://localhost:5001/api/parse-pdf', {
+                    method: 'POST',
+                    body: formData
+                });
+
+                const result = await response.json();
+
+                console.log('Server response:', result);
+
+                if (result.success) {
+                    let html = '<h2>Success!</h2>';
+                    html += `<p>被保险人年龄: ${result.insuredAge}</p>`;
+                    html += `<p>年缴保费: $${result.annualPremium?.toLocaleString() || 'N/A'}</p>`;
+                    html += `<p>总保费: $${result.totalPremium?.toLocaleString() || 'N/A'}</p>`;
+                    html += `<p>提取开始年份: 第${result.withdrawalStartYear}年</p>`;
+                    html += `<p>年提取金额: $${result.withdrawalAmount?.toLocaleString() || 'N/A'}</p>`;
+                    html += `<p>方案描述: ${result.schemeDescription}</p>`;
+                    html += `<p>数据长度: ${result.data?.length || 0}年</p>`;
+
+                    document.getElementById('result').innerHTML = html;
+                } else {
+                    document.getElementById('result').innerHTML = `<p style="color: red;">Error: ${result.error}</p>`;
+                }
+            } catch (error) {
+                console.error('Error:', error);
+                document.getElementById('result').innerHTML = `<p style="color: red;">Error: ${error.message}</p>`;
+            }
+        }
+    </script>
+</body>
+</html>

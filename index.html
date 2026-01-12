@@ -1,0 +1,317 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HK&SG Tools | Professional Suite</title>
+    <!-- 引入通用样式表 -->
+    <link rel="stylesheet" href="css/common.css">
+    <script src="js/product_name_mapping.js"></script>
+    <style>
+        /* 页面特定样式 */
+        .welcome-text {
+            text-align: center;
+            margin-bottom: 40px;
+        }
+
+        .welcome-text h1 {
+            font-size: 24px;
+            font-weight: 700;
+            color: #1a1a1a;
+            margin: 0 0 8px 0;
+        }
+
+        .welcome-text p {
+            color: #666;
+            font-size: 14px;
+            margin: 0;
+        }
+
+        /* 支付弹窗特定样式 */
+        .price-section {
+            padding: 20px;
+            background: #fff8e1;
+            border-bottom: 1px dashed #e0c090;
+        }
+
+        .original-price {
+            color: #999;
+            text-decoration: line-through;
+            font-size: 14px;
+        }
+
+        .current-price {
+            font-size: 36px;
+            font-weight: 900;
+            color: #d9534f;
+            line-height: 1;
+            margin: 5px 0;
+        }
+
+        .badge {
+            display: inline-block;
+            background: #d9534f;
+            color: white;
+            font-size: 10px;
+            padding: 2px 6px;
+            border-radius: 4px;
+            vertical-align: middle;
+            margin-left: 5px;
+        }
+
+        .lifetime-tag {
+            font-size: 13px;
+            font-weight: bold;
+            color: #856404;
+            margin-top: 5px;
+        }
+
+        .wechat-img {
+            width: 150px;
+            height: 150px;
+            border-radius: 8px;
+            border: 2px solid #eee;
+            padding: 5px;
+        }
+
+        .step-list {
+            text-align: left;
+            font-size: 13px;
+            color: #555;
+            margin: 15px 0;
+            padding: 0 10px;
+        }
+
+        .device-code {
+            background: #e3f2fd;
+            color: #0d47a1;
+            font-weight: bold;
+            padding: 2px 5px;
+            border-radius: 4px;
+            font-family: monospace;
+            font-size: 14px;
+        }
+
+        .input-group-modal {
+            display: flex;
+            gap: 5px;
+            margin-top: 15px;
+        }
+
+        .input-code {
+            flex: 1;
+            padding: 12px;
+            border: 1px solid #ccc;
+            border-radius: 6px;
+            text-align: center;
+            font-size: 14px;
+        }
+
+        .verify-btn {
+            background: #1a1a1a;
+            color: #ffd700;
+            border: none;
+            padding: 0 20px;
+            border-radius: 6px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        .browser-tip {
+            background: #f8f9fa;
+            padding: 10px;
+            font-size: 11px;
+            color: #888;
+            border-top: 1px solid #eee;
+        }
+
+        .browser-tip span {
+            color: #007bff;
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- 微信浏览器提示遮罩 -->
+    <div id="wx-mask">
+        <div style="position: absolute; top: 15px; right: 25px; font-size: 40px;">↗</div>
+        <div style="margin-top: 80px;">
+            <p>为了数据准确性<br>请点击右上角 <strong>[...]</strong></p>
+            <p>选择 <strong>[在浏览器打开]</strong></p>
+        </div>
+    </div>
+
+    <!-- 头部 -->
+    <header>
+        <img src="logo_new.png" alt="HK&SG Tools" class="logo">
+        <div class="beta-tag">BETA 公测版</div>
+        <div class="header-title">Professional Calculation Suite</div>
+        <div class="usage-badge" id="usageDisplay"></div>
+    </header>
+
+    <!-- 主内容区 -->
+    <div class="container">
+        <div class="welcome-text">
+            <h1>业务赋能工具箱</h1>
+            <p>专业 · 精准 · 持续更新</p>
+            <a href="mailto:bxwang65@gmail.com?subject=工具箱反馈&body=您好，我在使用中发现以下问题/建议："
+               class="feedback-link">📩 发现错误 / 功能建议</a>
+        </div>
+
+        <div class="grid">
+            <!-- 工具卡片 1: 保费融资压力测试 -->
+            <div class="card" onclick="openTool('pf_stress.html')">
+                <div class="card-icon icon-blue">📉</div>
+                <div class="card-title">保费融资压力测试</div>
+                <div class="card-desc">USD/CHF 汇率及利率敏感度分析。</div>
+                <span class="launch-btn">启动程序 &rarr;</span>
+            </div>
+
+            <!-- 工具卡片 2: 香港储蓄分红精算器 -->
+            <div class="card" onclick="openTool('savings.html')">
+                <div class="card-icon icon-green">📊</div>
+                <div class="card-title">香港储蓄分红精算器</div>
+                <div class="card-desc">含预缴、折扣回赠计算，精准IRR/单利。</div>
+                <span class="launch-btn">启动程序 &rarr;</span>
+            </div>
+
+            <!-- 工具卡片 3: 澳门融资单 -->
+            <div class="card" onclick="openTool('macau_loan.html')">
+                <div class="card-icon icon-gold">🏛️</div>
+                <div class="card-title">澳门融资单 (9年期)</div>
+                <div class="card-desc">9年一次性还本付息模式及定寿测算。</div>
+                <span class="launch-btn">启动程序 &rarr;</span>
+            </div>
+
+            <!-- 工具卡片 4: 新加坡 IUL 融资 -->
+            <div class="card" onclick="openTool('sg_iul.html')">
+                <div class="card-icon icon-purple">📈</div>
+                <div class="card-title">新加坡 IUL 融资</div>
+                <div class="card-desc">指数型万用寿险杠杆及压力测试。</div>
+                <span class="launch-btn">启动程序 &rarr;</span>
+            </div>
+
+
+            <!-- 工具卡片 5: 储蓄保险计划书生成器 -->
+            <div class="card" onclick="openTool('proposal_selector.html')">
+                <div class="card-icon icon-cyan" style="background:#e8f5e9; color:#1b5e20;">📋</div>
+                <div class="card-title">储蓄保险计划书生成器</div>
+                <div class="card-desc">
+                    安盛、友邦、周大福、宏利、富卫、保诚、太平洋保险、中国人寿。8大保险公司产品，支持官方数据、优惠计算、多种导出。
+                </div>
+                <span class="launch-btn" style="background:#1b5e20;">选择产品 &rarr;</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- 页脚 -->
+    <footer>
+        <div class="disclaimer">
+            免责声明：本程序仅作为海外业务学习交流使用，计算内容仅供参考，不具备任何销售意见。<br>
+            公测期间如遇数据偏差，请以保险公司建议书为准。
+        </div>
+        &copy; 2025 HK&SG Tools Suite.
+    </footer>
+
+    <!-- 支付弹窗 -->
+    <div class="modal-overlay" id="payModal">
+        <div class="modal">
+            <div class="modal-header">
+                <div class="modal-title">UNLOCK PRO VERSION</div>
+                <div class="modal-subtitle">解锁业务赋能工具箱专业版</div>
+            </div>
+
+            <div class="price-section">
+                <div class="original-price">原价 ¥399/年</div>
+                <div class="current-price">¥199 <span class="badge">抢先价</span></div>
+                <div class="lifetime-tag">🏆 终身制授权 · 内容持续更新</div>
+            </div>
+
+            <div class="modal-body">
+                <div style="font-size:12px; color:#555; margin-bottom:10px;">
+                    免费试用已结束 (50次)<br>请添加客服，发送设备ID获取激活码
+                </div>
+
+                <img src="wechat.png" alt="客服微信" class="wechat-img">
+                <div style="font-size:13px; font-weight:bold; margin-top:5px;">客服微信：buladepite25</div>
+
+                <div class="step-list">
+                    <div>1. 您的专属设备ID：<span id="showDeviceId" class="device-code">--</span></div>
+                    <div>2. 转账后将此ID发给客服。</div>
+                    <div>3. 客服核对后将下发专属激活码。</div>
+                </div>
+
+                <div class="input-group-modal">
+                    <input type="number" id="activationCode" class="input-code" placeholder="输入激活码">
+                    <button class="verify-btn" onclick="verifyLicense()">立即解锁</button>
+                </div>
+                <div id="errorMsg" style="color:red; font-size:12px; display:none; margin-top:8px;">❌ 激活码错误</div>
+            </div>
+
+            <div class="browser-tip">
+                💡 推荐使用 <span>夸克浏览器</span> 访问体验最佳
+            </div>
+        </div>
+    </div>
+
+    <!-- 引入通用JavaScript库 -->
+    <script src="js/common.js"></script>
+
+    <!-- 页面特定脚本 -->
+    <script>
+        // 获取设备ID和授权状态
+        const deviceId = getDeviceId();
+        const isPro = isProUser();
+
+        /**
+         * 打开工具页面
+         * @param {string} url - 目标页面URL
+         */
+        function openTool(url) {
+            checkPageAccess(url, function() {
+                // 显示支付弹窗
+                document.getElementById('showDeviceId').textContent = deviceId;
+                document.getElementById('payModal').style.display = 'flex';
+            });
+        }
+
+        /**
+         * 验证激活码
+         */
+        function verifyLicense() {
+            const input = document.getElementById('activationCode').value.trim();
+
+            verifyActivationCode(input, deviceId,
+                function onSuccess() {
+                    // 验证成功
+                    alert('✅ 激活成功！\n您已获得终身使用权限。');
+                    hideModal('payModal');
+                    updateUsageDisplay();
+                },
+                function onError() {
+                    // 验证失败
+                    document.getElementById('errorMsg').style.display = 'block';
+                    document.getElementById('activationCode').style.borderColor = '#dc3545';
+                }
+            );
+        }
+
+        // 页面加载完成后更新使用状态显示
+        document.addEventListener('DOMContentLoaded', function() {
+            updateUsageDisplay();
+
+            // ⭐ 产品名称脱敏处理
+            const productDescElements = document.querySelectorAll('.card-desc');
+
+            productDescElements.forEach(function(element) {
+                const originalDesc = element.textContent;
+                const maskedDesc = maskProductName(originalDesc);
+                element.textContent = maskedDesc;
+            });
+
+            console.log('✅ 产品名称脱敏已应用');
+        });
+    </script>
+</body>
+</html>

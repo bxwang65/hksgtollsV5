@@ -1,0 +1,262 @@
+[
+  {
+    "year": 1,
+    "total_premium": 100000,
+    "guaranteed_cv": 0,
+    "terminal_bonus": 0,
+    "total_cv": 0,
+    "guaranteed_death": 100000,
+    "death_bonus": 0,
+    "total_death": 100000
+  },
+  {
+    "year": 2,
+    "total_premium": 200000,
+    "guaranteed_cv": 0,
+    "terminal_bonus": 40000,
+    "total_cv": 40000,
+    "guaranteed_death": 200000,
+    "death_bonus": 40000,
+    "total_death": 240000
+  },
+  {
+    "year": 3,
+    "total_premium": 300000,
+    "guaranteed_cv": 13250,
+    "terminal_bonus": 83676,
+    "total_cv": 96926,
+    "guaranteed_death": 300000,
+    "death_bonus": 83676,
+    "total_death": 383676
+  },
+  {
+    "year": 4,
+    "total_premium": 400000,
+    "guaranteed_cv": 36350,
+    "terminal_bonus": 131366,
+    "total_cv": 167716,
+    "guaranteed_death": 400000,
+    "death_bonus": 131366,
+    "total_death": 531366
+  },
+  {
+    "year": 5,
+    "total_premium": 500000,
+    "guaranteed_cv": 65650,
+    "terminal_bonus": 183438,
+    "total_cv": 249088,
+    "guaranteed_death": 500000,
+    "death_bonus": 183438,
+    "total_death": 683438
+  },
+  {
+    "year": 6,
+    "total_premium": 500000,
+    "guaranteed_cv": 264710,
+    "terminal_bonus": 235296,
+    "total_cv": 500006,
+    "guaranteed_death": 500000,
+    "death_bonus": 235296,
+    "total_death": 735296
+  },
+  {
+    "year": 7,
+    "total_premium": 500000,
+    "guaranteed_cv": 285255,
+    "terminal_bonus": 258870,
+    "total_cv": 544125,
+    "guaranteed_death": 500000,
+    "death_bonus": 258870,
+    "total_death": 758870
+  },
+  {
+    "year": 8,
+    "total_premium": 500000,
+    "guaranteed_cv": 296955,
+    "terminal_bonus": 284610,
+    "total_cv": 581565,
+    "guaranteed_death": 500000,
+    "death_bonus": 284610,
+    "total_death": 784610
+  },
+  {
+    "year": 9,
+    "total_premium": 500000,
+    "guaranteed_cv": 308865,
+    "terminal_bonus": 312716,
+    "total_cv": 621581,
+    "guaranteed_death": 500000,
+    "death_bonus": 312716,
+    "total_death": 812716
+  },
+  {
+    "year": 10,
+    "total_premium": 500000,
+    "guaranteed_cv": 320945,
+    "terminal_bonus": 343404,
+    "total_cv": 664349,
+    "guaranteed_death": 500000,
+    "death_bonus": 343404,
+    "total_death": 843404
+  },
+  {
+    "year": 11,
+    "total_premium": 500000,
+    "guaranteed_cv": 344970,
+    "terminal_bonus": 376913,
+    "total_cv": 721883,
+    "guaranteed_death": 500000,
+    "death_bonus": 376913,
+    "total_death": 876913
+  },
+  {
+    "year": 12,
+    "total_premium": 500000,
+    "guaranteed_cv": 370900,
+    "terminal_bonus": 413502,
+    "total_cv": 784402,
+    "guaranteed_death": 500000,
+    "death_bonus": 413502,
+    "total_death": 913502
+  },
+  {
+    "year": 13,
+    "total_premium": 500000,
+    "guaranteed_cv": 399050,
+    "terminal_bonus": 453287,
+    "total_cv": 852337,
+    "guaranteed_death": 500000,
+    "death_bonus": 453287,
+    "total_death": 953287
+  },
+  {
+    "year": 14,
+    "total_premium": 500000,
+    "guaranteed_cv": 429800,
+    "terminal_bonus": 496350,
+    "total_cv": 926150,
+    "guaranteed_death": 500000,
+    "death_bonus": 496350,
+    "total_death": 996350
+  },
+  {
+    "year": 15,
+    "total_premium": 500000,
+    "guaranteed_cv": 463340,
+    "terminal_bonus": 543021,
+    "total_cv": 1006361,
+    "guaranteed_death": 500000,
+    "death_bonus": 543021,
+    "total_death": 1043021
+  },
+  {
+    "year": 16,
+    "total_premium": 500000,
+    "guaranteed_cv": 500000,
+    "terminal_bonus": 593518,
+    "total_cv": 1093518,
+    "guaranteed_death": 500000,
+    "death_bonus": 593518,
+    "total_death": 1093518
+  },
+  {
+    "year": 17,
+    "total_premium": 500000,
+    "guaranteed_cv": 512155,
+    "terminal_bonus": 648172,
+    "total_cv": 1160327,
+    "guaranteed_death": 512155,
+    "death_bonus": 648172,
+    "total_death": 1160327
+  },
+  {
+    "year": 18,
+    "total_premium": 500000,
+    "guaranteed_cv": 523870,
+    "terminal_bonus": 707355,
+    "total_cv": 1231225,
+    "guaranteed_death": 523870,
+    "death_bonus": 707355,
+    "total_death": 1231225
+  },
+  {
+    "year": 19,
+    "total_premium": 500000,
+    "guaranteed_cv": 535035,
+    "terminal_bonus": 771411,
+    "total_cv": 1306446,
+    "guaranteed_death": 535035,
+    "death_bonus": 771411,
+    "total_death": 1306446
+  },
+  {
+    "year": 20,
+    "total_premium": 500000,
+    "guaranteed_cv": 540155,
+    "terminal_bonus": 846115,
+    "total_cv": 1386270,
+    "guaranteed_death": 540155,
+    "death_bonus": 846115,
+    "total_death": 1386270
+  },
+  {
+    "year": 21,
+    "total_premium": 500000,
+    "guaranteed_cv": 543840,
+    "terminal_bonus": 933198,
+    "total_cv": 1477038,
+    "guaranteed_death": 543840,
+    "death_bonus": 933198,
+    "total_death": 1477038
+  },
+  {
+    "year": 22,
+    "total_premium": 500000,
+    "guaranteed_cv": 547550,
+    "terminal_bonus": 1063014,
+    "total_cv": 1610564,
+    "guaranteed_death": 547550,
+    "death_bonus": 1063014,
+    "total_death": 1610564
+  },
+  {
+    "year": 23,
+    "total_premium": 500000,
+    "guaranteed_cv": 551285,
+    "terminal_bonus": 1208029,
+    "total_cv": 1759314,
+    "guaranteed_death": 551285,
+    "death_bonus": 1208029,
+    "total_death": 1759314
+  },
+  {
+    "year": 24,
+    "total_premium": 500000,
+    "guaranteed_cv": 555045,
+    "terminal_bonus": 1344893,
+    "total_cv": 1899938,
+    "guaranteed_death": 555045,
+    "death_bonus": 1344893,
+    "total_death": 1899938
+  },
+  {
+    "year": 25,
+    "total_premium": 500000,
+    "guaranteed_cv": 558830,
+    "terminal_bonus": 1493737,
+    "total_cv": 2052567,
+    "guaranteed_death": 558830,
+    "death_bonus": 1493737,
+    "total_death": 2052567
+  },
+  {
+    "year": 30,
+    "total_premium": 500000,
+    "guaranteed_cv": 578165,
+    "terminal_bonus": 2349220,
+    "total_cv": 2927385,
+    "guaranteed_death": 578165,
+    "death_bonus": 2349220,
+    "total_death": 2927385
+  }
+]

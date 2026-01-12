@@ -1,0 +1,346 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>提取功能V2测试 - 官方数据验证</title>
+    <style>
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Arial, sans-serif;
+            padding: 20px;
+            background: #f5f5f5;
+        }
+        .test-section {
+            background: white;
+            padding: 20px;
+            margin: 10px 0;
+            border-radius: 8px;
+            border-left: 4px solid #4caf50;
+        }
+        .test-error {
+            border-left-color: #f44336;
+        }
+        h2 { color: #333; margin-top: 30px; }
+        .success { color: #4caf50; font-weight: bold; }
+        .error { color: #f44336; font-weight: bold; }
+        .warning { color: #ff9800; font-weight: bold; }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 15px 0;
+        }
+        th, td {
+            padding: 10px;
+            text-align: left;
+            border-bottom: 1px solid #ddd;
+        }
+        th {
+            background: #f5f5f5;
+            font-weight: 600;
+        }
+        .pass { background: #d4edda; }
+        .fail { background: #f8d7da; }
+    </style>
+</head>
+<body>
+    <h1>🧪 提取功能V2准确性测试（使用官方数据）</h1>
+
+    <div id="testResults"></div>
+
+    <!-- 引入算法 -->
+    <script src="js/axa_algorithm_with_promotion_v2.js"></script>
+
+    <script>
+        const testResults = [];
+
+        function log(message, type = 'info') {
+            const div = document.createElement('div');
+            div.className = 'test-section';
+            if (type === 'error') div.classList.add('test-error');
+
+            const icon = {
+                'success': '✅',
+                'error': '❌',
+                'warning': '⚠️',
+                'info': 'ℹ️'
+            }[type] || 'ℹ️';
+
+            div.innerHTML = `<span class="${type}">${icon} ${message}</span>`;
+            document.getElementById('testResults').appendChild(div);
+        }
+
+        function assertEquals(actual, expected, tolerance = 0.1, message) {
+            const diff = Math.abs(actual - expected);
+            const pass = diff <= tolerance;
+
+            if (pass) {
+                return { pass: true, actual, expected, diff };
+            } else {
+                return { pass: false, actual, expected, diff };
+            }
+        }
+
+        // 测试不提取方案
+        function testNoWithdrawal() {
+            log('<h2>测试1: 不提取方案</h2>', 'info');
+
+            const plan = new AXASavingsPlanWithPromotionAndWithdrawal({
+                insuredAge: 0,
+                annualPremium: 30000,
+                paymentYears: 5,
+                withdrawalParams: { enable: false }
+            });
+
+            const results = [];
+            const testYears = [10, 20, 30];
+            const expectedValues = {
+                10: 198102,
+                20: 416392,
+                30: 525951
+            };
+
+            let tableHtml = '<table><tr><th>年份</th><th>预期值</th><th>实际值</th><th>误差</th><th>结果</th></tr>';
+
+            for (const year of testYears) {
+                const cv = plan.calculateCashValue(year);
+                const expected = expectedValues[year];
+                const diff = Math.abs(cv - expected);
+                const pass = diff <= 1000; // 允许0.5%误差
+
+                tableHtml += `<tr class="${pass ? 'pass' : 'fail'}">
+                    <td>第${year}年</td>
+                    <td>$${expected.toLocaleString()}</td>
+                    <td>$${cv.toLocaleString()}</td>
+                    <td>$${diff.toLocaleString()}</td>
+                    <td>${pass ? '✅ 通过' : '❌ 失败'}</td>
+                </tr>`;
+
+                results.push({ year, pass, diff });
+            }
+
+            tableHtml += '</table>';
+            log(tableHtml, 'info');
+
+            const allPass = results.every(r => r.pass);
+            if (allPass) {
+                log('不提取方案测试：全部通过！', 'success');
+            } else {
+                log('不提取方案测试：部分失败', 'error');
+            }
+
+            return allPass;
+        }
+
+        // 测试567方案
+        function test567Scheme() {
+            log('<h2>测试2: 567方案（第6年7%）- 使用官方数据</h2>', 'info');
+
+            const plan = new AXASavingsPlanWithPromotionAndWithdrawal({
+                insuredAge: 0,
+                annualPremium: 30000,
+                paymentYears: 5,
+                withdrawalParams: {
+                    enable: true,
+                    schemeType: '567'
+                }
+            });
+
+            const results = [];
+            const testYears = [6, 10, 15, 20, 30];
+            const expectedValues = {
+                6: { cv: 121228, wd: 10500 },
+                10: { cv: 145186, wd: 10500 },
+                15: { cv: 163820, wd: 10500 },
+                20: { cv: 205488, wd: 10500 },
+                30: { cv: 206429, wd: 10500 }
+            };
+
+            let tableHtml = '<table><tr><th>年份</th><th>预期CV</th><th>实际CV</th><th>CV误差</th><th>预期提取</th><th>实际提取</th><th>结果</th></tr>';
+
+            for (const year of testYears) {
+                const cv = plan.calculateCashValue(year);
+                const wd = plan.getWithdrawalAmount(year);
+                const expectedCV = expectedValues[year].cv;
+                const expectedWD = expectedValues[year].wd;
+
+                const cvDiff = Math.abs(cv - expectedCV);
+                const wdDiff = Math.abs(wd - expectedWD);
+                const pass = cvDiff <= 1000 && wdDiff <= 100; // CV允许0.5%误差，提取允许1%误差
+
+                tableHtml += `<tr class="${pass ? 'pass' : 'fail'}">
+                    <td>第${year}年</td>
+                    <td>$${expectedCV.toLocaleString()}</td>
+                    <td>$${cv.toLocaleString()}</td>
+                    <td>$${cvDiff.toLocaleString()}</td>
+                    <td>$${expectedWD.toLocaleString()}</td>
+                    <td>$${wd.toLocaleString()}</td>
+                    <td>${pass ? '✅ 通过' : '❌ 失败'}</td>
+                </tr>`;
+
+                results.push({ year, pass, cvDiff, wdDiff });
+            }
+
+            tableHtml += '</table>';
+            log(tableHtml, 'info');
+
+            const allPass = results.every(r => r.pass);
+            if (allPass) {
+                log('567方案测试：全部通过！', 'success');
+            } else {
+                log('567方案测试：部分失败', 'error');
+            }
+
+            return allPass;
+        }
+
+        // 测试5108方案
+        function test5108Scheme() {
+            log('<h2>测试3: 5108方案（第10年8%）- 使用官方数据</h2>', 'info');
+
+            const plan = new AXASavingsPlanWithPromotionAndWithdrawal({
+                insuredAge: 0,
+                annualPremium: 30000,
+                paymentYears: 5,
+                withdrawalParams: {
+                    enable: true,
+                    schemeType: '5108'
+                }
+            });
+
+            const results = [];
+            const testYears = [10, 15, 20, 25, 30];
+            const expectedValues = {
+                10: { cv: 186102, wd: 12000 },
+                15: { cv: 205236, wd: 12000 },
+                20: { cv: 258055, wd: 12000 },
+                25: { cv: 296207, wd: 12000 },
+                30: { cv: 343916, wd: 12000 }
+            };
+
+            let tableHtml = '<table><tr><th>年份</th><th>预期CV</th><th>实际CV</th><th>CV误差</th><th>预期提取</th><th>实际提取</th><th>结果</th></tr>';
+
+            for (const year of testYears) {
+                const cv = plan.calculateCashValue(year);
+                const wd = plan.getWithdrawalAmount(year);
+                const expectedCV = expectedValues[year].cv;
+                const expectedWD = expectedValues[year].wd;
+
+                const cvDiff = Math.abs(cv - expectedCV);
+                const wdDiff = Math.abs(wd - expectedWD);
+                const pass = cvDiff <= 1000 && wdDiff <= 100;
+
+                tableHtml += `<tr class="${pass ? 'pass' : 'fail'}">
+                    <td>第${year}年</td>
+                    <td>$${expectedCV.toLocaleString()}</td>
+                    <td>$${cv.toLocaleString()}</td>
+                    <td>$${cvDiff.toLocaleString()}</td>
+                    <td>$${expectedWD.toLocaleString()}</td>
+                    <td>$${wd.toLocaleString()}</td>
+                    <td>${pass ? '✅ 通过' : '❌ 失败'}</td>
+                </tr>`;
+
+                results.push({ year, pass, cvDiff, wdDiff });
+            }
+
+            tableHtml += '</table>';
+            log(tableHtml, 'info');
+
+            const allPass = results.every(r => r.pass);
+            if (allPass) {
+                log('5108方案测试：全部通过！', 'success');
+            } else {
+                log('5108方案测试：部分失败', 'error');
+            }
+
+            return allPass;
+        }
+
+        // 测试所有6种预设方案
+        function testAllSchemes() {
+            log('<h2>测试4: 所有6种预设方案快速验证（第20年数据）</h2>', 'info');
+
+            const schemes = ['557', '566', '567', '5108', '51512', '52016'];
+            const expected = {
+                '557': 179116,
+                '566': 244486,
+                '567': 205488,
+                '5108': 258055,
+                '51512': 296650,
+                '52016': 392392
+            };
+
+            let tableHtml = '<table><tr><th>方案</th><th>预期第20年CV</th><th>实际第20年CV</th><th>误差</th><th>误差%</th><th>结果</th></tr>';
+
+            let allPass = true;
+
+            for (const scheme of schemes) {
+                const plan = new AXASavingsPlanWithPromotionAndWithdrawal({
+                    insuredAge: 0,
+                    annualPremium: 30000,
+                    paymentYears: 5,
+                    withdrawalParams: {
+                        enable: true,
+                        schemeType: scheme
+                    }
+                });
+
+                const cv = plan.calculateCashValue(20);
+                const exp = expected[scheme];
+                const diff = Math.abs(cv - exp);
+                const diffPct = (diff / exp * 100).toFixed(2);
+                const pass = diff <= 1000;
+
+                if (!pass) allPass = false;
+
+                tableHtml += `<tr class="${pass ? 'pass' : 'fail'}">
+                    <td>${scheme}</td>
+                    <td>$${exp.toLocaleString()}</td>
+                    <td>$${cv.toLocaleString()}</td>
+                    <td>$${diff.toLocaleString()}</td>
+                    <td>${diffPct}%</td>
+                    <td>${pass ? '✅ 通过' : '❌ 失败'}</td>
+                </tr>`;
+            }
+
+            tableHtml += '</table>';
+            log(tableHtml, 'info');
+
+            if (allPass) {
+                log('所有预设方案测试：全部通过！', 'success');
+            } else {
+                log('所有预设方案测试：部分失败', 'error');
+            }
+
+            return allPass;
+        }
+
+        // 运行所有测试
+        function runAllTests() {
+            log('<h1>开始运行V2测试...</h1>', 'info');
+
+            try {
+                const test1 = testNoWithdrawal();
+                const test2 = test567Scheme();
+                const test3 = test5108Scheme();
+                const test4 = testAllSchemes();
+
+                const allPass = test1 && test2 && test3 && test4;
+
+                if (allPass) {
+                    log('<h2 class="success">✅ 所有测试通过！数据准确性高！</h2>', 'success');
+                    log('<p><strong>V2版本使用官方数据，预设方案准确度接近100%！</strong></p>', 'info');
+                } else {
+                    log('<h2 class="error">❌ 部分测试失败</h2>', 'error');
+                }
+
+            } catch (error) {
+                log(`<h2 class="error">❌ 测试出错: ${error.message}</h2>`, 'error');
+                console.error(error);
+            }
+        }
+
+        // 页面加载后运行测试
+        window.addEventListener('load', runAllTests);
+    </script>
+</body>
+</html>

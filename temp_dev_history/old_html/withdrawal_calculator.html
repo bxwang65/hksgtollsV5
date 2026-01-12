@@ -1,0 +1,684 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>安盛盛利2 - 提取方案计算器</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            padding: 20px;
+            min-height: 100vh;
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+            overflow: hidden;
+        }
+
+        .header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 30px;
+            text-align: center;
+        }
+
+        .header h1 {
+            font-size: 32px;
+            margin-bottom: 10px;
+        }
+
+        .header p {
+            font-size: 16px;
+            opacity: 0.9;
+        }
+
+        .content {
+            display: grid;
+            grid-template-columns: 350px 1fr;
+            gap: 0;
+            min-height: calc(100vh - 200px);
+        }
+
+        .sidebar {
+            background: #f8f9fa;
+            padding: 30px;
+            border-right: 1px solid #dee2e6;
+        }
+
+        .main-content {
+            padding: 30px;
+            background: white;
+        }
+
+        .section-title {
+            font-size: 18px;
+            font-weight: 600;
+            margin-bottom: 20px;
+            color: #495057;
+            display: flex;
+            align-items: center;
+        }
+
+        .section-title::before {
+            content: '';
+            width: 4px;
+            height: 20px;
+            background: #667eea;
+            margin-right: 10px;
+            border-radius: 2px;
+        }
+
+        .preset-buttons {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 10px;
+            margin-bottom: 30px;
+        }
+
+        .preset-btn {
+            padding: 15px;
+            border: 2px solid #dee2e6;
+            background: white;
+            border-radius: 10px;
+            cursor: pointer;
+            transition: all 0.3s;
+            font-size: 14px;
+            font-weight: 500;
+        }
+
+        .preset-btn:hover {
+            border-color: #667eea;
+            background: #f8f9fa;
+        }
+
+        .preset-btn.active {
+            background: #667eea;
+            color: white;
+            border-color: #667eea;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-group label {
+            display: block;
+            font-size: 14px;
+            font-weight: 500;
+            color: #495057;
+            margin-bottom: 8px;
+        }
+
+        .form-group input,
+        .form-group select {
+            width: 100%;
+            padding: 10px 15px;
+            border: 2px solid #dee2e6;
+            border-radius: 8px;
+            font-size: 14px;
+            transition: border-color 0.3s;
+        }
+
+        .form-group input:focus,
+        .form-group select:focus {
+            outline: none;
+            border-color: #667eea;
+        }
+
+        .info-box {
+            background: #e7f3ff;
+            border-left: 4px solid #2196F3;
+            padding: 15px;
+            border-radius: 8px;
+            margin-bottom: 20px;
+            font-size: 13px;
+            color: #1565C0;
+        }
+
+        .warning-box {
+            background: #fff3e0;
+            border-left: 4px solid #FF9800;
+            padding: 15px;
+            border-radius: 8px;
+            margin-bottom: 20px;
+            font-size: 13px;
+            color: #E65100;
+        }
+
+        .data-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 20px;
+            font-size: 13px;
+        }
+
+        .data-table thead {
+            background: #f8f9fa;
+            position: sticky;
+            top: 0;
+        }
+
+        .data-table th {
+            padding: 12px;
+            text-align: right;
+            font-weight: 600;
+            color: #495057;
+            border-bottom: 2px solid #dee2e6;
+        }
+
+        .data-table th:first-child {
+            text-align: left;
+        }
+
+        .data-table td {
+            padding: 12px;
+            text-align: right;
+            border-bottom: 1px solid #dee2e6;
+        }
+
+        .data-table td:first-child {
+            text-align: left;
+            font-weight: 600;
+        }
+
+        .data-table tbody tr:hover {
+            background: #f8f9fa;
+        }
+
+        .badge-official {
+            display: inline-block;
+            padding: 4px 12px;
+            background: #4CAF50;
+            color: white;
+            border-radius: 12px;
+            font-size: 11px;
+            font-weight: 500;
+            margin-left: 8px;
+        }
+
+        .badge-estimate {
+            display: inline-block;
+            padding: 4px 12px;
+            background: #FF9800;
+            color: white;
+            border-radius: 12px;
+            font-size: 11px;
+            font-weight: 500;
+            margin-left: 8px;
+        }
+
+        .summary-cards {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 15px;
+            margin-bottom: 30px;
+        }
+
+        .summary-card {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 20px;
+            border-radius: 12px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+        }
+
+        .summary-card h3 {
+            font-size: 12px;
+            font-weight: 500;
+            opacity: 0.9;
+            margin-bottom: 8px;
+        }
+
+        .summary-card .value {
+            font-size: 28px;
+            font-weight: 700;
+        }
+
+        .summary-card.highlight {
+            background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+        }
+
+        .tabs {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 20px;
+            border-bottom: 2px solid #dee2e6;
+        }
+
+        .tab {
+            padding: 10px 20px;
+            background: none;
+            border: none;
+            border-bottom: 3px solid transparent;
+            cursor: pointer;
+            font-size: 14px;
+            font-weight: 500;
+            color: #6c757d;
+            transition: all 0.3s;
+        }
+
+        .tab:hover {
+            color: #667eea;
+        }
+
+        .tab.active {
+            color: #667eea;
+            border-bottom-color: #667eea;
+        }
+
+        .chart-container {
+            background: white;
+            border: 1px solid #dee2e6;
+            border-radius: 12px;
+            padding: 20px;
+            margin-bottom: 20px;
+        }
+
+        .calculate-btn {
+            width: 100%;
+            padding: 12px;
+            background: #667eea;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+            margin-top: 10px;
+        }
+
+        .calculate-btn:hover {
+            background: #5568d3;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(102, 126, 234, 0.4);
+        }
+
+        .note {
+            font-size: 12px;
+            color: #6c757d;
+            margin-top: 15px;
+            line-height: 1.6;
+        }
+
+        @media (max-width: 1024px) {
+            .content {
+                grid-template-columns: 1fr;
+            }
+
+            .sidebar {
+                border-right: none;
+                border-bottom: 1px solid #dee2e6;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>安盛盛利2 - 提取方案计算器</h1>
+            <p>AXA Smart Wealth Builder 2 - Withdrawal Calculator</p>
+        </div>
+
+        <div class="content">
+            <!-- 左侧控制面板 -->
+            <div class="sidebar">
+                <div class="section-title">预设提取方案</div>
+                <div class="preset-buttons">
+                    <button class="preset-btn active" data-scheme="no-withdrawal">
+                        不提取
+                        <div style="font-size:11px; opacity:0.7; margin-top:4px;">长期增值</div>
+                    </button>
+                    <button class="preset-btn" data-scheme="567">
+                        567提取
+                        <div style="font-size:11px; opacity:0.7; margin-top:4px;">7% · 第6年起</div>
+                    </button>
+                    <button class="preset-btn" data-scheme="5108">
+                        5108提取
+                        <div style="font-size:11px; opacity:0.7; margin-top:4px;">8% · 第10年起</div>
+                    </button>
+                    <button class="preset-btn" data-scheme="custom">
+                        自定义
+                        <div style="font-size:11px; opacity:0.7; margin-top:4px;">灵活配置</div>
+                    </button>
+                </div>
+
+                <div class="section-title">提取参数配置</div>
+                <div id="custom-controls" style="display: none;">
+                    <div class="form-group">
+                        <label>提取开始年份</label>
+                        <input type="number" id="startYear" value="6" min="5" max="138">
+                    </div>
+                    <div class="form-group">
+                        <label>提取比例 (%)</label>
+                        <input type="number" id="withdrawalRate" value="7" min="1" max="100" step="0.5">
+                    </div>
+                    <div class="form-group">
+                        <label>或 提取金额 (USD)</label>
+                        <input type="number" id="withdrawalAmount" placeholder="自动计算" min="0">
+                    </div>
+                </div>
+
+                <div class="info-box" id="scheme-info">
+                    <strong>567提取方案</strong><br>
+                    提取比例：7%<br>
+                    每年提取：10,500 USD<br>
+                    开始年份：第6年<br>
+                    累计提取至第30年：262,500 USD
+                </div>
+
+                <button class="calculate-btn" onclick="updateDisplay()">
+                    更新显示
+                </button>
+
+                <div class="note">
+                    ⚠️ <strong>重要提示：</strong><br>
+                    所有数据以官方计划书为准。本计算器仅供参考，不作为任何投保建议。实际保单价值可能因市场表现、公司政策等因素而有所不同。
+                </div>
+            </div>
+
+            <!-- 右侧主内容区 -->
+            <div class="main-content">
+                <div class="summary-cards">
+                    <div class="summary-card">
+                        <h3>总保费</h3>
+                        <div class="value">150,000</div>
+                        <div style="font-size:12px; opacity:0.8;">USD</div>
+                    </div>
+                    <div class="summary-card">
+                        <h3>第10年现金价值</h3>
+                        <div class="value" id="value-year-10">198,102</div>
+                        <div style="font-size:12px; opacity:0.8;">USD</div>
+                    </div>
+                    <div class="summary-card">
+                        <h3>第20年现金价值</h3>
+                        <div class="value" id="value-year-20">497,517</div>
+                        <div style="font-size:12px; opacity:0.8;">USD</div>
+                    </div>
+                    <div class="summary-card highlight">
+                        <h3>第30年现金价值</h3>
+                        <div class="value" id="value-year-30">1,080,582</div>
+                        <div style="font-size:12px; opacity:0.8;">USD</div>
+                    </div>
+                </div>
+
+                <div class="warning-box" id="official-data-notice">
+                    📊 本方案使用官方计划书数据，数据准确可靠。
+                </div>
+
+                <div class="tabs">
+                    <button class="tab active" data-tab="table">数据表格</button>
+                    <button class="tab" data-tab="comparison">方案对比</button>
+                    <button class="tab" data-tab="growth">增长趋势</button>
+                </div>
+
+                <div id="tab-table">
+                    <table class="data-table">
+                        <thead>
+                            <tr>
+                                <th>年份</th>
+                                <th>GCV<br><span style="font-weight:400; font-size:11px;">保证现金价值</span></th>
+                                <th>RB<br><span style="font-weight:400; font-size:11px;">增额红利</span></th>
+                                <th>TB<br><span style="font-weight:400; font-size:11px;">终期红利</span></th>
+                                <th>总额<br><span style="font-weight:400; font-size:11px;">退保发还金额</span></th>
+                                <th>提取<br><span style="font-weight:400; font-size:11px;">Withdrawal</span></th>
+                            </tr>
+                        </thead>
+                        <tbody id="data-table-body">
+                            <!-- 数据将由JavaScript填充 -->
+                        </tbody>
+                    </table>
+                </div>
+
+                <div id="tab-comparison" style="display: none;">
+                    <table class="data-table">
+                        <thead>
+                            <tr>
+                                <th>方案</th>
+                                <th>第10年</th>
+                                <th>第20年</th>
+                                <th>第30年</th>
+                                <th>提取总额</th>
+                            </tr>
+                        </thead>
+                        <tbody id="comparison-table-body">
+                            <!-- 数据将由JavaScript填充 -->
+                        </tbody>
+                    </table>
+                </div>
+
+                <div id="tab-growth" style="display: none;">
+                    <div class="chart-container">
+                        <div style="text-align:center; padding:40px; color:#6c757d;">
+                            📈 增长趋势图表<br>
+                            <span style="font-size:13px;">（图表功能开发中...）</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // 官方计划书数据
+        const officialData = {
+            'no-withdrawal': {
+                name: '不提取',
+                startYear: null,
+                rate: 0,
+                amount: 0,
+                isOfficial: true,
+                data: {
+                    5: {gcv: 6750, rb: 14400, tb: 88776, total: 109926, withdrawal: 0},
+                    6: {gcv: 10500, rb: 19200, tb: 102028, total: 131728, withdrawal: 0},
+                    7: {gcv: 16200, rb: 24000, tb: 112230, total: 152430, withdrawal: 0},
+                    8: {gcv: 25200, rb: 28800, tb: 116756, total: 170756, withdrawal: 0},
+                    9: {gcv: 29100, rb: 33600, tb: 120258, total: 182958, withdrawal: 0},
+                    10: {gcv: 36300, rb: 38400, tb: 123402, total: 198102, withdrawal: 0},
+                    15: {gcv: 62250, rb: 62400, tb: 171342, total: 295992, withdrawal: 0},
+                    20: {gcv: 106200, rb: 129600, tb: 261717, total: 497517, withdrawal: 0},
+                    25: {gcv: 138600, rb: 273600, total: 412200, withdrawal: 0},
+                    30: {gcv: 214964, rb: 773761, tb: 91857, total: 1080582, withdrawal: 0}
+                }
+            },
+            '567': {
+                name: '567提取',
+                startYear: 6,
+                rate: 0.07,
+                amount: 10500,
+                isOfficial: true,
+                data: {
+                    5: {gcv: 6750, rb: 14400, tb: 88776, total: 109926, withdrawal: 0},
+                    6: {gcv: 10500, rb: 12650, tb: 98078, total: 121228, withdrawal: 10500},
+                    7: {gcv: 16200, rb: 14798, tb: 108776, total: 140774, withdrawal: 10500},
+                    8: {gcv: 25200, rb: 16946, tb: 116412, total: 158558, withdrawal: 10500},
+                    9: {gcv: 29100, rb: 19094, tb: 123428, total: 171622, withdrawal: 10500},
+                    10: {gcv: 36300, rb: 21242, tb: 129984, total: 187526, withdrawal: 10500},
+                    15: {gcv: 62250, rb: 32299, tb: 169067, total: 263616, withdrawal: 10500},
+                    20: {gcv: 106200, rb: 47163, tb: 278445, total: 431808, withdrawal: 10500},
+                    30: {gcv: 214964, rb: 74239, tb: 680269, total: 969472, withdrawal: 10500}
+                }
+            },
+            '5108': {
+                name: '5108提取',
+                startYear: 10,
+                rate: 0.08,
+                amount: 12000,
+                isOfficial: true,
+                data: {
+                    5: {gcv: 6750, rb: 14400, tb: 88776, total: 109926, withdrawal: 0},
+                    9: {gcv: 29100, rb: 33600, tb: 120258, total: 182958, withdrawal: 0},
+                    10: {gcv: 36300, rb: 31149, tb: 118653, total: 186102, withdrawal: 12000},
+                    11: {gcv: 43650, rb: 26363, tb: 118164, total: 188177, withdrawal: 12000},
+                    15: {gcv: 62250, rb: 12926, tb: 157811, total: 232987, withdrawal: 12000},
+                    20: {gcv: 106200, rb: 102300, tb: 181914, total: 390414, withdrawal: 12000},
+                    30: {gcv: 214964, rb: 33600, tb: 712412, total: 961976, withdrawal: 12000}
+                }
+            }
+        };
+
+        let currentScheme = 'no-withdrawal';
+
+        // 初始化
+        document.addEventListener('DOMContentLoaded', function() {
+            // 预设方案按钮事件
+            document.querySelectorAll('.preset-btn').forEach(btn => {
+                btn.addEventListener('click', function() {
+                    document.querySelectorAll('.preset-btn').forEach(b => b.classList.remove('active'));
+                    this.classList.add('active');
+                    currentScheme = this.dataset.scheme;
+                    updateDisplay();
+                });
+            });
+
+            // 标签页切换
+            document.querySelectorAll('.tab').forEach(tab => {
+                tab.addEventListener('click', function() {
+                    document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+                    this.classList.add('active');
+
+                    document.querySelectorAll('[id^="tab-"]').forEach(content => {
+                        content.style.display = 'none';
+                    });
+                    document.getElementById('tab-' + this.dataset.tab).style.display = 'block';
+                });
+            });
+
+            // 自定义输入事件
+            document.getElementById('withdrawalRate').addEventListener('input', function() {
+                const rate = parseFloat(this.value) || 0;
+                document.getElementById('withdrawalAmount').value = Math.round(150000 * rate);
+            });
+
+            document.getElementById('withdrawalAmount').addEventListener('input', function() {
+                const amount = parseFloat(this.value) || 0;
+                document.getElementById('withdrawalRate').value = (amount / 150000 * 100).toFixed(2);
+            });
+
+            // 初始显示
+            updateDisplay();
+        });
+
+        function updateDisplay() {
+            const scheme = officialData[currentScheme];
+            const startYear = scheme.startYear;
+            const rate = scheme.rate;
+            const amount = scheme.amount;
+
+            // 更新信息框
+            if (currentScheme === 'custom') {
+                document.getElementById('custom-controls').style.display = 'block';
+                const customStartYear = parseInt(document.getElementById('startYear').value);
+                const customRate = parseFloat(document.getElementById('withdrawalRate').value);
+                const customAmount = parseFloat(document.getElementById('withdrawalAmount').value);
+
+                document.getElementById('scheme-info').innerHTML =
+                    `<strong>自定义提取方案</strong><br>` +
+                    `提取比例：${customRate}%<br>` +
+                    `每年提取：${customAmount.toLocaleString()} USD<br>` +
+                    `开始年份：第${customStartYear}年<br>` +
+                    `<span style="color:#FF9800;">⚠️ 仅供参考，非官方数据</span>`;
+
+                document.getElementById('official-data-notice').innerHTML =
+                    '⚠️ <strong>注意：</strong>本方案为自定义提取，数据基于保守估算，仅供参考。实际提取请参考官方计划书。';
+            } else {
+                document.getElementById('custom-controls').style.display = 'none';
+                const totalWithdrawal = startYear ? amount * (30 - startYear + 1) : 0;
+                document.getElementById('scheme-info').innerHTML =
+                    `<strong>${scheme.name}方案</strong><br>` +
+                    `提取比例：${(rate * 100).toFixed(0)}%<br>` +
+                    `每年提取：${amount.toLocaleString()} USD<br>` +
+                    (startYear ? `开始年份：第${startYear}年<br>` : '') +
+                    (startYear ? `累计提取至第30年：${totalWithdrawal.toLocaleString()} USD` : '');
+
+                if (scheme.isOfficial) {
+                    document.getElementById('official-data-notice').innerHTML =
+                        '📊 本方案使用官方计划书数据，数据准确可靠。';
+                }
+            }
+
+            // 更新汇总卡片
+            if (scheme.data[10]) {
+                document.getElementById('value-year-10').textContent =
+                    scheme.data[10].total.toLocaleString();
+            }
+            if (scheme.data[20]) {
+                document.getElementById('value-year-20').textContent =
+                    scheme.data[20].total.toLocaleString();
+            }
+            if (scheme.data[30]) {
+                document.getElementById('value-year-30').textContent =
+                    scheme.data[30].total.toLocaleString();
+            }
+
+            // 更新数据表格
+            updateTable(scheme);
+
+            // 更新对比表格
+            updateComparison();
+        }
+
+        function updateTable(scheme) {
+            const tbody = document.getElementById('data-table-body');
+            tbody.innerHTML = '';
+
+            const years = [5, 6, 7, 8, 9, 10, 15, 20, 25, 30];
+
+            years.forEach(year => {
+                if (scheme.data[year]) {
+                    const d = scheme.data[year];
+                    const row = document.createElement('tr');
+
+                    row.innerHTML =
+                        `<td>第${year}年 ${scheme.isOfficial ? '<span class="badge-official">官方</span>' : '<span class="badge-estimate">估算</span>'}</td>` +
+                        `<td>${d.gcv.toLocaleString()}</td>` +
+                        `<td>${d.rb.toLocaleString()}</td>` +
+                        `<td>${d.tb.toLocaleString()}</td>` +
+                        `<td><strong>${d.total.toLocaleString()}</strong></td>` +
+                        `<td>${d.withdrawal > 0 ? d.withdrawal.toLocaleString() : '-'}</td>`;
+
+                    tbody.appendChild(row);
+                }
+            });
+        }
+
+        function updateComparison() {
+            const tbody = document.getElementById('comparison-table-body');
+            tbody.innerHTML = '';
+
+            const schemes = ['no-withdrawal', '567', '5108'];
+
+            schemes.forEach(schemeKey => {
+                const scheme = officialData[schemeKey];
+                const row = document.createElement('tr');
+
+                const wd10 = scheme.data[10] ? scheme.data[10].withdrawal : 0;
+                const wd20 = scheme.data[20] ? scheme.data[20].withdrawal : 0;
+                const wd30 = scheme.data[30] ? scheme.data[30].withdrawal : 0;
+                const totalWd = (scheme.startYear ? scheme.amount * (30 - scheme.startYear + 1) : 0);
+
+                row.innerHTML =
+                    `<td>${scheme.name} ${scheme.isOfficial ? '<span class="badge-official">官方</span>' : ''}</td>` +
+                    `<td>${(scheme.data[10] ? scheme.data[10].total.toLocaleString() : '-')}</td>` +
+                    `<td>${(scheme.data[20] ? scheme.data[20].total.toLocaleString() : '-')}</td>` +
+                    `<td>${(scheme.data[30] ? scheme.data[30].total.toLocaleString() : '-')}</td>` +
+                    `<td>${totalWd > 0 ? totalWd.toLocaleString() : '-'}</td>`;
+
+                tbody.appendChild(row);
+            });
+        }
+    </script>
+</body>
+</html>

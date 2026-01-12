@@ -1,0 +1,416 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AXA计划书生成器 - 支持上传计划书</title>
+    <script src="https://cdn.jsdelivr.net/npm/tesseract.js@4/dist/tesseract.min.js"></script>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 20px;
+            background: #f5f5f5;
+        }
+
+        .container {
+            background: white;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+
+        h1 {
+            color: #003087;
+            text-align: center;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+            padding: 15px;
+            background: #f9f9f9;
+            border-radius: 5px;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 5px;
+            font-weight: bold;
+            color: #333;
+        }
+
+        input, select {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            font-size: 14px;
+            box-sizing: border-box;
+        }
+
+        button {
+            background: #003087;
+            color: white;
+            padding: 12px 30px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 16px;
+            margin-right: 10px;
+        }
+
+        button:hover {
+            background: #0040a0;
+        }
+
+        button:disabled {
+            background: #ccc;
+            cursor: not-allowed;
+        }
+
+        #uploadSection {
+            border: 2px dashed #003087;
+            padding: 30px;
+            text-align: center;
+            background: #f0f7ff;
+            margin-bottom: 20px;
+        }
+
+        #uploadSection.dragover {
+            background: #e0efff;
+        }
+
+        .hidden {
+            display: none;
+        }
+
+        #progress {
+            margin-top: 20px;
+            padding: 15px;
+            background: #fff3cd;
+            border: 1px solid #ffc107;
+            border-radius: 5px;
+        }
+
+        #result {
+            margin-top: 20px;
+            padding: 20px;
+            background: #d4edda;
+            border: 1px solid #28a745;
+            border-radius: 5px;
+            white-space: pre-wrap;
+            font-family: monospace;
+            font-size: 12px;
+            max-height: 400px;
+            overflow-y: auto;
+        }
+
+        .error {
+            background: #f8d7da;
+            border-color: #f5c6cb;
+            color: #721c24;
+        }
+
+        .info-box {
+            background: #e7f3ff;
+            border-left: 4px solid #003087;
+            padding: 15px;
+            margin: 20px 0;
+        }
+
+        .info-box h3 {
+            margin-top: 0;
+            color: #003087;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🏦 AXA盛利2储蓄保险计划书生成器</h1>
+        <p style="text-align: center; color: #666;">支持上传保险公司计划书，AI精准抓取数据</p>
+
+        <div class="info-box">
+            <h3>📌 使用说明</h3>
+            <p><strong>预设方案</strong>：选择官方预设方案（567、5108等），数据100%准确</p>
+            <p><strong>自定义方案</strong>：上传保险公司的计划书图片或PDF，AI将自动抓取数据</p>
+        </div>
+
+        <div class="form-group">
+            <label>方案类型：</label>
+            <select id="schemeType" onchange="toggleSchemeType()">
+                <option value="preset">预设方案（567、5108等）</option>
+                <option value="custom">自定义方案（上传计划书）</option>
+            </select>
+        </div>
+
+        <!-- 预设方案部分 -->
+        <div id="presetSection">
+            <div class="form-group">
+                <label>选择预设方案：</label>
+                <select id="presetScheme">
+                    <option value="none">不提取</option>
+                    <option value="557">557（第5年提取7%）</option>
+                    <option value="566">566（第6年提取6%）</option>
+                    <option value="567">567（第6年提取7%）</option>
+                    <option value="5108">5108（第10年提取8%）</option>
+                    <option value="51512">51512（第15年提取12%）</option>
+                    <option value="52016">52016（第20年提取16%）</option>
+                </select>
+            </div>
+        </div>
+
+        <!-- 自定义方案上传部分 -->
+        <div id="uploadSection" class="hidden">
+            <h3>📤 上传保险公司计划书</h3>
+            <p style="color: #666; margin-bottom: 20px;">
+                支持 JPG、PNG、PDF 格式<br>
+                请上传包含年度现金价值和IRR数据的计划书页面
+            </p>
+
+            <input type="file" id="fileInput" accept="image/*,.pdf" style="display: none;">
+            <button onclick="document.getElementById('fileInput').click()">
+                📁 选择文件
+            </button>
+            <button onclick="processUpload()" id="processBtn" disabled>
+                🔍 AI识别数据
+            </button>
+
+            <div id="fileName" style="margin-top: 15px; color: #003087; font-weight: bold;"></div>
+
+            <div id="progress" class="hidden"></div>
+
+            <div id="result" class="hidden"></div>
+
+            <div id="extractedDataSection" class="hidden">
+                <h3>✅ 识别到的数据</h3>
+                <div id="extractedData" style="background: white; padding: 15px; border: 1px solid #ddd; border-radius: 5px;"></div>
+                <button onclick="useExtractedData()" style="margin-top: 15px;">
+                    ✓ 使用识别数据生成计划书
+                </button>
+            </div>
+        </div>
+
+        <!-- 公用参数 -->
+        <div class="form-group">
+            <label>年缴保费（USD）：</label>
+            <input type="number" id="annualPremium" value="30000">
+        </div>
+
+        <div class="form-group">
+            <label>缴费年限：</label>
+            <select id="paymentYears">
+                <option value="3">3年</option>
+                <option value="5" selected>5年</option>
+            </select>
+        </div>
+
+        <div style="text-align: center; margin-top: 30px;">
+            <button onclick="generateProposal()" style="font-size: 18px; padding: 15px 50px;">
+                🚀 生成计划书
+            </button>
+        </div>
+    </div>
+
+    <script>
+        let extractedProposalData = null;
+
+        function toggleSchemeType() {
+            const schemeType = document.getElementById('schemeType').value;
+            const presetSection = document.getElementById('presetSection');
+            const uploadSection = document.getElementById('uploadSection');
+
+            if (schemeType === 'preset') {
+                presetSection.classList.remove('hidden');
+                uploadSection.classList.add('hidden');
+            } else {
+                presetSection.classList.add('hidden');
+                uploadSection.classList.remove('hidden');
+            }
+        }
+
+        // 文件选择处理
+        document.getElementById('fileInput').addEventListener('change', function(e) {
+            const file = e.target.files[0];
+            if (file) {
+                document.getElementById('fileName').textContent = '已选择：' + file.name;
+                document.getElementById('processBtn').disabled = false;
+            }
+        });
+
+        // 拖拽上传支持
+        const uploadSection = document.getElementById('uploadSection');
+        uploadSection.addEventListener('dragover', (e) => {
+            e.preventDefault();
+            uploadSection.classList.add('dragover');
+        });
+
+        uploadSection.addEventListener('dragleave', () => {
+            uploadSection.classList.remove('dragover');
+        });
+
+        uploadSection.addEventListener('drop', (e) => {
+            e.preventDefault();
+            uploadSection.classList.remove('dragover');
+            const file = e.dataTransfer.files[0];
+            if (file) {
+                document.getElementById('fileInput').files = e.dataTransfer.files;
+                document.getElementById('fileName').textContent = '已选择：' + file.name;
+                document.getElementById('processBtn').disabled = false;
+            }
+        });
+
+        async function processUpload() {
+            const file = document.getElementById('fileInput').files[0];
+            if (!file) {
+                alert('请先选择文件');
+                return;
+            }
+
+            const progress = document.getElementById('progress');
+            const result = document.getElementById('result');
+            const extractedDataSection = document.getElementById('extractedDataSection');
+            const processBtn = document.getElementById('processBtn');
+
+            progress.classList.remove('hidden');
+            progress.textContent = '⏳ 正在处理，请稍候...';
+            result.classList.add('hidden');
+            extractedDataSection.classList.add('hidden');
+            processBtn.disabled = true;
+
+            try {
+                // 使用Tesseract.js进行OCR识别
+                const worker = await Tesseract.createWorker('eng+chi_sim', 1, {
+                    logger: m => {
+                        if (m.status === 'recognizing text') {
+                            progress.textContent = `⏳ 正在识别文字：${Math.round(m.progress * 100)}%`;
+                        }
+                    }
+                });
+
+                const { data: { text } } = await worker.recognize(file);
+                await worker.terminate();
+
+                result.textContent = text;
+                result.classList.remove('hidden');
+
+                // 解析OCR文本
+                const parsedData = parseOCRText(text);
+
+                if (parsedData) {
+                    extractedProposalData = parsedData;
+                    displayExtractedData(parsedData);
+                    extractedDataSection.classList.remove('hidden');
+                    progress.textContent = '✅ 识别完成！';
+                } else {
+                    progress.textContent = '⚠️ 未能识别到有效数据，请确保上传的计划书包含年度现金价值数据';
+                    progress.classList.add('error');
+                }
+
+            } catch (error) {
+                console.error('OCR Error:', error);
+                progress.textContent = '❌ 识别失败：' + error.message;
+                progress.classList.add('error');
+            }
+
+            processBtn.disabled = false;
+        }
+
+        function parseOCRText(text) {
+            // 这里实现OCR文本的解析逻辑
+            // 识别年份、CV、IRR等数据
+
+            const lines = text.split('\n');
+            const data = [];
+            const currentPlan = {
+                product: '',
+                annualPremium: 0,
+                paymentYears: 0,
+                data: []
+            };
+
+            // 尝试多种模式识别表格数据
+            for (let i = 0; i < lines.length; i++) {
+                const line = lines[i].trim();
+
+                // 模式1: "第X年" 或 "Year X"
+                const yearMatch = line.match(/第?(\d+)[年\s]/);
+                if (yearMatch) {
+                    const year = parseInt(yearMatch[1]);
+
+                    // 尝试在同一行或后续行找CV和IRR
+                    const cvMatch = line.match(/([\d,]+)\s*(USD|$)?/);
+                    const irrMatch = line.match(/(\d+\.?\d*)%?\s*(IRR|irr)?/);
+
+                    if (cvMatch || irrMatch) {
+                        currentPlan.data.push({
+                            year: year,
+                            cv: cvMatch ? parseInt(cvMatch[1].replace(/,/g, '')) : null,
+                            irr: irrMatch ? parseFloat(irrMatch[1]) : null
+                        });
+                    }
+                }
+            }
+
+            // 如果识别到有效数据，返回
+            if (currentPlan.data.length > 0) {
+                return currentPlan;
+            }
+
+            return null;
+        }
+
+        function displayExtractedData(data) {
+            const container = document.getElementById('extractedData');
+            let html = '<table style="width: 100%; border-collapse: collapse;">';
+            html += '<tr style="background: #003087; color: white;"><th style="padding: 8px; border: 1px solid #ddd;">年份</th><th style="padding: 8px; border: 1px solid #ddd;">现金价值</th><th style="padding: 8px; border: 1px solid #ddd;">IRR</th></tr>';
+
+            data.data.forEach(row => {
+                html += `<tr>
+                    <td style="padding: 8px; border: 1px solid #ddd; text-align: center;">第${row.year}年</td>
+                    <td style="padding: 8px; border: 1px solid #ddd; text-align: right;">${row.cv ? row.cv.toLocaleString() : '-'}</td>
+                    <td style="padding: 8px; border: 1px solid #ddd; text-align: center;">${row.irr ? row.irr.toFixed(2) + '%' : '-'}</td>
+                </tr>`;
+            });
+
+            html += '</table>';
+            html += `<p style="margin-top: 10px; color: #666;">共识别到 ${data.data.length} 年的数据</p>`;
+            container.innerHTML = html;
+        }
+
+        function useExtractedData() {
+            if (!extractedProposalData) {
+                alert('请先上传并识别计划书');
+                return;
+            }
+
+            // 保存识别的数据，用于后续生成
+            localStorage.setItem('extractedProposalData', JSON.stringify(extractedProposalData));
+
+            alert('✅ 已保存识别数据，点击"生成计划书"按钮继续');
+        }
+
+        function generateProposal() {
+            // 跳转到原来的生成页面
+            const schemeType = document.getElementById('schemeType').value;
+            const annualPremium = document.getElementById('annualPremium').value;
+            const paymentYears = document.getElementById('paymentYears').value;
+
+            // 保存参数到URL
+            const params = new URLSearchParams({
+                schemeType: schemeType,
+                annualPremium: annualPremium,
+                paymentYears: paymentYears
+            });
+
+            if (schemeType === 'preset') {
+                const presetScheme = document.getElementById('presetScheme').value;
+                params.set('presetScheme', presetScheme);
+            }
+
+            // 跳转到原来的生成页面（假设叫axa_proposal.html）
+            window.location.href = 'axa_proposal.html?' + params.toString();
+        }
+    </script>
+</body>
+</html>

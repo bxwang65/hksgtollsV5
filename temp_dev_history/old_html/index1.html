@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GLL 工具箱 | Pro Suite</title>
+    <style>
+        /* --- 1. 基础样式 --- */
+        body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif; background-color: #f0f2f5; margin: 0; padding: 0; color: #333; min-height: 100vh; display: flex; flex-direction: column; }
+        header { background-color: #1a1a1a; padding: 25px 0; text-align: center; box-shadow: 0 4px 15px rgba(0,0,0,0.15); position: relative; }
+        .logo { height: 60px; width: auto; filter: invert(1) brightness(100%); display: block; margin: 0 auto; }
+        .header-title { color: rgba(255,255,255,0.7); font-size: 12px; margin-top: 10px; text-transform: uppercase; letter-spacing: 2px; }
+        
+        /* Beta 标签 */
+        .beta-tag { 
+            position: absolute; top: 10px; right: 10px; 
+            background: #ffc107; color: #333; font-size: 10px; font-weight: bold; 
+            padding: 2px 6px; border-radius: 4px; transform: rotate(10deg);
+        }
+
+        .container { flex: 1; max-width: 1000px; margin: 40px auto; padding: 0 20px; width: 100%; box-sizing: border-box; }
+        .welcome-text { text-align: center; margin-bottom: 40px; }
+        .welcome-text h1 { font-size: 24px; font-weight: 700; color: #1a1a1a; margin: 0 0 8px 0; }
+        .welcome-text p { color: #666; font-size: 14px; margin: 0; }
+        
+        /* 增加反馈按钮样式 */
+        .feedback-link {
+            display: inline-block; margin-top: 10px; font-size: 12px; color: #007bff; text-decoration: none; border-bottom: 1px dashed #007bff;
+        }
+
+        .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 25px; }
+        
+        .card { background: white; border-radius: 16px; padding: 30px; text-decoration: none; color: inherit; box-shadow: 0 10px 30px rgba(0,0,0,0.04); transition: all 0.3s; border: 1px solid rgba(0,0,0,0.02); display: flex; flex-direction: column; cursor: pointer; position: relative; }
+        .card:hover { transform: translateY(-8px); box-shadow: 0 15px 40px rgba(0,0,0,0.08); }
+        .card-icon { width: 50px; height: 50px; border-radius: 12px; display: flex; align-items: center; justify-content: center; margin-bottom: 20px; font-size: 24px; }
+        .icon-blue { background: #e3f2fd; color: #0d47a1; }
+        .icon-green { background: #e8f5e9; color: #1b5e20; }
+        .icon-gold { background: #fff8e1; color: #f57f17; }
+        .icon-purple { background: #f3e5f5; color: #4a148c; }
+        .icon-cyan { background: #e0f7fa; color: #006064; }
+        
+        .card-title { font-size: 18px; font-weight: 700; margin-bottom: 8px; color: #1a1a1a; }
+        .card-desc { font-size: 13px; color: #666; line-height: 1.5; flex: 1; margin-bottom: 20px; }
+        .launch-btn { display: block; text-align: center; background-color: #1a1a1a; color: white; padding: 12px; border-radius: 8px; font-size: 14px; font-weight: 600; transition: background 0.2s; }
+        .card:hover .launch-btn { background-color: #333; }
+        
+        footer { text-align: center; padding: 30px 20px; color: #999; font-size: 12px; border-top: 1px solid #eaeaea; margin-top: 40px; }
+        .disclaimer { margin-bottom: 10px; color: #aaa; font-size: 11px; max-width: 600px; margin-left: auto; margin-right: auto; line-height: 1.5; }
+
+        /* --- 2. 支付弹窗样式 --- */
+        .modal-overlay { position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.85); backdrop-filter: blur(8px); z-index: 999; display: none; justify-content: center; align-items: center; }
+        .modal { background: #fff; width: 90%; max-width: 400px; border-radius: 20px; text-align: center; box-shadow: 0 25px 60px rgba(0,0,0,0.5); position: relative; overflow: hidden; border: 1px solid #444; }
+        .modal-header { background: linear-gradient(135deg, #1a1a1a 0%, #333 100%); padding: 25px 20px; color: #ffd700; }
+        .modal-title { margin: 0; font-size: 20px; font-weight: 800; letter-spacing: 1px; }
+        .modal-subtitle { font-size: 12px; color: rgba(255,255,255,0.8); margin-top: 5px; }
+        .price-section { padding: 20px; background: #fff8e1; border-bottom: 1px dashed #e0c090; }
+        .original-price { color: #999; text-decoration: line-through; font-size: 14px; }
+        .current-price { font-size: 36px; font-weight: 900; color: #d9534f; line-height: 1; margin: 5px 0; }
+        .badge { display: inline-block; background: #d9534f; color: white; font-size: 10px; padding: 2px 6px; border-radius: 4px; vertical-align: middle; margin-left: 5px; }
+        .lifetime-tag { font-size: 13px; font-weight: bold; color: #856404; margin-top: 5px; }
+        .modal-body { padding: 20px; }
+        .wechat-img { width: 150px; height: 150px; border-radius: 8px; border: 2px solid #eee; padding: 5px; }
+        .step-list { text-align: left; font-size: 13px; color: #555; margin: 15px 0; padding: 0 10px; }
+        .device-code { background: #e3f2fd; color: #0d47a1; font-weight: bold; padding: 2px 5px; border-radius: 4px; font-family: monospace; font-size: 14px; }
+        .input-group-modal { display: flex; gap: 5px; margin-top: 15px; }
+        .input-code { flex: 1; padding: 12px; border: 1px solid #ccc; border-radius: 6px; text-align: center; font-size: 14px; }
+        .verify-btn { background: #1a1a1a; color: #ffd700; border: none; padding: 0 20px; border-radius: 6px; font-weight: bold; cursor: pointer; }
+        .browser-tip { background: #f8f9fa; padding: 10px; font-size: 11px; color: #888; border-top: 1px solid #eee; }
+        .browser-tip span { color: #007bff; font-weight: bold; }
+        
+        .usage-badge { position: absolute; top: 20px; right: 20px; background: rgba(255,255,255,0.1); color: white; padding: 5px 12px; border-radius: 20px; font-size: 12px; border: 1px solid rgba(255,255,255,0.2); display: none; }
+        .usage-badge.warning { background: #dc3545; border-color: #dc3545; display: block; animation: pulse 2s infinite; }
+
+        @keyframes pulse { 0% { opacity: 1; } 50% { opacity: 0.8; } 100% { opacity: 1; } }
+        
+        /* 微信遮罩 */
+        #wx-mask { position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.9); z-index: 9999; display: none; text-align: center; padding-top: 50px; color: white; }
+    </style>
+</head>
+<body>
+
+<div id="wx-mask">
+    <div style="position: absolute; top: 15px; right: 25px; font-size: 40px;">↗</div>
+    <div style="margin-top: 80px;">
+        <p>为了数据准确性<br>请点击右上角 <strong>[...]</strong></p>
+        <p>选择 <strong>[在浏览器打开]</strong></p>
+    </div>
+</div>
+
+<header>
+    <img src="logo.png" alt="GLL Logo" class="logo">
+    <div class="beta-tag">BETA 公测版</div>
+    <div class="header-title">Professional Calculation Suite</div>
+    <div class="usage-badge" id="usageDisplay"></div>
+</header>
+
+<div class="container">
+    <div class="welcome-text">
+        <h1>GLL 业务赋能工具箱</h1>
+        <p>专业 · 精准 · 持续更新</p>
+        <!-- 新增：反馈按钮 -->
+        <a href="mailto:bxwang65@gmail.com?subject=GLL工具反馈&body=您好，我在使用中发现以下问题/建议：" class="feedback-link">📩 发现错误 / 功能建议</a>
+    </div>
+
+    <div class="grid">
+        <div class="card" onclick="openTool('pf_stress.html')">
+            <div class="card-icon icon-blue">📉</div>
+            <div class="card-title">保费融资压力测试</div>
+            <div class="card-desc">USD/CHF 汇率及利率敏感度分析。</div>
+            <span class="launch-btn">启动程序 &rarr;</span>
+        </div>
+
+        <div class="card" onclick="openTool('savings.html')">
+            <div class="card-icon icon-green">📊</div>
+            <div class="card-title">香港储蓄分红精算器</div>
+            <div class="card-desc">含预缴、折扣回赠计算，精准IRR/单利。</div>
+            <span class="launch-btn">启动程序 &rarr;</span>
+        </div>
+
+        <div class="card" onclick="openTool('macau_loan.html')">
+            <div class="card-icon icon-gold">🏛️</div>
+            <div class="card-title">澳门融资单 (9年期)</div>
+            <div class="card-desc">9年一次性还本付息模式及定寿测算。</div>
+            <span class="launch-btn">启动程序 &rarr;</span>
+        </div>
+
+        <div class="card" onclick="openTool('sg_iul.html')">
+            <div class="card-icon icon-purple">📈</div>
+            <div class="card-title">新加坡 IUL 融资</div>
+            <div class="card-desc">指数型万用寿险杠杆及压力测试。</div>
+            <span class="launch-btn">启动程序 &rarr;</span>
+        </div>
+
+        <div class="card" onclick="openTool('database.html')">
+            <div class="card-icon icon-cyan">📚</div>
+            <div class="card-title">海外业务资料库</div>
+            <div class="card-desc">热门产品手册、微信笔记、信托架构及付款指引。</div>
+            <span class="launch-btn">进入阅览 &rarr;</span>
+        </div>
+    </div>
+</div>
+
+<footer>
+    <div class="disclaimer">免责声明：本程序仅作为海外业务学习交流使用，计算内容仅供参考，不具备任何销售意见。<br>公测期间如遇数据偏差，请以保险公司建议书为准。</div>
+    &copy; 2025 GLL Tools Suite.
+</footer>
+
+<!-- 升级弹窗 -->
+<div class="modal-overlay" id="payModal">
+    <div class="modal">
+        <div class="modal-header">
+            <div class="modal-title">UNLOCK PRO VERSION</div>
+            <div class="modal-subtitle">解锁 GLL 工具箱专业版权限</div>
+        </div>
+        
+        <div class="price-section">
+            <div class="original-price">原价 ¥399/年</div>
+            <div class="current-price">¥199 <span class="badge">抢先价</span></div>
+            <div class="lifetime-tag">🏆 终身制授权 · 内容持续更新</div>
+        </div>
+
+        <div class="modal-body">
+            <div style="font-size:12px; color:#555; margin-bottom:10px;">
+                免费试用已结束 (50次)<br>请添加客服，发送设备ID获取激活码
+            </div>
+            
+            <img src="wechat.png" alt="客服微信" class="wechat-img">
+            <div style="font-size:13px; font-weight:bold; margin-top:5px;">客服微信：buladepite25</div>
+
+            <div class="step-list">
+                <div>1. 您的专属设备ID：<span id="showDeviceId" class="device-code">--</span></div>
+                <div>2. 转账后将此ID发给客服。</div>
+                <div>3. 客服核对后将下发专属激活码。</div>
+            </div>
+
+            <div class="input-group-modal">
+                <input type="number" id="activationCode" class="input-code" placeholder="输入激活码">
+                <button class="verify-btn" onclick="verifyLicense()">立即解锁</button>
+            </div>
+            <div id="errorMsg" style="color:red; font-size:12px; display:none; margin-top:8px;">❌ 激活码错误</div>
+        </div>
+
+        <div class="browser-tip">
+            💡 推荐使用 <span>夸克浏览器</span> 访问体验最佳
+        </div>
+    </div>
+</div>
+
+<script>
+    // 微信检测
+    function isWeChat() { var ua = navigator.userAgent.toLowerCase(); return ua.indexOf('micromessenger') !== -1; }
+    if (isWeChat()) { document.getElementById('wx-mask').style.display = 'block'; document.body.style.overflow = 'hidden'; }
+
+    // --- 核心配置 ---
+    const MAX_FREE_TRIES = 50;  // 推广期保持50次
+    const BASE_SECRET = 1986; 
+    const MULTIPLIER = 65;
+
+    // 获取设备ID
+    let deviceId = localStorage.getItem('gll_device_id_v6');
+    if (!deviceId) { 
+        deviceId = Math.floor(Math.random() * 90000) + 10000; 
+        localStorage.setItem('gll_device_id_v6', deviceId); 
+    }
+
+    // 验证逻辑
+    function isValidCode(inputCode) {
+        let code = parseInt(inputCode); let id = parseInt(deviceId);
+        if (isNaN(code)) return false;
+        let diff = code - id - BASE_SECRET;
+        if (diff >= 0 && diff % MULTIPLIER === 0) return true;
+        return false;
+    }
+
+    let usageCount = parseInt(localStorage.getItem('gll_usage_v6') || "0");
+    let isPro = localStorage.getItem('gll_pro_v6') === "true";
+
+    function updateDisplay() {
+        const display = document.getElementById('usageDisplay');
+        if (isPro) { 
+            display.textContent = "👑 专业版用户"; 
+            display.style.background = "linear-gradient(45deg, #1a1a1a, #333)"; 
+            display.style.color = "#ffd700"; 
+            display.style.border = "none"; 
+            display.style.display = "block";
+        } else { 
+            let left = MAX_FREE_TRIES - usageCount; 
+            if (left < 0) left = 0; 
+            
+            // 策略：前40次不显示，最后10次显示红色警告
+            if (left <= 10) {
+                display.textContent = `试用剩余: ${left} 次`; 
+                display.classList.add('warning');
+                display.style.display = "block";
+            } else {
+                display.style.display = "none"; 
+            }
+        }
+    }
+
+    function openTool(url) {
+        if (isWeChat()) return;
+        if (isPro) { window.location.href = url; return; }
+        
+        if (usageCount < MAX_FREE_TRIES) { 
+            usageCount++; 
+            localStorage.setItem('gll_usage_v6', usageCount); 
+            updateDisplay(); 
+            window.location.href = url; 
+        } else { 
+            document.getElementById('showDeviceId').textContent = deviceId; 
+            document.getElementById('payModal').style.display = 'flex'; 
+        }
+    }
+
+    function verifyLicense() {
+        const input = document.getElementById('activationCode').value.trim();
+        if (isValidCode(input)) { 
+            isPro = true; 
+            localStorage.setItem('gll_pro_v6', "true"); 
+            alert("✅ 激活成功！\n您已获得终身使用权限。"); 
+            document.getElementById('payModal').style.display = 'none'; 
+            updateDisplay(); 
+        } else { 
+            document.getElementById('errorMsg').style.display = 'block'; 
+            document.getElementById('activationCode').style.borderColor = "#dc3545"; 
+        }
+    }
+    updateDisplay();
+</script>
+</body>
+</html>

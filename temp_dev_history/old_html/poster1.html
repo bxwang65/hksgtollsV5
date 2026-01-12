@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GLL 工具箱推广海报</title>
+    <!-- 引入二维码生成库 -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+    <style>
+        body { margin: 0; padding: 0; background-color: #1a1a1a; display: flex; justify-content: center; align-items: center; min-height: 100vh; font-family: -apple-system, sans-serif; }
+        .poster {
+            width: 375px; height: 667px;
+            background: linear-gradient(135deg, #1a1a1a 0%, #2c3e50 100%);
+            position: relative; box-shadow: 0 20px 50px rgba(0,0,0,0.5);
+            border-radius: 20px; overflow: hidden;
+            display: flex; flex-direction: column; align-items: center; text-align: center; color: white;
+        }
+        .poster::before { content: ''; position: absolute; top: 0; left: 0; right: 0; height: 6px; background: linear-gradient(90deg, #d4af37, #f7e6ad, #d4af37); }
+        .logo-area { margin-top: 60px; margin-bottom: 20px; }
+        .logo-img { height: 60px; filter: invert(1); }
+        .title { font-size: 28px; font-weight: 800; letter-spacing: 2px; margin-bottom: 10px; background: linear-gradient(to right, #fff, #ccc); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+        .subtitle { font-size: 14px; color: rgba(255,255,255,0.6); letter-spacing: 4px; text-transform: uppercase; margin-bottom: 40px; }
+        .qr-card { background: white; padding: 20px; border-radius: 16px; box-shadow: 0 10px 30px rgba(0,0,0,0.3); margin-bottom: 30px; }
+        #qrcode { width: 180px; height: 180px; }
+        .features { font-size: 14px; color: #d4af37; line-height: 1.8; font-weight: 500; }
+        .url-text { position: absolute; bottom: 30px; font-size: 12px; color: rgba(255,255,255,0.3); font-family: monospace; }
+        .scan-tip { font-size: 12px; color: #aaa; margin-top: 10px; }
+    </style>
+</head>
+<body>
+
+    <div class="poster">
+        <div class="logo-area">
+            <!-- 确保 logo.png 在同级目录 -->
+            <img src="logo.png" alt="GLL" class="logo-img">
+        </div>
+
+        <div class="title">GLL 业务赋能工具箱</div>
+        <div class="subtitle">PROFESSIONAL SUITE</div>
+
+        <div class="qr-card">
+            <div id="qrcode"></div>
+        </div>
+        
+        <div class="features">
+            保费融资 · 压力测试<br>
+            储蓄分红 · 精准演算<br>
+            IUL 杠杆 · 风险分析
+        </div>
+        
+        <div class="scan-tip">长按或扫描二维码立即使用</div>
+
+        <!-- 这里的文字仅供展示，不影响扫码跳转 -->
+        <div class="url-text">Good Ladder Good Luck</div>
+    </div>
+
+    <script>
+        // 生成二维码
+        // 关键：text 必须包含 https:// 这样扫码才会直接跳转网页
+        new QRCode(document.getElementById("qrcode"), {
+            text: "https://glltest.netlify.app", 
+            width: 180,
+            height: 180,
+            colorDark : "#000000",
+            colorLight : "#ffffff",
+            correctLevel : QRCode.CorrectLevel.H
+        });
+    </script>
+
+</body>
+</html>

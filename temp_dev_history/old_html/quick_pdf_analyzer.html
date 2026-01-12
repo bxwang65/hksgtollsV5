@@ -1,0 +1,288 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PDF结构快速分析工具</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 20px;
+            background: #f5f5f5;
+        }
+        .container {
+            background: white;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+        h1 {
+            color: #003087;
+            text-align: center;
+        }
+        .step {
+            background: #f9f9f9;
+            padding: 20px;
+            margin: 20px 0;
+            border-radius: 5px;
+            border-left: 4px solid #003087;
+        }
+        .step h2 {
+            margin-top: 0;
+            color: #003087;
+        }
+        textarea {
+            width: 100%;
+            height: 150px;
+            padding: 10px;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            font-family: monospace;
+            font-size: 14px;
+            box-sizing: border-box;
+            resize: vertical;
+        }
+        button {
+            background: #003087;
+            color: white;
+            padding: 12px 30px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 16px;
+            margin-top: 10px;
+        }
+        button:hover {
+            background: #0040a0;
+        }
+        .result {
+            background: #e7f3ff;
+            padding: 20px;
+            margin-top: 20px;
+            border-radius: 5px;
+            display: none;
+        }
+        .example {
+            background: #fff3cd;
+            padding: 15px;
+            border-radius: 5px;
+            font-size: 14px;
+            margin-top: 10px;
+        }
+        code {
+            background: #f4f4f4;
+            padding: 2px 6px;
+            border-radius: 3px;
+            font-family: monospace;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>📄 PDF结构快速分析工具</h1>
+
+        <div class="step">
+            <h2>📝 方式1：手动输入页面结构（最快）</h2>
+            <p>请快速浏览PDF，告诉我每一页的内容：</p>
+            <textarea id="pageStructure" placeholder="示例格式：
+第1页：封面
+第2页：不提领数据（显示第10、15、20、25、30年的现金价值）
+第3页：557方案（第5年提取7%）
+第4页：567方案（第6年提取7%）
+第5页：5108方案（第10年提取8%）
+..."></textarea>
+            <button onclick="analyzePageStructure()">分析页面结构</button>
+        </div>
+
+        <div class="step">
+            <h2>📊 方式2：提供样本数据</h2>
+            <p>从PDF中复制一些数据样本：</p>
+            <textarea id="sampleData" placeholder="示例格式（直接复制PDF中的文本）：
+第10年	10岁	150,000	198,102	1.32	3.52%
+第15年	15岁	150,000	283,992	1.89	4.89%
+第20年	20岁	150,000	416,392	2.78	5.69%
+
+或者：
+保单年度	年龄	已缴保费	预期现金价值	回本倍数	IRR
+第10年	10岁	150,000	198,102	1.32	3.52%
+..."></textarea>
+            <button onclick="analyzeSampleData()">分析数据格式</button>
+        </div>
+
+        <div class="step">
+            <h2>📸 方式3：截图上传</h2>
+            <p>截图PDF的1-2个关键页面：</p>
+            <input type="file" id="screenshot" accept="image/*" style="display: block; margin-bottom: 10px;">
+            <button onclick="analyzeScreenshot()">分析截图</button>
+            <div class="example">
+                <strong>提示：</strong>建议截图：
+                <ul>
+                    <li>不提领数据页面（1个）</li>
+                    <li>任意一个提领方案页面（如567方案）</li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="step">
+            <h2>🎯 方式4：直接描述</h2>
+            <p>简单描述PDF结构：</p>
+            <textarea id="description" placeholder="示例：
+PDF共21页
+第1页：封面
+第2-3页：不提领数据，每年显示一次
+第4-20页：提领方案数据
+- 第4-6页：567方案
+- 第7-9页：5108方案
+- ...以此类推
+
+表格有7列：保单年度、年龄、已缴保费、预期现金价值、领取金额、回本倍数、IRR"></textarea>
+            <button onclick="analyzeDescription()">分析描述</button>
+        </div>
+
+        <div id="result" class="result"></div>
+    </div>
+
+    <script>
+        function analyzePageStructure() {
+            const text = document.getElementById('pageStructure').value;
+            if (!text.trim()) {
+                alert('请输入页面结构信息');
+                return;
+            }
+
+            const lines = text.split('\n').filter(l => l.trim());
+            const analysis = analyzeText(text);
+
+            displayResult('页面结构分析', analysis);
+        }
+
+        function analyzeSampleData() {
+            const text = document.getElementById('sampleData').value;
+            if (!text.trim()) {
+                alert('请输入样本数据');
+                return;
+            }
+
+            const analysis = analyzeDataFormat(text);
+            displayResult('数据格式分析', analysis);
+        }
+
+        function analyzeDescription() {
+            const text = document.getElementById('description').value;
+            if (!text.trim()) {
+                alert('请输入PDF结构描述');
+                return;
+            }
+
+            displayResult('结构描述分析', `
+根据您的描述，我理解PDF结构如下：
+
+${text}
+
+📋 建议的OCR解析策略：
+1. 先识别页面类型（不提领 vs 提领）
+2. 根据页面类型选择对应的解析逻辑
+3. 提取表格数据
+
+是否需要我根据这个结构生成OCR解析代码？
+            `);
+        }
+
+        function analyzeScreenshot() {
+            const file = document.getElementById('screenshot').files[0];
+            if (!file) {
+                alert('请先选择截图文件');
+                return;
+            }
+
+            // 使用Tesseract.js分析截图
+            const resultDiv = document.getElementById('result');
+            resultDiv.style.display = 'block';
+            resultDiv.innerHTML = '<p>⏳ 正在分析截图，请稍候...</p>';
+
+            Tesseract.recognize(file, 'eng+chi_sim')
+                .then(({ data: { text } }) => {
+                    const analysis = analyzeDataFormat(text);
+                    displayResult('截图分析结果', analysis + '\n\n识别的文本：\n' + text);
+                })
+                .catch(error => {
+                    resultDiv.innerHTML = '<p>❌ 分析失败：' + error.message + '</p>';
+                });
+        }
+
+        function analyzeText(text) {
+            const lines = text.split('\n').filter(l => l.trim());
+            let analysis = '📋 分析结果：\n\n';
+
+            // 统计页数
+            const pageMatches = text.match(/第\d+页/g);
+            if (pageMatches) {
+                analysis += `✅ 共 ${pageMatches.length} 个页面描述\n\n`;
+            }
+
+            // 识别方案类型
+            const schemes = text.match(/557|566|567|5108|51512|52016/g);
+            if (schemes) {
+                analysis += `✅ 找到方案：${[...new Set(schemes)].join(', ')}\n\n`;
+            }
+
+            // 识别不提领页面
+            if (text.includes('不提领') || text.includes('无提取')) {
+                analysis += '✅ 包含不提领数据页面\n\n';
+            }
+
+            return analysis;
+        }
+
+        function analyzeDataFormat(text) {
+            let analysis = '📊 数据格式分析：\n\n';
+
+            // 分析列分隔符
+            const lines = text.split('\n').filter(l => l.trim());
+            const firstLine = lines[0];
+
+            if (firstLine.includes('\t')) {
+                analysis += '✅ 使用Tab分隔\n';
+            } else if (firstLine.includes(',')) {
+                analysis += '✅ 使用逗号分隔\n';
+            } else if (firstLine.includes('|')) {
+                analysis += '✅ 使用管道符分隔\n';
+            } else {
+                analysis += '⚠️ 分隔符不明显，可能需要调整\n';
+            }
+
+            // 分析列数
+            const parts = firstLine.split(/[\t,|]+/).filter(p => p.trim());
+            analysis += `\n✅ 检测到 ${parts.length} 列数据\n`;
+            analysis += '列名可能是：\n';
+            parts.forEach((part, i) => {
+                analysis += `  ${i + 1}. ${part.trim()}\n`;
+            });
+
+            // 尝试提取数值
+            const numbers = text.match(/\d{1,3}[,，]?\d{3}/g);
+            if (numbers) {
+                analysis += `\n✅ 找到 ${numbers.length} 个数值\n`;
+            }
+
+            // 尝试提取百分比
+            const percents = text.match(/\d+\.?\d*%/g);
+            if (percents) {
+                analysis += `✅ 找到 ${percents.length} 个百分比（IRR）\n`;
+            }
+
+            return analysis;
+        }
+
+        function displayResult(title, content) {
+            const resultDiv = document.getElementById('result');
+            resultDiv.style.display = 'block';
+            resultDiv.innerHTML = `<h3>${title}</h3><pre>${content}</pre>`;
+        }
+    </script>
+
+    <script src="https://cdn.jsdelivr.net/npm/tesseract.js@4/dist/tesseract.min.js"></script>
+</body>
+</html>

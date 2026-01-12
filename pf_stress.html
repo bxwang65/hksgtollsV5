@@ -1,0 +1,339 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GLL 保费融资压力测试</title>
+    <style>
+        /* 全局设置 */
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+            background-color: #f0f2f5;
+            margin: 0;
+            padding: 0;
+            color: #333;
+            display: flex;
+            flex-direction: column;
+            min-height: 100vh;
+        }
+
+        /* 顶部品牌栏 */
+        header {
+            background-color: #1a1a1a; /* 深色背景 */
+            padding: 20px 0;
+            text-align: center;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.2);
+        }
+
+        /* LOGO 样式 - 使用滤镜将黑色LOGO转为白色 */
+        .logo {
+            height: 60px; /* 根据需要调整大小 */
+            width: auto;
+            filter: invert(1) brightness(100%); /* 核心：把黑色变白色 */
+            display: block;
+            margin: 0 auto;
+        }
+
+        /* 主容器 */
+        .container {
+            flex: 1;
+            padding: 20px;
+            max-width: 600px;
+            margin: 20px auto;
+            width: 100%;
+            box-sizing: border-box;
+        }
+
+        /* 卡片样式 */
+        .card {
+            background-color: white;
+            padding: 30px;
+            border-radius: 12px;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.08);
+            margin-bottom: 20px;
+        }
+
+        h2 {
+            margin-top: 0;
+            font-size: 20px;
+            color: #333;
+            border-bottom: 2px solid #f0f2f5;
+            padding-bottom: 10px;
+            margin-bottom: 20px;
+        }
+
+        /* 输入框样式 */
+        .input-group {
+            margin-bottom: 20px;
+        }
+        label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 600;
+            font-size: 14px;
+            color: #555;
+        }
+        input[type="number"] {
+            width: 100%;
+            padding: 14px;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            font-size: 18px;
+            box-sizing: border-box;
+            background-color: #fdfdfd;
+            transition: border-color 0.3s;
+        }
+        input[type="number"]:focus {
+            border-color: #333; /* 聚焦时变黑 */
+            outline: none;
+        }
+        .helper-text {
+            font-size: 12px;
+            color: #888;
+            margin-top: 6px;
+        }
+
+        /* 结果展示区 */
+        .result-box {
+            text-align: center;
+            background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);
+            padding: 25px;
+            border-radius: 10px;
+            border: 1px solid #dee2e6;
+        }
+        .result-label {
+            font-size: 14px;
+            color: #666;
+            margin-bottom: 5px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+        .result-value {
+            font-size: 42px;
+            font-weight: 700;
+            color: #28a745;
+            margin: 10px 0;
+        }
+        
+        /* 详情列表 */
+        .breakdown {
+            margin-top: 20px;
+            font-size: 14px;
+            color: #555;
+        }
+        .breakdown-row {
+            display: flex;
+            justify-content: space-between;
+            padding: 8px 0;
+            border-bottom: 1px dashed #eee;
+        }
+        .breakdown-row:last-child {
+            border-bottom: none;
+            font-weight: bold;
+            color: #333;
+            margin-top: 5px;
+            border-top: 1px solid #ddd;
+            padding-top: 12px;
+        }
+
+        /* 底部版权 */
+        footer {
+            text-align: center;
+            padding: 20px;
+            font-size: 12px;
+            color: #999;
+        }
+
+        /* 状态指示颜色 */
+        .status-positive { color: #28a745; }
+        .status-warning { color: #d39e00; }
+        .status-danger { color: #dc3545; }
+
+        /* 移动端适配 */
+        @media (max-width: 480px) {
+            .container { padding: 15px; }
+            .card { padding: 20px; }
+            .result-value { font-size: 36px; }
+        }
+    </style>
+</head>
+<body>
+
+<header>
+    <!-- 这里的src使用的是你提供的链接，建议后续改为本地图片 -->
+    <img src="logo.png" alt="GLL Logo" class="logo">
+</header>
+
+<div class="container">
+    
+    <!-- 参数设定卡片 -->
+    <div class="card">
+        <h2>压力测试参数输入</h2>
+        
+        <div class="input-group">
+            <label>1. 预估贷款利率 (CHF Loan Rate)</label>
+            <input type="number" id="loanRate" value="0.63" step="0.01" placeholder="例如: 1.5">
+            <div class="helper-text">输入未来的年化贷款利率 (%)</div>
+        </div>
+
+        <div class="input-group">
+            <label>2. 预估瑞郎汇率 (USD/CHF)</label>
+            <input type="number" id="fxRate" value="0.80" step="0.01" placeholder="例如: 0.7">
+            <div class="helper-text" id="fxChangeText">当前基准汇率 0.8</div>
+        </div>
+    </div>
+
+    <!-- 结果卡片 -->
+    <div class="card">
+        <h2>测试结果 (Results)</h2>
+        <div class="result-box">
+            <div class="result-label">客户年化净回报率 (ROI)</div>
+            <div class="result-value" id="finalRoi">--%</div>
+            <div id="riskMessage" style="font-size:12px; height:15px;"></div>
+        </div>
+
+        <div class="breakdown">
+            <div class="breakdown-row">
+                <span>保单派息收入 (USD)</span>
+                <span>$41,000</span>
+            </div>
+            <div class="breakdown-row">
+                <span>利息支出折算 (USD)</span>
+                <span id="costUsd">--</span>
+            </div>
+            <div class="breakdown-row">
+                <span>当年净现金流</span>
+                <span id="netIncome">--</span>
+            </div>
+        </div>
+    </div>
+
+</div>
+
+<footer>
+    &copy; GLL Premium Financing Tool. Internal Use Only.
+</footer>
+
+<script>
+    // --- 核心逻辑配置 ---
+    const CONFIG = {
+        policyAmount: 1000000,    // 保单面值/估值
+        equity: 400000,           // 客户本金
+        initialLoanUsd: 600000,   // 初始贷款美金
+        dividendRate: 0.041,      // 派息率
+        initialFxRate: 0.8,       // 初始锁定汇率
+        maxLtv: 0.72              // 银行最高贷款比例 72%
+    };
+
+    // 锁定瑞郎负债本金 (480,000 CHF)
+    const LOAN_PRINCIPAL_CHF = CONFIG.initialLoanUsd * CONFIG.initialFxRate;
+
+    // DOM 元素
+    const elLoanRate = document.getElementById('loanRate');
+    const elFxRate = document.getElementById('fxRate');
+    const elFxChangeText = document.getElementById('fxChangeText');
+    const elFinalRoi = document.getElementById('finalRoi');
+    const elCostUsd = document.getElementById('costUsd');
+    const elNetIncome = document.getElementById('netIncome');
+    const elRiskMessage = document.getElementById('riskMessage');
+
+    function calculate() {
+        let rateInput = parseFloat(elLoanRate.value);
+        let fxInput = parseFloat(elFxRate.value);
+
+        if (isNaN(rateInput) || isNaN(fxInput) || fxInput <= 0) {
+            elFinalRoi.textContent = "--";
+            return;
+        }
+
+        // 1. 汇率变动显示
+        let appreciation = ((CONFIG.initialFxRate - fxInput) / CONFIG.initialFxRate) * 100;
+        let fxText = "";
+        if (appreciation > 0.1) {
+            fxText = `⚠️ 瑞郎升值 ${appreciation.toFixed(1)}%`;
+            elFxChangeText.style.color = "#d9534f";
+        } else {
+            fxText = "汇率相对稳定或贬值";
+            elFxChangeText.style.color = "#888";
+        }
+        elFxChangeText.textContent = fxText;
+
+        // 2. 核心：计算补仓金额 (Margin Call Amount)
+        // 银行允许的最大美元负债
+        let maxAllowedLoanUsd = CONFIG.policyAmount * CONFIG.maxLtv; // 720,000
+        
+        // 当前实际美元负债
+        let currentLoanUsd = LOAN_PRINCIPAL_CHF / fxInput;
+        
+        // 爆仓汇率 (用于显示安全距离)
+        let marginCallFx = LOAN_PRINCIPAL_CHF / maxAllowedLoanUsd;
+        let safetyBuffer = ((fxInput - marginCallFx) / fxInput) * 100;
+
+        // 3. 计算收支
+        let incomeUsd = CONFIG.policyAmount * CONFIG.dividendRate;
+        let interestChf = LOAN_PRINCIPAL_CHF * (rateInput / 100);
+        let interestUsd = interestChf / fxInput;
+        let netIncome = incomeUsd - interestUsd;
+        let roi = (netIncome / CONFIG.equity) * 100;
+
+        // 4. 渲染数据
+        elCostUsd.textContent = "-$" + interestUsd.toLocaleString('en-US', {maximumFractionDigits: 0});
+        elNetIncome.textContent = "$" + netIncome.toLocaleString('en-US', {maximumFractionDigits: 0});
+        elFinalRoi.textContent = roi.toFixed(2) + "%";
+
+        // 5. 风险提示逻辑 (含补仓金额计算)
+        elFinalRoi.className = "result-value"; 
+        
+        // 场景 A: 已经爆仓 (当前负债 > 720,000)
+        if (currentLoanUsd > maxAllowedLoanUsd) {
+            elFinalRoi.classList.add("status-danger");
+            
+            // 计算需要补多少钱
+            let topUpAmount = currentLoanUsd - maxAllowedLoanUsd;
+            let topUpStr = topUpAmount.toLocaleString('en-US', {maximumFractionDigits: 0});
+
+            // 显示醒目的补仓提示框
+            elRiskMessage.innerHTML = `
+                <div style="margin-bottom:5px;">🚨 <b>已触及补仓线!</b> (当前负债 > 72%)</div>
+                <div style="background-color:#fff3cd; color:#856404; border:1px solid #ffeeba; padding:8px; border-radius:5px; font-weight:bold; font-size:14px;">
+                    需补仓现金: $${topUpStr}
+                </div>
+            `;
+            // 调整一下容器高度以免文字被遮挡(可选，视情况而定)
+            elRiskMessage.style.height = "auto"; 
+            
+        } 
+        // 场景 B: 还没爆仓，但很危险 (缓冲 < 5%)
+        else if (safetyBuffer < 5) {
+            elFinalRoi.classList.add("status-danger");
+            elRiskMessage.style.height = "auto";
+            elRiskMessage.innerHTML = `⚠️ <b>濒临补仓风险!</b> 安全缓冲仅剩 ${safetyBuffer.toFixed(1)}%`;
+            elRiskMessage.style.color = "#dc3545";
+        } 
+        // 场景 C: 安全
+        else {
+             if (roi < 0) {
+                elFinalRoi.classList.add("status-warning");
+                elRiskMessage.innerHTML = "注意：利息支出已超过收益";
+                elRiskMessage.style.color = "#d39e00";
+             } else {
+                elFinalRoi.classList.add("status-positive");
+                // 恢复默认显示
+                elRiskMessage.innerHTML = `✅ 资金安全 (汇率跌至 <b>${marginCallFx.toFixed(3)}</b> 时补仓)`;
+                elRiskMessage.style.color = "#28a745";
+             }
+             elRiskMessage.style.height = "auto";
+        }
+    }
+
+    // 监听输入
+    elLoanRate.addEventListener('input', calculate);
+    elFxRate.addEventListener('input', calculate);
+    elLoanRate.addEventListener('keyup', calculate);
+    elFxRate.addEventListener('keyup', calculate);
+
+    calculate();
+</script>
+
+</body>
+</html>

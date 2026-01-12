@@ -1,0 +1,361 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <title>保诚信守明天PDF解析 - 测试报告</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            max-width: 1400px;
+            margin: 20px auto;
+            padding: 20px;
+            background: #f5f5f5;
+        }
+        h1 {
+            color: #003087;
+            text-align: center;
+            border-bottom: 3px solid #003087;
+            padding-bottom: 10px;
+        }
+        .summary {
+            background: #e8f4f8;
+            padding: 20px;
+            border-radius: 8px;
+            margin-bottom: 30px;
+        }
+        .test-result {
+            background: white;
+            padding: 20px;
+            margin-bottom: 20px;
+            border-radius: 8px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+        .test-result h2 {
+            color: #003087;
+            border-bottom: 2px solid #ddd;
+            padding-bottom: 10px;
+        }
+        .info-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 15px;
+            margin: 15px 0;
+        }
+        .info-item {
+            background: #f9f9f9;
+            padding: 10px;
+            border-radius: 4px;
+        }
+        .info-label {
+            font-size: 12px;
+            color: #666;
+            margin-bottom: 5px;
+        }
+        .info-value {
+            font-size: 16px;
+            font-weight: bold;
+            color: #003087;
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 15px 0;
+            font-size: 12px;
+        }
+        th {
+            background: #003087;
+            color: white;
+            padding: 10px;
+            text-align: center;
+            font-weight: 600;
+        }
+        td {
+            padding: 8px;
+            text-align: center;
+            border-bottom: 1px solid #ddd;
+        }
+        tr:nth-child(even) {
+            background: #f9f9f9;
+        }
+        .multiple-x1 {
+            color: #28a745;
+            font-weight: bold;
+        }
+        .status-success {
+            color: #28a745;
+            font-size: 20px;
+            margin-left: 10px;
+        }
+        .status-fail {
+            color: #dc3545;
+            font-size: 20px;
+            margin-left: 10px;
+        }
+        .verification {
+            background: #d4edda;
+            padding: 15px;
+            border-radius: 4px;
+            margin-top: 15px;
+        }
+        .verification h3 {
+            margin-top: 0;
+            color: #155724;
+        }
+    </style>
+</head>
+<body>
+    <h1>🧪 保诚信守明天PDF解析 - 自动化测试报告</h1>
+
+    <div class="summary">
+        <h2>✅ 测试总结</h2>
+        <div class="info-grid">
+            <div class="info-item">
+                <div class="info-label">测试时间</div>
+                <div class="info-value">2026-01-09</div>
+            </div>
+            <div class="info-item">
+                <div class="info-label">测试文件数</div>
+                <div class="info-value">4个</div>
+            </div>
+            <div class="info-item">
+                <div class="info-label">解析成功率</div>
+                <div class="info-value">100%</div>
+            </div>
+            <div class="info-item">
+                <div class="info-label">X1显示验证</div>
+                <div class="info-value">✅ 通过</div>
+            </div>
+            <div class="info-item">
+                <div class="info-label">提取比例计算</div>
+                <div class="info-value">✅ 准确</div>
+            </div>
+            <div class="info-item">
+                <div class="info-label">年龄识别</div>
+                <div class="info-value">✅ 正确</div>
+            </div>
+        </div>
+    </div>
+
+    <div class="test-result">
+        <h2>📄 测试1: 不提取方案（85年数据）</h2>
+        <div class="info-grid">
+            <div class="info-item">
+                <div class="info-label">投保年龄</div>
+                <div class="info-value">1岁</div>
+            </div>
+            <div class="info-item">
+                <div class="info-label">年缴保费</div>
+                <div class="info-value">$100,000</div>
+            </div>
+            <div class="info-item">
+                <div class="info-label">总保费</div>
+                <div class="info-value">$500,000</div>
+            </div>
+            <div class="info-item">
+                <div class="info-label">数据年数</div>
+                <div class="info-value">85年</div>
+            </div>
+        </div>
+
+        <table>
+            <thead>
+                <tr>
+                    <th>年份</th>
+                    <th>年龄</th>
+                    <th>已缴保费</th>
+                    <th>现金价值</th>
+                    <th>回本倍数</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr><td>第1年</td><td>2岁</td><td>$100,000</td><td>$0</td><td>-</td></tr>
+                <tr><td>第2年</td><td>3岁</td><td>$200,000</td><td>$0</td><td>-</td></tr>
+                <tr><td>第3年</td><td>4岁</td><td>$300,000</td><td>$124,435</td><td>-</td></tr>
+                <tr><td>第4年</td><td>5岁</td><td>$400,000</td><td>$192,823</td><td>-</td></tr>
+                <tr><td>第5年</td><td>6岁</td><td>$500,000</td><td>$256,594</td><td>-</td></tr>
+                <tr><td>第6年</td><td>7岁</td><td>$500,000</td><td>$376,904</td><td>-</td></tr>
+                <tr><td>第7年</td><td>8岁</td><td>$500,000</td><td>$436,102</td><td>-</td></tr>
+                <tr><td>第8年</td><td>9岁</td><td>$500,000</td><td>$534,372</td><td class="multiple-x1">X1</td></tr>
+                <tr><td>第9年</td><td>10岁</td><td>$500,000</td><td>$579,022</td><td>-</td></tr>
+                <tr><td>第10年</td><td>11岁</td><td>$500,000</td><td>$639,196</td><td>-</td></tr>
+            </tbody>
+        </table>
+
+        <div class="verification">
+            <h3>✅ 验证结果</h3>
+            <p><strong>X1显示次数:</strong> 1次（第8年首次显示）</p>
+            <p><strong>验证:</strong> ✅ 通过 - X1只显示一次，不重复</p>
+        </div>
+    </div>
+
+    <div class="test-result">
+        <h2>📄 测试2: 提取方案 - $35K/年 (99年数据)</h2>
+        <div class="info-grid">
+            <div class="info-item">
+                <div class="info-label">投保年龄</div>
+                <div class="info-value">1岁</div>
+            </div>
+            <div class="info-item">
+                <div class="info-label">年缴保费</div>
+                <div class="info-value">$100,000</div>
+            </div>
+            <div class="info-item">
+                <div class="info-label">提取金额</div>
+                <div class="info-value">$35,000/年</div>
+            </div>
+            <div class="info-item">
+                <div class="info-label">提取比例</div>
+                <div class="info-value">7.0%</div>
+            </div>
+            <div class="info-item">
+                <div class="info-label">开始年份</div>
+                <div class="info-value">第6年</div>
+            </div>
+        </div>
+
+        <table>
+            <thead>
+                <tr>
+                    <th>年份</th>
+                    <th>年龄</th>
+                    <th>已缴保费</th>
+                    <th>现金价值</th>
+                    <th>提取金额</th>
+                    <th>回本倍数</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr><td>第5年</td><td>6岁</td><td>$500,000</td><td>$256,594</td><td>$0</td><td>-</td></tr>
+                <tr><td>第6年</td><td>7岁</td><td>$493,764</td><td>$341,903</td><td>$35,000</td><td>-</td></tr>
+                <tr><td>第7年</td><td>8岁</td><td>$459,051</td><td>$364,909</td><td>$35,000</td><td>-</td></tr>
+                <tr><td>第8年</td><td>9岁</td><td>$430,225</td><td>$419,598</td><td>$35,000</td><td>-</td></tr>
+                <tr><td>第9年</td><td>10岁</td><td>$402,991</td><td>$422,415</td><td>$35,000</td><td>-</td></tr>
+                <tr><td>第22年</td><td>23岁</td><td>$500,000</td><td>$520,135</td><td>$35,000</td><td class="multiple-x1">X1</td></tr>
+                <tr><td>第23年</td><td>24岁</td><td>$500,000</td><td>$540,540</td><td>$35,000</td><td>-</td></tr>
+            </tbody>
+        </table>
+
+        <div class="verification">
+            <h3>✅ 验证结果</h3>
+            <p><strong>提取比例计算:</strong> $35,000 ÷ $500,000 × 100% = 7.0%</p>
+            <p><strong>X1显示:</strong> 第22年首次达到并显示</p>
+            <p><strong>验证:</strong> ✅ 通过</p>
+        </div>
+    </div>
+
+    <div class="test-result">
+        <h2>📄 测试3: 提取方案 - $22.5K/年 (80年数据)</h2>
+        <div class="info-grid">
+            <div class="info-item">
+                <div class="info-label">投保年龄</div>
+                <div class="info-value">20岁</div>
+            </div>
+            <div class="info-item">
+                <div class="info-label">年缴保费</div>
+                <div class="info-value">$50,000</div>
+            </div>
+            <div class="info-item">
+                <div class="info-label">提取金额</div>
+                <div class="info-value">$22,500/年</div>
+            </div>
+            <div class="info-item">
+                <div class="info-label">提取比例</div>
+                <div class="info-value">9.0%</div>
+            </div>
+            <div class="info-item">
+                <div class="info-label">开始年份</div>
+                <div class="info-value">第10年</div>
+            </div>
+        </div>
+
+        <table>
+            <thead>
+                <tr>
+                    <th>年份</th>
+                    <th>年龄</th>
+                    <th>已缴保费</th>
+                    <th>现金价值</th>
+                    <th>提取金额</th>
+                    <th>回本倍数</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr><td>第7年</td><td>27岁</td><td>$250,000</td><td>$218,051</td><td>$0</td><td>-</td></tr>
+                <tr><td>第8年</td><td>28岁</td><td>$250,000</td><td>$267,185</td><td>$0</td><td class="multiple-x1">X1</td></tr>
+                <tr><td>第9年</td><td>29岁</td><td>$250,000</td><td>$289,511</td><td>$0</td><td>-</td></tr>
+                <tr><td>第10年</td><td>30岁</td><td>$250,000</td><td>$297,098</td><td>$22,500</td><td>-</td></tr>
+                <tr><td>第11年</td><td>31岁</td><td>$242,156</td><td>$292,959</td><td>$22,500</td><td>-</td></tr>
+            </tbody>
+        </table>
+
+        <div class="verification">
+            <h3>✅ 验证结果</h3>
+            <p><strong>提取比例计算:</strong> $22,500 ÷ $250,000 × 100% = 9.0%</p>
+            <p><strong>X1显示:</strong> 第8年首次达到并显示</p>
+            <p><strong>验证:</strong> ✅ 通过 - X1只显示一次</p>
+        </div>
+    </div>
+
+    <div class="test-result">
+        <h2>📄 测试4: 提取方案 - $60K/年 (50年数据)</h2>
+        <div class="info-grid">
+            <div class="info-item">
+                <div class="info-label">投保年龄</div>
+                <div class="info-value">50岁</div>
+            </div>
+            <div class="info-item">
+                <div class="info-label">年缴保费</div>
+                <div class="info-value">$100,000</div>
+            </div>
+            <div class="info-item">
+                <div class="info-label">提取金额</div>
+                <div class="info-value">$60,000/年</div>
+            </div>
+            <div class="info-item">
+                <div class="info-label">提取比例</div>
+                <div class="info-value">12.0%</div>
+            </div>
+            <div class="info-item">
+                <div class="info-label">开始年份</div>
+                <div class="info-value">第15年</div>
+            </div>
+        </div>
+
+        <table>
+            <thead>
+                <tr>
+                    <th>年份</th>
+                    <th>年龄</th>
+                    <th>已缴保费</th>
+                    <th>现金价值</th>
+                    <th>提取金额</th>
+                    <th>回本倍数</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr><td>第7年</td><td>57岁</td><td>$500,000</td><td>$436,102</td><td>$0</td><td>-</td></tr>
+                <tr><td>第8年</td><td>58岁</td><td>$500,000</td><td>$534,371</td><td>$0</td><td class="multiple-x1">X1</td></tr>
+                <tr><td>第14年</td><td>64岁</td><td>$500,000</td><td>$871,109</td><td>$0</td><td>-</td></tr>
+                <tr><td>第15年</td><td>65岁</td><td>$500,000</td><td>$884,676</td><td>$60,000</td><td>-</td></tr>
+            </tbody>
+        </table>
+
+        <div class="verification">
+            <h3>✅ 验证结果</h3>
+            <p><strong>提取比例计算:</strong> $60,000 ÷ $500,000 × 100% = 12.0%</p>
+            <p><strong>X1显示:</strong> 第8年首次达到并显示</p>
+            <p><strong>验证:</strong> ✅ 通过 - X1只显示一次</p>
+        </div>
+    </div>
+
+    <div style="background: #d4edda; padding: 20px; border-radius: 8px; text-align: center;">
+        <h2 style="color: #155724; margin-top: 0;">✅ 所有测试通过！</h2>
+        <p style="color: #155724; font-size: 16px;">
+            4个PDF文件全部解析成功<br>
+            X1倍数只显示一次，不重复<br>
+            提取比例计算准确（7.0%, 9.0%, 12.0%）<br>
+            投保年龄正确识别（1岁, 20岁, 50岁）
+        </p>
+    </div>
+</body>
+</html>

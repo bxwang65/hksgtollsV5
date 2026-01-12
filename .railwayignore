@@ -1,0 +1,36 @@
+# Railway 部署时忽略的文件
+# 不影响本地开发
+
+# 备份文件
+*.backup
+*.bak
+**/backups/
+
+# 临时文件
+*.tmp
+*.temp
+~$*
+
+# PDF 文件（测试用）
+*.pdf
+
+# 日志文件
+logs/
+*.log
+*.pid
+
+# 开发工具
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+
+# Git
+.git/
+.gitignore
+
+# 文档（可选，减少上传大小）
+ObsidianVault/
+docs/
+*.md
+!README.md

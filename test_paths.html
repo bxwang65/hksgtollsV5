@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <title>路径测试页面</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            padding: 20px;
+            background: #f5f5f5;
+        }
+        .test-section {
+            background: white;
+            padding: 15px;
+            margin: 10px 0;
+            border-radius: 5px;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+        }
+        .status {
+            font-weight: bold;
+            padding: 5px 10px;
+            border-radius: 3px;
+            display: inline-block;
+        }
+        .success {
+            background: #d4edda;
+            color: #155724;
+        }
+        .error {
+            background: #f8d7da;
+            color: #721c24;
+        }
+        .info {
+            background: #d1ecf1;
+            color: #0c5460;
+        }
+        .file-test {
+            margin: 10px 0;
+            padding: 10px;
+            background: #f8f9fa;
+            border-left: 3px solid #007bff;
+        }
+    </style>
+</head>
+<body>
+    <h1>🔍 路径诊断测试</h1>
+
+    <div class="test-section">
+        <h2>当前页面信息</h2>
+        <p><strong>URL:</strong> <span id="currentUrl"></span></p>
+        <p><strong>协议:</strong> <span id="protocol"></span></p>
+        <p><strong>主机:</strong> <span id="hostname"></span></p>
+        <p><strong>路径:</strong> <span id="pathname"></span></p>
+    </div>
+
+    <div class="test-section">
+        <h2>文件加载测试</h2>
+        <div id="testResults"></div>
+    </div>
+
+    <div class="test-section">
+        <h2>相对路径测试</h2>
+        <div class="file-test">
+            <p>从当前页面位置测试各个文件路径：</p>
+            <ul id="pathTests"></ul>
+        </div>
+    </div>
+
+    <div class="test-section">
+        <h2>产品页面链接</h2>
+        <p>
+            <a href="aia_proposal.html" target="_blank">打开友邦页面</a> |
+            <a href="manlife_proposal.html" target="_blank">打开宏利页面</a> |
+            <a href="chowtaifook_proposal.html" target="_blank">打开周大福页面</a> |
+            <a href="axa_proposal.html" target="_blank">打开安盛页面</a>
+        </p>
+    </div>
+
+    <script>
+        // 显示当前页面信息
+        document.getElementById('currentUrl').textContent = window.location.href;
+        document.getElementById('protocol').textContent = window.location.protocol;
+        document.getElementById('hostname').textContent = window.location.hostname;
+        document.getElementById('pathname').textContent = window.location.pathname;
+
+        // 测试文件加载
+        const filesToTest = [
+            { name: 'CSS文件', path: 'css/common.css' },
+            { name: 'Logo图片', path: 'logo_new.png' },
+            { name: '友邦JS数据', path: 'js/aia_official_data.js' },
+            { name: '宏利JS数据(官方)', path: 'js/manlife_official_data.js' },
+            { name: '宏利JS数据(提取)', path: 'js/manlife_withdrawal_data.js' },
+            { name: '周大福JS数据', path: 'js/chowtaifook_official_data_v8.js' },
+            { name: '安盛JS数据', path: 'js/axa_official_data_v7.js' },
+            { name: 'html2canvas库', path: 'libs/html2canvas.min.js' }
+        ];
+
+        const resultsDiv = document.getElementById('testResults');
+
+        filesToTest.forEach(file => {
+            fetch(file.path, { method: 'HEAD' })
+                .then(response => {
+                    const status = response.ok ? '✅ 成功' : '❌ 失败';
+                    const statusClass = response.ok ? 'success' : 'error';
+                    const size = response.headers.get('Content-Length');
+                    const sizeText = size ? `(${Math.round(size/1024)}KB)` : '';
+
+                    resultsDiv.innerHTML += `
+                        <div class="file-test">
+                            <span class="status ${statusClass}">${status}</span>
+                            <strong>${file.name}:</strong> ${file.path} ${sizeText}
+                        </div>
+                    `;
+                })
+                .catch(error => {
+                    resultsDiv.innerHTML += `
+                        <div class="file-test">
+                            <span class="status error">❌ 错误</span>
+                            <strong>${file.name}:</strong> ${file.path}
+                            <br><small>${error.message}</small>
+                        </div>
+                    `;
+                });
+        });
+
+        // 测试相对路径
+        const pathTests = document.getElementById('pathTests');
+        const testPaths = [
+            './css/common.css',
+            './logo_new.png',
+            './js/aia_official_data.js',
+            '../css/common.css',
+            '../logo_new.png'
+        ];
+
+        testPaths.forEach(path => {
+            const li = document.createElement('li');
+            li.textContent = `${path}`;
+            pathTests.appendChild(li);
+        });
+
+        // 在控制台输出更多信息
+        console.log('=== 路径诊断信息 ===');
+        console.log('当前URL:', window.location.href);
+        console.log('文档路径:', window.location.pathname);
+        console.log('基础URL:', window.location.origin);
+
+        // 测试所有产品的路径
+        const products = [
+            { name: '友邦', file: 'aia_proposal.html' },
+            { name: '宏利', file: 'manlife_proposal.html' },
+            { name: '周大福', file: 'chowtaifook_proposal.html' },
+            { name: '安盛', file: 'axa_proposal.html' }
+        ];
+
+        console.log('=== 产品文件路径 ===');
+        products.forEach(p => {
+            const fullPath = window.location.origin + '/' + p.file;
+            console.log(`${p.name}: ${fullPath}`);
+        });
+    </script>
+</body>
+</html>
